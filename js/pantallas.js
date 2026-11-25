@@ -165,7 +165,7 @@
     CH.pintar(`<div class="pantalla zona-p" style="--z:${z.color};--zt:${z.tinta}">
       <header class="zona-cab"><a class="btn-redondo" href="#barrio" aria-label="Volver al barrio">${I.atras}</a>
         <div class="crece"><span class="zona-et-c">${esc(z.nombre)}</span><h1 class="t-titulo">${esc(z.tema)}</h1></div></header>
-      <div class="zona-heroe" aria-hidden="true">${CH.vista(id, 'zona-fondo')}${z.quien === 'cocuyo' ? CH.cocuyo('celebrando', 'zona-quien') : CH.personaje(z.quien, 'zona-quien')}</div>
+      <div class="zona-heroe" aria-hidden="true">${CH.hayImagen('fondo', id) ? CH.ilus('fondo', id, { cls: 'vista zona-fondo' }) : CH.vista(id, 'zona-fondo')}${z.quien === 'cocuyo' ? CH.cocuyo('celebrando', 'zona-quien') : CH.personaje(z.quien, 'zona-quien')}</div>
       <p class="t-nota">Con ${esc(z.quienNombre.replace(/^Tu /, 'tu ').replace(/^La /, 'la '))} · ${P.cuantos(id)} de ${P.total(id)} episodios</p>
       <ol class="eps">${eps}</ol>
       ${juego}
