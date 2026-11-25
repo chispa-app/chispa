@@ -141,7 +141,8 @@
     avatarCuerpo: id => `img/avatares/avatar-${id}.webp`,
     zona: id => `img/zonas/${id}.webp`,
     escena: id => `img/escenas/${id}.svg`,
-    objeto: id => `img/objetos/${id}.svg`,
+    // Objetos en 3D (WebP con transparencia) si existen; si no, el dibujo SVG de respaldo (CH.objeto).
+    objeto: id => `img/objetos/${id}.webp`,
     accesorio: id => `img/accesorios/acc-${id}.webp`
   };
   const COC_VIEJO = { celebrando: 'bien', saludando: 'hola', feliz: 'bien', curioso: 'idea', sorprendido: 'casi', pensando: 'pensando', senalando: 'idea', dormido: 'descansa' };

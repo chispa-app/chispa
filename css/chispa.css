@@ -113,6 +113,7 @@ p { margin: 0; text-wrap: pretty; }
 /* ---------- Ilustraciones y respaldos ---------- */
 .ilus { display: block; }
 :where(img.ilus) { width: 100%; height: auto; }
+img.ilus-objeto { object-fit: contain; }
 .respaldo-persona { display: grid; place-items: center; aspect-ratio: 3 / 4; border-radius: 48% 48% 24% 24%; background: color-mix(in srgb, var(--c) 30%, #FFF); border: 3px solid var(--cafe); }
 .respaldo-persona span { font-family: var(--titulo); font-weight: 800; font-size: 2.2em; color: var(--cafe); }
 .cocuyo svg, .ilus-cocuyo svg { width: 100%; height: auto; }
