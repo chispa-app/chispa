@@ -475,7 +475,7 @@
   /* 11. Dibuja: lienzo libre o sobre plantilla. Se guarda solo en este aparato. */
   ACT.dibuja = (p, ctx) => {
     const colores = ['#2B211D', '#E85D2A', '#FFB627', '#1F7A5C', '#1F6FA8', '#D9667B', '#5B4BD6'];
-    ctx.lienzo.innerHTML = `<div class="dibujo"><canvas width="720" height="720" aria-label="Lienzo de dibujo"></canvas>${p.plantilla ? `<div class="plantilla" aria-hidden="true">${CH.objeto(p.plantilla)}</div>` : ''}</div>`;
+    ctx.lienzo.innerHTML = `<div class="dibujo"><canvas width="720" height="720" aria-label="Lienzo de dibujo"></canvas>${p.plantilla ? `<div class="plantilla" aria-hidden="true">${CH.objetoSVG(p.plantilla)}</div>` : ''}</div>`;
     ctx.hoja.innerHTML = `<h2 class="hoja-titulo">${esc(T(p.pide))}</h2>
       <div class="herramientas" role="toolbar" aria-label="Herramientas de dibujo">${colores.map((c, j) => `<button class="color" style="--c:${c}" data-c="${c}" aria-label="Color ${j + 1}" aria-pressed="${j === 0}"></button>`).join('')}
       <button class="btn-redondo" data-grosor aria-label="Cambiar grosor" aria-pressed="false">${CH.I.lapiz}</button><button class="btn-redondo" data-deshacer aria-label="Deshacer">${CH.I.deshacer}</button></div>

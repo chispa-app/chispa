@@ -1172,3 +1172,74 @@ html[data-movimiento="menos"] *, html[data-movimiento="menos"] *::before, html[d
 /* Julián sostiene el molino a un lado: su eje (cabeza y piernas) queda al 37 % del ancho de la imagen y no al centro.
    Se corre 23,5 % de su propio ancho para que el eje coincida con el de los demás vecinos anclados a la derecha. */
 .zona-heroe:has(.vista) .zona-quien[src*="personaje-julian."], .zona-pin.der .vecino img[src*="personaje-julian."] { transform: translateX(23.5%); }
+
+/* ---------- Objetos 3D (2.9.0): las imágenes ocupan el lugar de los dibujos SVG con el mismo tamaño ---------- */
+img.obj3d { display: block; width: 100%; height: 100%; object-fit: contain; }
+.logo img.obj3d { height: 28px; width: 64px; }
+.btn img.obj3d { width: var(--ico); height: var(--ico); flex: none; }
+.btn-chico img.obj3d { width: 20px; height: 20px; }
+.btn-redondo img.obj3d { width: var(--ico); height: var(--ico); }
+.pildora img.obj3d { width: 22px; height: 22px; }
+.cocuyo img.obj3d, .ilus-cocuyo img.obj3d { width: 100%; height: auto; }
+.noche-mapa img.obj3d { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+.ap-logo img.obj3d { width: 100%; height: auto; display: block; }
+.avatares .marca img.obj3d { width: 16px; height: 16px; }
+.niveles .nv-ico img.obj3d { width: 36px; height: 36px; }
+.nav-ico img.obj3d { width: 34px; height: 34px; }
+.nav a[aria-current="page"] .nav-ico img.obj3d { width: 40px; height: 40px; filter: none; }
+.mapa-img img.obj3d { width: 100%; height: 100%; display: block; object-fit: cover; }
+.zona-et .badge img.obj3d { width: 18px; height: 18px; }
+.mapa .zona-et .badge img.obj3d { width: 14px; height: 14px; }
+.ep-fila .num img.obj3d { width: 20px; height: 20px; }
+.estrellas img.obj3d { width: 20px; height: 20px; }
+.escena-cuadro img.obj3d { width: 100%; height: 100%; }
+.busca-c img.obj3d { width: 100%; height: 100%; }
+.obj-t img.obj3d { width: 56px; height: 56px; flex: 0 0 56px; }
+.obj-t.grande img.obj3d { width: 68px; height: 68px; flex: none; }
+.destino img.obj3d { width: 40px; height: 44px; margin-bottom: var(--e1); }
+.ficha img.obj3d { width: 36px; height: 36px; flex: 0 0 36px; }
+.une-i img.obj3d { width: 34px; height: 34px; flex: 0 0 34px; }
+.picto .ic img.obj3d { width: 100%; height: 100%; }
+.ad-respaldo img.obj3d { width: 100%; height: auto; }
+.ranura-in img.obj3d { width: 100%; height: 100%; }
+.elige-op img.obj3d { width: 40px; height: 40px; }
+.contador-f .ci img.obj3d { width: 40px; height: 40px; }
+.cierre-estrellas img.obj3d { width: 46px; height: 46px; filter: drop-shadow(0 0 10px rgba(255,182,39,.55)); }
+.cierre-estrellas > span:nth-child(2) img.obj3d { width: 56px; height: 56px; margin-top: -10px; }
+.cromo-marco .ilus-objeto img.obj3d { width: 100%; }
+.medalla-chispa img.obj3d { width: 100%; height: auto; display: block; }
+.seccion-reto img.obj3d { width: 70%; }
+.especies li img.obj3d { width: 56px; height: 56px; }
+.acc img.obj3d { width: 40px; height: 40px; margin-bottom: var(--e1); }
+.acc.cerrado img.obj3d { opacity: .45; filter: grayscale(.6); }
+.fila-enlaces .btn img.obj3d { width: 26px; height: 26px; }
+.diploma .logo img.obj3d { height: 34px; width: 77px; }
+.jg-fin .estrellas img.obj3d { width: 42px; height: 42px; }
+.jg-cromo img.obj3d { width: 28px; height: 28px; flex: 0 0 28px; }
+.juego-t .juego-ico img.obj3d { width: 38px; height: 38px; }
+.candado-j img.obj3d { width: 26px; height: 26px; }
+.mini-est img.obj3d { width: 16px; height: 16px; }
+.nivel-j .candado img.obj3d { width: 18px; height: 18px; }
+.banda-cola i img.obj3d { width: 100%; height: 100%; }
+.banda-ico > img.obj3d, .banda-ico > .ilus img.obj3d { width: 100%; height: 100%; }
+.banda-ico .mancha img.obj3d { width: 100%; height: 100%; }
+.jg-enjuagar img.obj3d { width: 30px; height: 30px; }
+.rec-ico img.obj3d { width: 100%; height: 100%; }
+.rec-carrito img.obj3d { width: 24px; height: 24px; }
+.rec-flechas .btn-redondo img.obj3d { width: 24px; height: 24px; }
+.rec-flechas .btn-chico img.obj3d { width: 20px; height: 20px; }
+.arr-cienaga img.obj3d { width: 30px; height: 30px; }
+.arr-canasta img.obj3d { width: 28px; height: 28px; }
+.flota img.obj3d { width: 100%; height: 100%; }
+.arr-pausa img.obj3d { width: 18px; height: 18px; }
+.red-c > img.obj3d { position: absolute; inset: 0; width: 100%; height: 100%; }
+.red-casa img.obj3d, .red-fuente img.obj3d { width: 100%; height: 100%; }
+.mg-lugar.arbol .mg-in img.obj3d { width: 100%; height: auto; max-height: 100%; }
+.mg-in img.obj3d { width: 100%; height: 100%; }
+.mg-basura img.obj3d { width: 100%; height: 100%; }
+.mg-fichas .ficha img.obj3d { width: 32px; height: 32px; flex: 0 0 32px; }
+.sb-ico img.obj3d, .sb-arbol img.obj3d { width: 100%; height: 100%; }
+.sb-marca img.obj3d { width: 14px; height: 14px; }
+.sb-arboles img.obj3d { width: 24px; height: 24px; }
+.dt-ics img.obj3d { width: 100%; height: 100%; }
+.dt-ley-ico img.obj3d { width: 100%; height: 100%; }

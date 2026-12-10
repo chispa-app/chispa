@@ -159,12 +159,14 @@
       const z = p ? CH.ZONAS.find(x => x.quien === id) : null;
       return `<span class="${cls} respaldo-persona" ${rol} style="--c:${z ? z.color : '#E85D2A'}"><span>${CH.esc((p ? p.nombre : 'Tú').charAt(0))}</span></span>`;
     }
-    if (tipo === 'objeto') return `<span class="${cls}" ${rol}>${CH.objeto(id)}</span>`;
+    if (tipo === 'objeto') return `<span class="${cls}" ${rol}>${CH.objetoSVG(id)}</span>`;
     if (tipo === 'fondo' || tipo === 'mapa' || tipo === 'escena') return '';
     return '';
   };
   // Íconos de objetos: los nuevos (CH.ICO) y los de la versión 1 (ARTE.obj).
-  CH.objeto = id => (CH.ICO && CH.ICO[id]) || A.obj[id] || `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#FFF0D6" stroke="#5A3526" stroke-width="2.5"/></svg>`;
+  CH.objetoSVG = id => (CH.ICO && CH.ICO[id]) || A.obj[id] || `<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="#FFF0D6" stroke="#5A3526" stroke-width="2.5"/></svg>`;
+  // Objeto para juegos e infografías: la ilustración 3D si existe; si no, el dibujo SVG.
+  CH.objeto = id => HAY.has(RUTA.objeto(id)) ? `<img class="obj3d" src="${RUTA.objeto(id)}" alt="" aria-hidden="true" decoding="async" draggable="false">` : CH.objetoSVG(id);
   CH.cocuyo = (exp, cls = '', alt = '') => CH.ilus('cocuyo', exp, { cls: 'cocuyo ' + cls, alt });
   CH.personaje = (id, cls = '', alt = '') => id === 'cocuyo' ? CH.cocuyo('saludando', cls, alt) : CH.ilus('personaje', id, { cls: 'personaje ' + cls, alt });
   // Cara del personaje (cabeza y hombros) para círculos y tarjetas pequeñas.
