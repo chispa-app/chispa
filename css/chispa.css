@@ -1243,3 +1243,84 @@ img.obj3d { display: block; width: 100%; height: 100%; object-fit: contain; }
 .sb-arboles img.obj3d { width: 24px; height: 24px; }
 .dt-ics img.obj3d { width: 100%; height: 100%; }
 .dt-ley-ico img.obj3d { width: 100%; height: 100%; }
+
+/* ---------- Cromos 2.10.0: marco por rareza, paisaje de la zona, número de colección y gemas ---------- */
+.cromo-t { width: 200px; height: 280px; }
+.cromo-t .cromo-cara.cr { --borde-cr: 3px; padding: 7px; border: var(--borde-cr) solid var(--carbon); border-radius: 20px; overflow: visible; isolation: isolate;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 70%, #fff) 0%, var(--c) 45%, color-mix(in srgb, var(--c) 75%, #000) 100%);
+  box-shadow: 0 6px 0 var(--carbon), 0 14px 26px rgba(43,33,29,.22); }
+.cromo-t .cromo-dorso { border-radius: 20px; }
+.cr-in { position: relative; display: flex; flex-direction: column; height: 100%; border-radius: 13px; overflow: hidden; background: #FFFAF2; border: 2px solid rgba(43,33,29,.55); }
+.cr-arte { position: relative; display: block; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.cr-fondo { position: absolute; inset: -6px; background: center 60% / cover no-repeat; filter: blur(1.2px); transform: scale(1.04); }
+.cr-arte::before { content: ""; position: absolute; inset: 0; z-index: 1;
+  background: radial-gradient(60% 52% at 50% 56%, rgba(255,250,235,.92), rgba(255,250,235,.55) 55%, rgba(255,250,235,0) 80%), linear-gradient(180deg, rgba(0,0,0,0) 55%, color-mix(in srgb, var(--c) 55%, transparent) 100%); }
+.cr-rayos { position: absolute; inset: -30%; z-index: 1; opacity: .35; background: repeating-conic-gradient(from 0deg at 50% 58%, rgba(255,255,255,.9) 0 6deg, transparent 6deg 18deg);
+  -webkit-mask: radial-gradient(circle at 50% 58%, #000 0 22%, transparent 46%); mask: radial-gradient(circle at 50% 58%, #000 0 22%, transparent 46%); animation: cr-gira 24s linear infinite; }
+@keyframes cr-gira { to { transform: rotate(360deg); } }
+.cr-arte .cr-obj { position: absolute; z-index: 2; left: 50%; top: 54%; width: 74%; height: auto; transform: translate(-50%, -50%); filter: drop-shadow(0 8px 6px rgba(43,33,29,.35)); }
+.cr-arte .cr-obj svg, .cr-arte .cr-obj img { width: 100%; height: auto; }
+.cr-arte .cr-pers { position: absolute; z-index: 2; left: 50%; bottom: 0; top: auto; height: 80%; width: auto; max-width: 92%; object-fit: contain; object-position: bottom; transform: translateX(-50%); margin: 0; border-radius: 0; background: none; filter: drop-shadow(0 6px 8px rgba(43,33,29,.3)); }
+.cr-arte span.cr-pers { aspect-ratio: 3 / 4; }
+.cr-arte .cr-pers svg { width: 100%; height: 100%; }
+.cr-zona { position: absolute; z-index: 3; top: 7px; left: 7px; display: flex; align-items: center; gap: 5px; padding: 3px 9px 3px 6px; border-radius: 999px; background: var(--c); color: var(--t); border: 2px solid var(--carbon); font: 700 12px/1.1 var(--texto); }
+.cr-zona i { width: 9px; height: 9px; border-radius: 50%; background: var(--t); opacity: .9; }
+.cr-num { position: absolute; z-index: 3; top: 5px; right: 5px; width: 46px; height: 46px; border-radius: 50%; background: #FFFAF2; border: 2px solid var(--carbon); display: grid; place-content: center; line-height: 1; text-align: center; box-shadow: 0 2px 0 var(--carbon); }
+.cr-num b { display: block; font: 800 17px/1 var(--titulo); }
+.cr-num small { display: block; font: 600 8.5px/1.1 var(--texto); color: var(--carbon-suave); }
+.cr-pie { position: relative; z-index: 3; display: block; flex: none; padding: 8px 10px 9px; background: #FFFAF2; border-top: 2px solid rgba(43,33,29,.55); }
+.cr-pie .cromo-nombre { display: block; padding: 0; font: 800 17px/1.1 var(--titulo); min-width: 0; }
+.cr-rareza { display: flex; align-items: center; gap: 6px; margin-top: 6px; font: 600 11px var(--texto); color: var(--carbon-suave); }
+.gema { width: 11px; height: 11px; flex: none; transform: rotate(45deg); border-radius: 2px; background: var(--c); border: 1.5px solid var(--carbon); }
+.cr .gema.off { background: transparent !important; border-color: #CDBFAB; }
+.cr-chispitas { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.cr-chispita { position: absolute; width: 14px; height: 14px; background: #FFF; clip-path: polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%); animation: cr-titila 1.6s ease-in-out infinite; }
+@keyframes cr-titila { 0%, 100% { transform: scale(.3); opacity: 0; } 50% { transform: scale(1); opacity: 1; } }
+.cr-brillo { position: absolute; inset: 0; z-index: 5; border-radius: 17px; overflow: hidden; pointer-events: none; }
+.cr-brillo::after { content: ""; position: absolute; top: -30%; left: -70%; width: 45%; height: 160%; transform: rotate(20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent); animation: cr-barre 2.8s ease-in-out infinite; }
+@keyframes cr-barre { 0% { left: -70%; } 55%, 100% { left: 130%; } }
+/* Dorado */
+.cromo-t .cromo-cara.cr-dorado { background: linear-gradient(135deg, #FFF1B0 0%, #FFC93C 22%, #C98A00 48%, #FFE27A 62%, #B07A00 100%); }
+.cr-dorado .cr-pie { background: linear-gradient(180deg, #FFF6D6, #FFE9A8); }
+.cr-dorado .gema { background: #FFC93C; }
+.cr-dorado .cr-num { background: linear-gradient(160deg, #FFF1B0, #FFC93C); }
+.cr-dorado .cr-rareza span { color: #8A5A00; font-weight: 700; }
+/* Sorpresa holográfica */
+@property --cr-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.cromo-t .cromo-cara.cr-sorpresa { background: conic-gradient(from var(--cr-a), #FF8FB1, #FFD36E, #9BF0B5, #7CC4E8, #B9A2FF, #FF8FB1); animation: cr-holo 6s linear infinite; }
+@keyframes cr-holo { to { --cr-a: 360deg; } }
+.cr-sorpresa .cr-arte::after { content: ""; position: absolute; inset: 0; z-index: 4; mix-blend-mode: soft-light; opacity: .7; pointer-events: none;
+  background: linear-gradient(115deg, transparent 20%, rgba(255,143,177,.8) 35%, rgba(124,196,232,.8) 50%, rgba(155,240,181,.8) 65%, transparent 80%); background-size: 260% 100%; animation: cr-iris 3.5s ease-in-out infinite alternate; }
+@keyframes cr-iris { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+.cr-sorpresa .cr-pie { background: linear-gradient(100deg, #FFF1F6, #FFFBE8, #ECFFF3, #EEF6FF); }
+.cr-sorpresa .gema { background: linear-gradient(135deg, #FF8FB1, #FFD36E, #7CC4E8); }
+.cr-sello { position: absolute; z-index: 4; right: 7px; bottom: 7px; padding: 3px 8px; border-radius: 999px; background: #2B211D; color: #FFE58A; font: 700 11px var(--texto); transform: rotate(-6deg); border: 2px solid #FFE58A; }
+/* Tamaño del álbum */
+.cromo-t.mini { aspect-ratio: 5 / 7; }
+.cromo-t.mini .cromo-cara.cr { padding: 4px; border-width: 2px; border-radius: 12px; box-shadow: 0 3px 0 var(--carbon); }
+.cromo-t.mini .cromo-dorso { border-radius: 12px; }
+.cromo-t.mini .cr-in { border-radius: 8px; border-width: 1.5px; }
+.cromo-t.mini .cr-zona, .cromo-t.mini .cr-chispitas, .cromo-t.mini .cr-sello { display: none; }
+.cromo-t.mini .cr-num { width: 24px; height: 24px; top: 3px; right: 3px; border-width: 1.5px; box-shadow: none; }
+.cromo-t.mini .cr-num b { font-size: 11px; }
+.cromo-t.mini .cr-num small { display: none; }
+.cromo-t.mini .cr-arte .cr-pers { height: 84%; }
+.cromo-t.mini .cr-pie { padding: 4px 5px 5px; }
+.cromo-t.mini .cr-pie .cromo-nombre, .album-hoja:not(.sellos) .cromo-t.mini .cr-pie .cromo-nombre { font-size: 10.5px; line-height: 1.1; min-height: 2.2em; padding: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; }
+.cromo-t.mini .cr-rareza { margin-top: 3px; gap: 3px; }
+.cromo-t.mini .cr-rareza span { display: none; }
+.cromo-t.mini .gema { width: 6px; height: 6px; border-width: 1px; }
+.cromo-t.mini .cr-brillo { border-radius: 10px; }
+.album-hoja:not(.sellos) .cromos { grid-template-columns: repeat(3, minmax(0, 96px)); }
+.album-hoja:not(.sellos) .cromo-vacio { aspect-ratio: 5 / 7; border-radius: 12px; }
+.cromo-t.es-nuevo::after { z-index: 7; }
+/* Avance de la página */
+.album-progreso { display: flex; align-items: center; gap: var(--e3); margin: var(--e3) var(--e2) 0; }
+.album-progreso .ap-barra { flex: 1; height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--z) 15%, #FFF); border: 2px solid var(--carbon); overflow: hidden; }
+.album-progreso .ap-barra i { display: block; height: 100%; background: var(--z); border-radius: 999px; transition: width .6s ease; }
+.album-progreso b { font: 700 var(--f-mini) var(--texto); white-space: nowrap; }
+.album-progreso.completa .ap-barra i { background: linear-gradient(90deg, #FFE27A, #FFB627, #FFE27A); background-size: 200% 100%; animation: cr-barre-oro 2s linear infinite; }
+.album-progreso.completa b { padding: 2px var(--e2); border-radius: 999px; background: var(--ambar); border: 2px solid var(--carbon); }
+@keyframes cr-barre-oro { to { background-position: -200% 0; } }
+.cromo-t.dorado .cromo-brillo, .cromo-t.sorpresa .cromo-brillo { display: none; }
+@media (max-height: 700px) { .cierre-cromo .cromo-t:not(.mini) { width: 160px; height: 224px; } .cierre-cromo .cr-pie .cromo-nombre { font-size: 15px; } }

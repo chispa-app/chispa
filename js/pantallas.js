@@ -224,13 +224,24 @@
   };
 
   /* ================= ÁLBUM ================= */
+  // Cromo (2.10.0): marco por rareza, paisaje de la zona detrás, número de colección y gemas.
+  const RAREZA = { episodio: [1, 'Cromo de episodio'], juego: [1, 'Cromo de juego'], dorado: [2, 'Dorado'], sorpresa: [3, 'Sorpresa'] };
   function cromoHTML(c) {
     const z = CH.zona(c.zona), color = z ? z.color : '#FFB627', tinta = z ? z.tinta : '#2B211D';
-    const arte = c.p ? CH.cara(c.p, 'cromo-arte') : c.o === 'cocuyo' ? CH.cocuyo('celebrando', 'cromo-arte') : CH.ilus('objeto', c.o || 'estrella', { cls: 'cromo-arte' });
-    const n = CH.cromos().findIndex(x => x.id === c.id) + 1;
+    const todos = CH.cromos(), n = todos.findIndex(x => x.id === c.id) + 1;
     if (c.tipo === 'sello') return `<span class="cromo-cara sello-cara"><span class="punto-luz" aria-hidden="true"></span><b>${esc(c.t)}</b></span>
       <span class="cromo-dorso sello-dorso" style="--c:#FFB627"><span>${esc(c.dato)}</span></span>`;
-    return `<span class="cromo-cara" style="--c:${color};--t:${tinta}"><span class="cromo-cab"><span class="cab-largo">${esc(z ? z.nombre : 'Reto')} · </span>N.º ${n}</span><span class="cromo-marco">${arte}</span><span class="cromo-nombre">${esc(c.t)}</span></span>
+    const [gemas, rareza] = RAREZA[c.tipo] || RAREZA.episodio;
+    const arte = c.p ? CH.cara(c.p, 'cr-pers') : c.o === 'cocuyo' ? CH.cocuyo('celebrando', 'cr-pers') : CH.ilus('objeto', c.o || 'estrella', { cls: 'cr-obj' });
+    const fondo = z && CH.hayImagen('fondo', z.id) ? `<span class="cr-fondo" style="background-image:url(img/fondos/fondo-${z.id}.webp)"></span>` : '';
+    const brillo = c.tipo === 'dorado' || c.tipo === 'sorpresa' ? '<span class="cr-brillo" aria-hidden="true"></span>' : '';
+    const chispitas = c.tipo === 'dorado' ? '<span class="cr-chispita" style="top:16%;left:8%"></span><span class="cr-chispita" style="top:40%;right:6%;animation-delay:.6s"></span><span class="cr-chispita" style="bottom:22%;left:14%;animation-delay:1.1s"></span>' : '';
+    return `<span class="cromo-cara cr cr-${c.tipo}" style="--c:${color};--t:${tinta}"><span class="cr-in">
+        <span class="cr-arte">${fondo}<span class="cr-rayos" aria-hidden="true"></span>${arte}
+          ${z ? `<span class="cr-zona"><i></i>${esc(z.nombre)}</span>` : ''}<span class="cr-num"><b>${n}</b><small>de ${todos.length}</small></span>
+          ${c.tipo === 'sorpresa' ? '<span class="cr-sello">¡Sorpresa!</span>' : ''}</span>
+        <span class="cr-pie"><span class="cromo-nombre">${esc(c.t)}</span><span class="cr-rareza">${[1, 2, 3].map(i => `<i class="gema ${i <= gemas ? '' : 'off'}"></i>`).join('')}<span>${rareza}</span></span></span>
+      </span>${brillo}<span class="cr-chispitas" aria-hidden="true">${chispitas}</span></span>
       <span class="cromo-dorso" style="--c:${color}"><span>${esc(c.dato)}</span>${c.f && CH.F[c.f] ? `<small>Fuente: ${esc(CH.F[c.f].nombre)}</small>` : ''}</span>`;
   }
   CH.cromoHTML = cromoHTML;
@@ -319,6 +330,7 @@
             : `<li><span class="cromo-vacio" role="img" aria-label="Cromo ${num}, sin ganar"><b>${num}</b></span></li>`;
         }).join('')}</ul>
       </div>
+      <div class="album-progreso ${ok === lista.length ? 'completa' : ''}" aria-hidden="true"><span class="ap-barra"><i style="width:${Math.round(ok / lista.length * 100)}%"></i></span><b>${ok === lista.length ? '¡Página completa!' : `${ok} de ${lista.length}`}</b></div>
       <p class="t-nota centrado">${ok ? 'Toca un cromo para darle la vuelta y leer su dato.' : 'Juega los episodios para ganar estos cromos.'}</p>
       <nav class="album-pasar" aria-label="Otras secciones"><a class="btn btn-borde btn-chico" href="#album/${ant.id}">${I.atras}<span>${esc(ant.n)}</span></a><a class="btn btn-borde btn-chico" href="#album/${sig.id}"><span>${esc(sig.n)}</span>${I.flecha}</a></nav>
     </div>${nav('album')}`, { voz: { t: `${g.n}. ${ok} de ${lista.length} cromos.` } });
