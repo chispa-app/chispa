@@ -95,6 +95,23 @@
     </svg>`;
   }
   // El mapa es una ilustración; cada manzana lleva encima un velo que la apaga o la enciende según el avance.
+  // Fase A (2.15.0): Cocuyo reacciona en el mapa, una vez por visita: tarde en la noche bosteza, celebra el reto,
+  // saluda al que vuelve después de unos días y, a veces, dice algo al azar. Usa las expresiones que ya existen.
+  let cocuyoDijo = false;
+  const reaccionCocuyo = (sug, enc) => {
+    if (cocuyoDijo || !P.algunEpisodio()) return null;
+    cocuyoDijo = true;
+    const h = new Date().getHours(), hoy = CH.hoy(), reto = Object.values(CH.E.reto || {}), dias = (CH.E.dias || []).filter(d => d < hoy);
+    const ultimo = dias.length ? dias[dias.length - 1] : null, ausencia = ultimo ? Math.round((new Date(hoy) - new Date(ultimo)) / 864e5) : 0;
+    if (h >= 20 || h < 5) return ['dormido', '¡Uaaah! Ya es tarde. ¿Un episodio cortico y a descansar?'];
+    if (reto.includes(hoy) && reto.length >= 2) return ['celebrando', `¡${reto.length} días de reto! Vas muy bien.`];
+    if (ausencia >= 3) return ['saludando', '¡Volviste! Te estaba esperando.'];
+    if (Math.random() < .5) return null;
+    const op = [['curioso', '¿Qué vamos a inventar hoy?'], ['pensando', 'Mmm… ¿qué zona encendemos ahora?'], ['contento', '¡Qué bueno verte por el barrio!']];
+    if (sug) op.push(['senalando', '¡Por aquí sigue tu ruta!']);
+    if (enc >= 3) op.push(['sorprendido', `¡Mira! Ya hay ${enc} zonas con luz.`]);
+    return CH.azar(op);
+  };
   const estadoZona = id => P.completa(id) ? 'completa' : !P.abierta(id) ? 'cerrada' : P.cuantos(id) ? 'encendida' : 'abierta';
   S.barrio = () => {
     const sug = P.sugerida(), enc = P.zonasEncendidas(), est = P.estrellas();
@@ -116,6 +133,13 @@
     const luces = noche ? CH.ZONAS.map(z => { const [x0, y0, x1, y1] = z.bloque, m = 2.5, a = Math.max(0, x0 - m), b = Math.max(0, y0 - m * .53), w = Math.min(100, x1 + m) - a, h = (y1 + m * .53) - b;
         return `<div class="zona-luz ${estadoZona(z.id)}" style="left:${a}%;top:${b}%;width:${w}%;height:${h}%;--luz:${nivelLuz(z.id)}" aria-hidden="true"><img src="img/fondos/barrio.webp" alt="" style="width:${(10000 / w).toFixed(3)}%;left:${(-a * 100 / w).toFixed(3)}%;top:${(-b * 100 / h).toFixed(3)}%"></div>`; }).join('')
       + (todoListo ? `<div class="mapa-dia" aria-hidden="true">${CH.ilus('mapa', '')}</div>` : '') : '';
+    // Fase A (2.15.0): el manglar que sembró el niño crece en el agua de la Ciénaga; con las aves llegan garzas.
+    const em = CH.etapaManglar ? CH.etapaManglar() : -1;
+    const mio = em >= 0 && noche ? `<div class="mapa-mio" style="--luz:${nivelLuz('cienaga')};--crece:${[.36, .46, .58, .7, .8, .9, 1][em]}" aria-hidden="true">
+        <span class="mio-arbol" style="left:75.6%;top:33.6%"><span class="mio-agua"></span>${CH.ilus('objeto', 'mangleRojo')}</span>
+        ${em >= 5 ? `<span class="mio-arbol mio-chico" style="left:70.4%;top:32.7%"><span class="mio-agua"></span>${CH.ilus('objeto', 'mangleRojo')}</span>` : ''}
+        ${em >= 4 ? `<span class="mio-garza" style="left:81.4%;top:34.3%">${CH.ilus('objeto', 'garza')}</span>` : ''}
+        ${em >= 6 ? `<span class="mio-garza mio-voltea" style="left:66.2%;top:31.4%">${CH.ilus('objeto', 'garza')}</span>` : ''}</div>` : '';
     const bloques = CH.ZONAS.map(z => { const [x0, y0, x1, y1] = z.bloque, e = estadoZona(z.id);
       return `<a class="zona-bloque ${e}" href="${e === 'cerrada' ? '#barrio' : '#zona/' + z.id}" ${e === 'cerrada' ? 'data-cerrada="' + z.id + '"' : ''} tabindex="-1" aria-hidden="true" style="left:${x0}%;top:${y0}%;width:${x1 - x0}%;height:${y1 - y0}%"></a>`; }).join('');
     const zs = sug && CH.zona(sug.zona);
@@ -126,6 +150,7 @@
       : `<a class="seguir-tarjeta" href="#album"><span class="seguir-cara" aria-hidden="true">${CH.cocuyo('celebrando')}</span><span class="crece"><span class="seguir-zona">¡Barrio completo!</span><b>Completa tu álbum</b></span><span class="btn btn-primario btn-chico" aria-hidden="true">Álbum${I.flecha}</span></a>`;
     // Cocuyo espera en la avenida, frente a la manzana de la zona sugerida (sin zona: junto a su estatua).
     const cy = zs ? (zs.bloque[1] + zs.bloque[3]) / 2 - 5 : 28, cx = zs ? (zs.mapa.x < 50 ? 45 : 55) : 50;
+    const reac = reaccionCocuyo(sug, enc);
     CH.pintar(`<div class="pantalla-mapa">
       <header class="barra-mapa">
         <a class="mi-inventor${miMarco()}" href="#casillero" aria-label="Mi taller">${CH.avatar(CH.E.avatar, 'av-mini')}</a>
@@ -138,13 +163,14 @@
       <div class="mapa-marco">
       <div class="mapa" role="group" aria-label="Mapa del barrio">
         <div class="mapa-img" aria-hidden="true">${noche ? CH.ilus('mapaNoche', '') : CH.hayImagen('mapa', '') ? CH.ilus('mapa', '') : mapaRespaldo(false)}</div>
-        ${luces}${bloques}
-        <span class="coc-mapa-pos" style="top:${cy}%;left:${cx}%" aria-hidden="true"><span class="coc-halo"></span>${CH.cocuyo('feliz', 'coc-mapa')}</span>
+        ${luces}${bloques}${mio}
+        <span class="coc-mapa-pos" style="top:${cy}%;left:${cx}%" aria-hidden="true"><span class="coc-halo"></span>${CH.cocuyo(reac ? reac[0] : 'feliz', 'coc-mapa')}${reac ? `<span class="coc-dice${cy < 15 ? ' abajo' : ''}">${esc(reac[1])}</span>` : ''}</span>
         ${zonas}
       </div>
       <div class="flota-abajo">${tarjeta}</div>
       </div>
     </div>${nav('barrio')}`, { clase: 'modo-mapa' });
+    if (reac) setTimeout(() => CH.anunciar('Cocuyo dice: ' + reac[1]), 600);
     // En pantallas bajitas, que la zona sugerida quede a la vista.
     if (zs && innerHeight < 820) { const pin = CH.$main.querySelector(`[data-pin="${zs.id}"]`); if (pin) requestAnimationFrame(() => window.scrollTo(0, Math.max(0, pin.getBoundingClientRect().top + scrollY - innerHeight * .45))); }
     CH.on('[data-cerrada]', 'click', ev => {
@@ -248,16 +274,33 @@
         <h1 class="t-display claro">${esc(titulo)}</h1>
         <p class="claro suave">Terminaste el episodio ${i}: ${esc(ep.titulo)}${/[?!]$/.test(ep.titulo) ? '' : '.'}</p>
         <span class="estrellas cierre-estrellas" role="img" aria-label="${estrellas} de 3 chispas">${[0, 1, 2].map(k => `<span style="--k:${k}">${k < estrellas ? I.estrella : I.estrellaVacia}</span>`).join('')}</span></div>
-      ${cromo ? `<div class="cierre-cromo">${cromoNuevo ? '<span class="cinta-nuevo">¡Cromo nuevo!</span>' : ''}<button class="cromo-t ${cromo.tipo} ${cromoNuevo ? 'aparece' : ''}" data-voltear aria-label="Cromo: ${esc(cromo.t)}. Toca para ver el dato.">${cromoHTML(cromo)}<span class="cromo-brillo" aria-hidden="true"></span></button></div>` : ''}
+      ${cromo && cromoNuevo ? `<div class="cierre-cromo con-sobre"><span class="cinta-nuevo">¡Cromo nuevo!</span><span class="sobre-caja">
+        <button class="cromo-t ${cromo.tipo} volteado en-sobre" data-voltear tabindex="-1" aria-hidden="true" aria-label="Cromo: ${esc(cromo.t)}. Toca para ver el dato.">${cromoHTML(cromo)}<span class="cromo-brillo" aria-hidden="true"></span></button>
+        <button class="sobre" data-sobre style="--zc:${z.color};--zt:${z.tinta}"><span class="sobre-tira" aria-hidden="true"></span><span class="sobre-cuerpo" aria-hidden="true"><span class="sobre-marca">chispa</span><b>Sobre de ${esc(z.nombre)}</b><small>1 cromo · toca para abrir</small></span><span class="solo-lector">Abrir el sobre del cromo nuevo</span></button></span></div>`
+      : cromo ? `<div class="cierre-cromo"><button class="cromo-t ${cromo.tipo}" data-voltear aria-label="Cromo: ${esc(cromo.t)}. Toca para ver el dato.">${cromoHTML(cromo)}<span class="cromo-brillo" aria-hidden="true"></span></button></div>` : ''}
       ${!fin ? `<div class="cierre-avance"><span class="segmentos" aria-hidden="true">${CH.RUTAS[zona].map(e => `<i class="${CH.E.eps[e.id] ? 'si' : ''}"></i>`).join('')}</span><span>${esc(mayus(z.nombre))} · ${n} de ${t} · ${esc(avance)}</span></div>` : ''}
       ${sorpresa ? `<p class="aviso-claro">${CH.cara(sorpresa.p, 'mini-cara')}<span><b>¡Sorpresa!</b> ${esc(sorpresa.dato)} Búscalo en tu mapa.</span></p>` : ''}
       ${plazaNueva ? `<p class="aviso-claro">${CH.cocuyo('senalando', 'mini-cara')}<span>¡Se abrió la Plaza: el taller de inventores!</span></p>` : ''}
       <div class="abajo">${fin ? '<a class="btn btn-primario" href="#diploma">Ver mi diploma</a>' : cromo ? `<a class="btn btn-primario" href="#album/${zona}">${cromoNuevo ? 'Pegar en mi álbum' : 'Ver en mi álbum'}</a>` : `<a class="btn btn-primario" href="#zona/${zona}">Seguir</a>`}<a class="btn btn-claro" href="#barrio">Volver al barrio</a></div>
     </div>`, { clase: 'modo-noche', voz });
-    CH.sonido('cromo');
+    if (!cromoNuevo) CH.sonido('cromo');
     if (completa && nuevo) momento(fin ? 'fin' : plazaNueva ? 'mitad' : 'zona', zona, titulo);
-    setTimeout(() => CH.chispas(CH.$main.querySelector('.cierre-cromo .cromo-t') || CH.$main.querySelector('.coc-cierre'), 24), CH.menosMovimiento() ? 0 : 1300);
+    if (!cromoNuevo) setTimeout(() => CH.chispas(CH.$main.querySelector('.cierre-cromo .cromo-t') || CH.$main.querySelector('.coc-cierre'), 24), CH.menosMovimiento() ? 0 : 1300);
     CH.on('[data-voltear]', 'click', ev => { ev.currentTarget.classList.toggle('volteado'); if (cromo) CH.hablar({ t: cromo.dato }); });
+    // Fase A (2.15.0): el cromo nuevo llega en un sobre del color de la zona. Se rasga, el cromo sale de espaldas y se voltea solo.
+    CH.on('[data-sobre]', 'click', ev => {
+      const sobre = ev.currentTarget, caja = sobre.parentNode, c = caja.querySelector('.cromo-t'), quieto = CH.menosMovimiento();
+      if (sobre.dataset.abierto) return; sobre.dataset.abierto = '1';
+      CH.sonido('toque'); caja.classList.add('abriendo');
+      setTimeout(() => {
+        c.classList.remove('en-sobre'); c.classList.add('sale'); c.removeAttribute('aria-hidden'); c.removeAttribute('tabindex');
+        setTimeout(() => {
+          c.classList.remove('volteado'); CH.sonido(cromo.tipo === 'dorado' ? 'estrella' : 'cromo'); CH.chispas(c, cromo.tipo === 'dorado' ? 36 : 24);
+          if (sorpresa) setTimeout(() => CH.sonido('enciende'), 700);
+          sobre.remove(); c.focus({ preventScroll: true });
+        }, quieto ? 0 : 650);
+      }, quieto ? 0 : 420);
+    });
   };
 
   /* ================= ÁLBUM ================= */
@@ -333,6 +376,21 @@
       setTimeout(() => CH.ir('#album/indice'), CH.menosMovimiento() ? 0 : 950);
     });
   }
+  // Fase A (2.15.0): hoja con los cromos ganados para imprimir, recortar y pegar en el cuaderno.
+  S.stickers = () => {
+    const ganados = CH.cromos().filter(c => c.zona !== 'reto' && tiene(c.id));
+    CH.pintar(`<div class="pantalla stickers">
+      <header class="barra no-imprimir"><a class="btn-redondo" href="#album/indice" aria-label="Volver al álbum">${I.atras}</a>
+        <div class="crece"><h1 class="t-titulo">Mis stickers</h1><span class="t-nota">${ganados.length} cromo${ganados.length === 1 ? '' : 's'} para imprimir</span></div></header>
+      ${ganados.length ? `<p class="t-nota no-imprimir">Imprime esta hoja, recorta cada cromo por la línea punteada y pégalo en tu cuaderno. Mejor con un adulto y unas tijeras de punta roma.</p>
+      <section class="album-hoja hoja-stickers" style="--z:#FFB627" aria-label="Hoja de stickers">
+        <p class="st-cab"><b>chispa</b> · Los cromos de ${CH.genero('{un inventor|una inventora}')} del barrio</p>
+        <ul class="cromos">${ganados.map(c => `<li class="st"><span class="cromo-t mini ${c.tipo}" role="img" aria-label="Cromo: ${esc(c.t)}">${cromoHTML(c)}</span></li>`).join('')}</ul></section>
+      <div class="abajo no-imprimir"><button class="btn btn-primario" data-imprimir>${I.imprimir}Imprimir mi hoja</button></div>`
+      : `<p class="tarjeta">Aún no tienes cromos. Juega un episodio para ganar el primero y aquí aparecerá listo para imprimir.</p>`}
+    </div>${nav('album')}`);
+    CH.on('[data-imprimir]', 'click', () => window.print());
+  };
   function albumIndice(todos, grupos) {
     const nuevos = CH.E.nuevos;
     CH.pintar(`<div class="pantalla album-indice">
@@ -347,6 +405,7 @@
           <span class="seccion-barra" aria-hidden="true"><i style="width:${Math.round(ok / lista.length * 100)}%"></i></span>
           ${hay ? '<span class="seccion-nuevo" aria-hidden="true">Nuevo</span>' : ''}</a></li>`;
       }).join('')}</ul>
+      <a class="btn btn-borde ir-stickers" href="#stickers">${I.imprimir}Hoja de stickers para imprimir</a>
     </div>${nav('album')}`);
   }
   function albumPagina(todos, grupos, g) {

@@ -30,7 +30,7 @@ const servidor = http.createServer((q, r) => {
   };
   await p.goto(B); await p.evaluate(() => localStorage.clear()); await p.goto(B); await p.waitForTimeout(500);
   await axe('apertura'); await p.click('[data-sig]'); await p.waitForTimeout(700); await axe('elección'); await p.click('[data-ok]'); await p.waitForTimeout(400);
-  for (const h of ['barrio', 'zona/casa', 'album', 'album/indice', 'reto', 'casillero', 'bitacora', 'galeria', 'manglar', 'diploma']) { await p.goto(B + '#' + h); await p.waitForTimeout(500); await axe(h); }
+  for (const h of ['barrio', 'zona/casa', 'album', 'album/indice', 'reto', 'casillero', 'bitacora', 'galeria', 'manglar', 'diploma', 'stickers']) { await p.goto(B + '#' + h); await p.waitForTimeout(500); await axe(h); }
   let pasos = 0;
   for (const nivel of ['explorador', 'experto']) {
     const eps = await p.evaluate(n => { const o = []; for (const z in CH.RUTAS) CH.RUTAS[z].forEach(e => o.push([e.id, e.pasos.map((x, i) => (!x.solo || x.solo === n) ? i : -1).filter(i => i >= 0)])); return o; }, nivel);
