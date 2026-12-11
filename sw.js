@@ -1,14 +1,14 @@
 /* chispa · service worker: guarda la app y sus ilustraciones para que abra sin internet. No envía nada a ningún lado. */
 'use strict';
-const VERSION = 'chispa-v2.13.1';
+const VERSION = 'chispa-v2.14.0';
 const VOZ = 'chispa-voz-1';
 importScripts('js/imagenes.js', 'js/audios.js');
-const NUCLEO = ['./', './index.html', './manifest.webmanifest', './css/chispa.css',
+const NUCLEO = ['./', './index.html', './manifest.webmanifest', './css/chispa.min.css',
   './fonts/bricolage.woff2', './fonts/lexend-400.woff2', './fonts/lexend-500.woff2', './fonts/lexend-600.woff2',
-  './js/imagenes.js', './js/audios.js', './js/arte.js', './js/datos/base.js', './js/datos/rutas-1.js', './js/datos/rutas-2.js',
-  './js/datos/rutas-3.js', './js/datos/rutas-4.js', './js/datos/extras.js', './js/nucleo.js', './js/actividades.js', './js/pantallas.js',
-  './js/juegos/motor.js', './js/juegos/banda.js', './js/juegos/reciclador.js', './js/juegos/arroyo.js', './js/juegos/manglar.js',
-  './js/juegos/red.js', './js/juegos/sombra.js', './js/juegos/detective.js',
+  './js/min/imagenes.js', './js/min/audios.js', './js/min/arte.js', './js/min/datos/base.js', './js/min/datos/rutas-1.js', './js/min/datos/rutas-2.js',
+  './js/min/datos/rutas-3.js', './js/min/datos/rutas-4.js', './js/min/datos/extras.js', './js/min/nucleo.js', './js/min/actividades.js', './js/min/pantallas.js',
+  './js/min/juegos/motor.js', './js/min/juegos/banda.js', './js/min/juegos/reciclador.js', './js/min/juegos/arroyo.js', './js/min/juegos/manglar.js',
+  './js/min/juegos/red.js', './js/min/juegos/sombra.js', './js/min/juegos/detective.js',
   './icons/icono.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 const IMGS = (self.IMAGENES || []).map(u => './' + u);
 // 2.11.0 (COD-01): el núcleo va en el caché de la versión; las ilustraciones van en un caché aparte que no se borra

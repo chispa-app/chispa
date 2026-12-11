@@ -13,5 +13,7 @@ jobs:
         with:
           node-version: 20
       - run: npm install --no-audit --no-fund
+      - name: Los archivos minificados están al día
+        run: npm run compilar && git status --porcelain -- css/chispa.min.css js/min && test -z "$(git status --porcelain -- css/chispa.min.css js/min)"
       - run: npx playwright install --with-deps chromium
       - run: npm test

@@ -60,6 +60,14 @@ CH.ACCESORIOS = [
   { id: 'regadera', n: 'Regadera de jardinero', estrellas: 70, o: 'regadera' },
   { id: 'farol', n: 'Farol de luciérnaga', estrellas: 90, o: 'bombillo' }
 ];
+/* 2.14.0 (PED-05): marcos para el avatar, para cuando ya se abrieron todos los accesorios. Se ganan hasta 267 chispas. */
+CH.MARCOS = [
+  { id: 'cocuyo', n: 'Marco Cocuyo', estrellas: 120 },
+  { id: 'manglar', n: 'Marco Manglar', estrellas: 150 },
+  { id: 'arroyo', n: 'Marco Arroyo', estrellas: 180 },
+  { id: 'sol', n: 'Marco Sol', estrellas: 210 },
+  { id: 'feria', n: 'Marco Feria', estrellas: 240 }
+];
 
 /* ---------- Modo aula: 8 sesiones de 45 minutos ---------- */
 CH.AULA = [

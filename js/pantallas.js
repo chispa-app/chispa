@@ -21,6 +21,8 @@
     return `<nav class="nav" aria-label="Secciones">${it('barrio', 'Barrio', 'barrio')}${it('album', 'Álbum', 'album', n ? `<b class="insignia" aria-hidden="true">${n}</b><span class="solo-lector">, ${n} cromo${n > 1 ? 's' : ''} nuevo${n > 1 ? 's' : ''}</span>` : '')}${it('reto', 'Reto', 'reto')}${it('casillero', 'Mi taller', 'casillero')}</nav>`;
   };
   CH.nav = nav;
+  // 2.14.0 (PED-05): el marco elegido, solo si ya está abierto con las chispas de ahora.
+  const miMarco = () => { const m = CH.E.marco && (CH.MARCOS || []).find(x => x.id === CH.E.marco); return m && P.estrellas() >= m.estrellas ? ' marco-' + m.id : ''; };
   const estrellasHTML = (n, max = 3) => `<span class="estrellas" role="img" aria-label="${n} de ${max} chispas">${Array.from({ length: max }, (_, i) => i < n ? I.estrella : I.estrellaVacia).join('')}</span>`;
 
   // 2.11.0 (UX-03): estado vacío con salida: Cocuyo, para qué sirve y un botón al episodio que lo llena.
@@ -126,7 +128,7 @@
     const cy = zs ? (zs.bloque[1] + zs.bloque[3]) / 2 - 5 : 28, cx = zs ? (zs.mapa.x < 50 ? 45 : 55) : 50;
     CH.pintar(`<div class="pantalla-mapa">
       <header class="barra-mapa">
-        <a class="mi-inventor" href="#casillero" aria-label="Mi taller">${CH.avatar(CH.E.avatar, 'av-mini')}</a>
+        <a class="mi-inventor${miMarco()}" href="#casillero" aria-label="Mi taller">${CH.avatar(CH.E.avatar, 'av-mini')}</a>
         <div class="crece"><b class="barra-nombre">${esc((CH.AVATARES.find(a => a.id === CH.E.avatar) || {}).nombre || nivelNombre())}</b>
           <span class="barra-nivel">${nivelNombre()}</span>
           <span class="barra-avance"><span class="segmentos" aria-hidden="true">${CH.ZONAS.map((z, k) => `<i class="${k < enc ? 'si' : ''}"></i>`).join('')}</span><span class="t-nota">${enc} de 8 zonas</span></span></div>
@@ -357,7 +359,7 @@
         <div class="crece"><span class="zona-et-c">${esc(g.n)}</span><h1 class="t-titulo">${esc(g.tema)}</h1></div>
         <span class="pildora" role="img" aria-label="${ok} de ${lista.length} cromos">${ok}/${lista.length}</span></header>
       ${sellos ? '' : `<div class="album-banda" aria-hidden="true">${CH.vista(g.id, 'seccion-fondo')}</div>`}
-      <div class="album-hoja ${sellos ? 'sellos' : ''}">
+      <div class="album-hoja ${sellos ? 'sellos' : ''}${ok === lista.length && lista.length ? ' dorada' : ''}">
         <ul class="cromos">${lista.map(c => {
           const num = sellos ? 'Día ' + (lista.indexOf(c) + 1) : todos.indexOf(c) + 1;
           return tiene(c.id)
@@ -365,7 +367,7 @@
             : `<li><span class="cromo-vacio" role="img" aria-label="Cromo ${num}, sin ganar"><b>${num}</b></span></li>`;
         }).join('')}</ul>
       </div>
-      <div class="album-progreso ${ok === lista.length ? 'completa' : ''}" aria-hidden="true"><span class="ap-barra"><i style="width:${Math.round(ok / lista.length * 100)}%"></i></span><b>${ok === lista.length ? '¡Página completa!' : `${ok} de ${lista.length}`}</b></div>
+      <div class="album-progreso ${ok === lista.length ? 'completa' : ''}" aria-hidden="true"><span class="ap-barra"><i style="width:${Math.round(ok / lista.length * 100)}%"></i></span><b>${ok === lista.length ? '¡Página dorada!' : `${ok} de ${lista.length}`}</b></div>
       <p class="t-nota centrado">${ok ? 'Toca un cromo para darle la vuelta y leer su dato.' : 'Juega los episodios para ganar estos cromos.'}</p>
       <nav class="album-pasar" aria-label="Otras secciones"><a class="btn btn-borde btn-chico" href="#album/${ant.id}">${I.atras}<span>${esc(ant.n)}</span></a><a class="btn btn-borde btn-chico" href="#album/${sig.id}"><span>${esc(sig.n)}</span>${I.flecha}</a></nav>
     </div>${nav('album')}`, { voz: { t: `${g.n}. ${ok} de ${lista.length} cromos.` } });
@@ -554,14 +556,17 @@
     CH.pintar(`<div class="pantalla">
       <h1 class="t-titulo">Mi taller</h1>
       <h2 class="t-sub taller-sec">Mis cosas</h2>
-      <section class="casillero-yo">${CH.avatar(CH.E.avatar, 'av-grande')}<div><b>${nivelNombre()}</b><span class="pildora">${I.estrella}<b>${est}</b> chispas</span><button class="btn btn-borde btn-chico" data-cambiar aria-label="Cambiar inventor o edad">Cambiar</button></div></section>
+      <section class="casillero-yo">${miMarco() ? `<span class="marco-av${miMarco()}">${CH.avatar(CH.E.avatar, 'av-grande')}</span>` : CH.avatar(CH.E.avatar, 'av-grande')}<div><b>${nivelNombre()}</b><span class="pildora">${I.estrella}<b>${est}</b> chispas</span><button class="btn btn-borde btn-chico" data-cambiar aria-label="Cambiar inventor o edad">Cambiar</button></div></section>
       <section><h3 class="t-sub2">Accesorios</h3><p class="t-nota">Se abren con chispas. No hay tienda ni monedas.</p>
         <ul class="accesorios">${CH.ACCESORIOS.map(a => { const ok = est >= a.estrellas; return `<li><button class="acc ${ok ? '' : 'cerrado'}" ${ok ? '' : 'disabled'} data-acc="${a.id}" aria-pressed="${CH.E.accesorio === a.id}">${CH.hayImagen('accesorio', a.id) ? CH.ilus('accesorio', a.id) : CH.ilus('objeto', a.o)}<span>${esc(a.n)}</span><small>${ok ? (CH.E.accesorio === a.id ? 'Puesto' : 'Ponerlo') : a.estrellas + ' chispas'}</small></button></li>`; }).join('')}</ul></section>
+      <section><h3 class="t-sub2">Marcos</h3><p class="t-nota">Para cuando ya tienes muchas chispas. Se ven en tu inventor, aquí y en el mapa.</p>
+        <ul class="accesorios">${CH.MARCOS.map(m => { const ok = est >= m.estrellas, puesto = CH.E.marco === m.id; return `<li><button class="acc ${ok ? '' : 'cerrado'}" ${ok ? '' : 'disabled'} data-marco="${m.id}" aria-pressed="${puesto}"><span class="marco-muestra marco-${m.id}" aria-hidden="true">${CH.avatar(CH.E.avatar, 'av-muestra')}</span><span>${esc(m.n)}</span><small>${ok ? (puesto ? 'Puesto' : 'Ponerlo') : m.estrellas + ' chispas'}</small></button></li>`; }).join('')}</ul></section>
       <section><h2 class="t-sub taller-sec">Misiones en casa</h2>${misiones.length ? `<ul class="lista-misiones">${misiones.map(id => { const ep = todosEps.find(e => e.id === id), m = ep && ep.pasos.find(p => p.tipo === 'mision'); const t = m ? (CH.E.nivel === 'experto' && m.x ? m.x : m.t) : ''; const ok = CH.E.misiones[id]; return `<li class="tarjeta"><p class="t-nota">${esc(ep ? ep.titulo : '')}</p><p>${esc(t)}</p><button class="btn ${ok ? 'btn-borde' : 'btn-oscuro'} btn-chico" data-mision="${id}" aria-pressed="${ok}">${ok ? '¡Hecha!' : 'La hicimos'}</button>${ok && (CH.E.notasMision || {})[id] ? `<span class="t-nota nota-mision">${{ bien: 'Salió bien', regular: 'Más o menos', dificil: 'Fue difícil' }[CH.E.notasMision[id]]}</span>` : ''}</li>`; }).join('')}</ul>` : '<p class="t-nota">Aparecen al terminar la última parte de cada ruta.</p>'}</section>
       <section><h2 class="t-sub taller-sec">Mis registros</h2><div class="fila-enlaces"><a class="btn btn-borde" href="#bitacora">${I.reto}Bitácora</a><a class="btn btn-borde" href="#galeria">${I.lapiz}Galería</a></div>
         <p class="t-nota">Tu manglar está en el mapa, junto a la Ciénaga. <a href="#manglar">Ver mi manglar</a></p></section>
     </div>${nav('casillero')}`);
     CH.on('[data-cambiar]', 'click', () => eleccion());   // 2.12.0 (COD-11): no se toca «visto» hasta confirmar la elección
+    CH.on('[data-marco]', 'click', ev => { const id = ev.currentTarget.dataset.marco; CH.E.marco = CH.E.marco === id ? null : id; CH.guardar(); CH.sonido('toque'); S.casillero(); });
     CH.on('[data-acc]', 'click', ev => { const id = ev.currentTarget.dataset.acc; CH.E.accesorio = CH.E.accesorio === id ? null : id; CH.guardar(); CH.sonido('toque'); S.casillero(); });
     // 2.12.0 (PED-04): al marcar una misión, una pregunta corta de reflexión con tres caras.
     const CARAS = [['bien', 'Salió bien', 'M8 14.5c1.1 1.6 2.4 2.4 4 2.4s2.9-.8 4-2.4'], ['regular', 'Más o menos', 'M8.5 15.5h7'], ['dificil', 'Fue difícil', 'M8 16.6c1.1-1.6 2.4-2.4 4-2.4s2.9.8 4 2.4']];
@@ -793,5 +798,7 @@
   /* ---------- Arranque ---------- */
   CH.arrancar();
   // Precarga el mapa para que el barrio aparezca sin parpadeo.
-  if (CH.hayImagen('mapa', '')) { const im = new Image(); im.src = 'img/fondos/barrio.webp'; }
+  // 2.14.0 (REN-02): después de la carga, para no competir con la apertura en una red lenta.
+  const precargarMapa = () => { if (CH.hayImagen('mapa', '')) { const im = new Image(); im.src = 'img/fondos/barrio.webp'; } };
+  if (document.readyState === 'complete') precargarMapa(); else addEventListener('load', precargarMapa, { once: true });
 })();

@@ -20,7 +20,7 @@
     dias: [],           // fechas en que se abrió la app (para el manglar)
     bitacora: [],       // [{ fecha, bolsas, botellas, luces }]
     misiones: {},       // id de episodio → true si se cumplió
-    inventos: [], dibujos: [], problema: null, accesorio: null,
+    inventos: [], dibujos: [], problema: null, accesorio: null, marco: null,
     sesion: { dia: '', nuevos: 0 },
     aj: Object.assign({}, AJ)
   });
@@ -380,7 +380,10 @@
       // 2.12.0 (COD-04): si llega una versión nueva mientras la app está abierta, se ofrece recargar (nunca a la fuerza).
       const habiaVersion = !!navigator.serviceWorker.controller;
       navigator.serviceWorker.addEventListener('controllerchange', () => { if (habiaVersion) CH.avisoNuevo(); });
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      // 2.14.0 (REN-02): se registra cuando la página terminó de cargar, para que la descarga de las 192 ilustraciones
+      // no le quite red a la primera pantalla en un celular lento.
+      const registrar = () => navigator.serviceWorker.register('sw.js').catch(() => {});
+      if (document.readyState === 'complete') registrar(); else addEventListener('load', registrar, { once: true });
     }
   };
 })();

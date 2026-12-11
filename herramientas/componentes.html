@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>chispa · componentes de referencia</title>
+<link rel="stylesheet" href="../css/chispa.css">
+<style>
+  /* Solo para esta página de referencia (VIS-04, 2.14.0). No forma parte de la app. */
+  body { background: var(--papel); color: var(--carbon); font-family: var(--texto); margin: 0; }
+  .ref { max-width: 960px; margin: 0 auto; padding: var(--e7) var(--e5) 80px; display: grid; gap: var(--e8); }
+  .ref h1 { font: 800 var(--f-display)/1.05 var(--titulo); margin: 0; }
+  .ref h2 { font: 800 var(--f-sub)/1.2 var(--titulo); margin: 0 0 var(--e4); padding-bottom: var(--e2); border-bottom: var(--borde-suave); }
+  .ref .fila { display: flex; flex-wrap: wrap; gap: var(--e4); align-items: center; }
+  .muestra { width: 132px; border-radius: var(--r-m); overflow: hidden; border: var(--borde-suave); background: var(--blanco); font-size: var(--f-mini); }
+  .muestra i { display: block; height: 64px; }
+  .muestra span { display: block; padding: var(--e2); line-height: 1.35; }
+  .muestra code { font-size: 12px; color: var(--carbon-suave); }
+  .tipo { display: grid; grid-template-columns: 150px 1fr; gap: var(--e3); align-items: baseline; }
+  .tipo code { color: var(--carbon-suave); font-size: var(--f-mini); }
+  .caja { width: 72px; height: 72px; background: var(--crema); border: var(--borde-suave); display: grid; place-items: center; font-size: var(--f-mini); }
+  .ancho { width: 320px; }
+  .ref .marco-muestra { width: 72px; height: 72px; background: linear-gradient(var(--crema), var(--crema)) padding-box, var(--marco) border-box; }
+</style>
+</head>
+<body>
+<main class="ref">
+  <header>
+    <h1>chispa · componentes de referencia</h1>
+    <p class="t-nota">Los tokens y las piezas de la interfaz tal como los dibuja <code>css/chispa.css</code>. Antes de crear un color, un tamaño de letra o un botón nuevo, buscarlo aquí. Regla de oro: lo que se toca tiene borde oscuro y sombra dura; lo que solo informa tiene borde suave o ninguno; lo bloqueado tiene borde punteado.</p>
+  </header>
+
+  <section>
+    <h2>Color</h2>
+    <div class="fila" id="colores"></div>
+  </section>
+
+  <section>
+    <h2>Tipografía</h2>
+    <div class="tipo"><code>--f-display 34</code><span style="font: 800 var(--f-display)/1.05 var(--titulo)">¿Y si lo inventas tú?</span></div>
+    <div class="tipo"><code>--f-titulo 28</code><span class="t-titulo">Mi taller</span></div>
+    <div class="tipo"><code>--f-sub 22</code><span class="t-sub">Misiones en casa</span></div>
+    <div class="tipo"><code>--f-cuerpo 18</code><span style="font-size: var(--f-cuerpo)">Lo limpio y seco se vuelve a usar.</span></div>
+    <div class="tipo"><code>--f-chico 16</code><span style="font-size: var(--f-chico)">Toca una caneca.</span></div>
+    <div class="tipo"><code>--f-nota 15</code><span class="t-nota">Se abren con chispas. No hay tienda ni monedas.</span></div>
+    <div class="tipo"><code>--f-mini 13</code><span style="font-size: var(--f-mini)">120 chispas</span></div>
+    <p class="t-nota">Títulos: Bricolage. Texto: Lexend. Fuera de esta escala solo quedan tamaños de piezas puntuales (cromos, mapa, juegos), siempre en píxeles enteros.</p>
+  </section>
+
+  <section>
+    <h2>Espacios y radios</h2>
+    <div class="fila" id="espacios"></div>
+    <div class="fila" id="radios" style="margin-top: var(--e4)"></div>
+  </section>
+
+  <section>
+    <h2>Botones</h2>
+    <div class="fila ancho" style="flex-direction: column; align-items: stretch">
+      <button class="btn btn-primario">Encender mi barrio</button>
+      <button class="btn btn-oscuro">La hicimos</button>
+      <button class="btn btn-borde">Bitácora</button>
+    </div>
+    <div class="fila" style="margin-top: var(--e4)">
+      <button class="btn btn-borde btn-chico">Cambiar</button>
+      <button class="btn-redondo" aria-label="Escuchar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></button>
+      <span class="pildora"><b>86</b> chispas</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Accesorios y marcos</h2>
+    <ul class="accesorios ancho">
+      <li><button class="acc"><span class="marco-muestra marco-cocuyo"></span><span>Abierto</span><small>Ponerlo</small></button></li>
+      <li><button class="acc" aria-pressed="true"><span class="marco-muestra marco-feria"></span><span>Puesto</span><small>Puesto</small></button></li>
+      <li><button class="acc cerrado" disabled><span class="marco-muestra marco-sol"></span><span>Cerrado</span><small>210 chispas</small></button></li>
+    </ul>
+    <div class="fila" style="margin-top: var(--e4)">
+      <span class="marco-muestra marco-cocuyo"></span><span class="marco-muestra marco-manglar"></span><span class="marco-muestra marco-arroyo"></span><span class="marco-muestra marco-sol"></span><span class="marco-muestra marco-feria"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tarjeta y hoja</h2>
+    <div class="ancho" style="display: grid; gap: var(--e4)">
+      <div class="tarjeta"><p class="t-nota">Cuadra 4</p><p>Lleva una bolsa de tela a la tienda esta semana.</p></div>
+      <h2 class="hoja-titulo" style="border: 0; padding: 0; margin: 0">Toca lo que gasta energía sin que nadie lo use.</h2>
+    </div>
+  </section>
+</main>
+<script>
+  // Lee los tokens de :root para que esta página nunca se quede atrás de la hoja de estilos.
+  const css = getComputedStyle(document.documentElement);
+  const props = [...document.styleSheets].flatMap(s => { try { return [...s.cssRules]; } catch (e) { return []; } })
+    .filter(r => r.selectorText === ':root').flatMap(r => [...r.style]).filter(p => p.startsWith('--'));
+  const caja = (cont, html) => document.getElementById(cont).insertAdjacentHTML('beforeend', html);
+  props.forEach(p => {
+    const v = css.getPropertyValue(p).trim();
+    if (/^#[0-9a-f]{6}$/i.test(v)) caja('colores', `<div class="muestra"><i style="background:${v}"></i><span><b>${p}</b><br><code>${v}</code></span></div>`);
+    else if (/^--e\d$/.test(p)) caja('espacios', `<div class="caja" style="width:${v};height:${v};min-width:4px"></div><code>${p} ${v}</code>`);
+    else if (/^--r-(s|m|l|xl)$/.test(p)) caja('radios', `<div class="caja" style="border-radius:${v}">${p}</div>`);
+  });
+</script>
+</body>
+</html>
