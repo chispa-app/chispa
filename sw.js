@@ -1,6 +1,6 @@
 /* chispa · service worker: guarda la app y sus ilustraciones para que abra sin internet. No envía nada a ningún lado. */
 'use strict';
-const VERSION = 'chispa-v2.15.0';
+const VERSION = 'chispa-v2.15.1';
 const VOZ = 'chispa-voz-1';
 importScripts('js/imagenes.js', 'js/audios.js');
 const NUCLEO = ['./', './index.html', './manifest.webmanifest', './css/chispa.min.css',
@@ -9,7 +9,7 @@ const NUCLEO = ['./', './index.html', './manifest.webmanifest', './css/chispa.mi
   './js/min/datos/rutas-3.js', './js/min/datos/rutas-4.js', './js/min/datos/extras.js', './js/min/nucleo.js', './js/min/actividades.js', './js/min/pantallas.js',
   './js/min/juegos/motor.js', './js/min/juegos/banda.js', './js/min/juegos/reciclador.js', './js/min/juegos/arroyo.js', './js/min/juegos/manglar.js',
   './js/min/juegos/red.js', './js/min/juegos/sombra.js', './js/min/juegos/detective.js',
-  './icons/icono.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
+  './icons/favicon.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 const IMGS = (self.IMAGENES || []).map(u => './' + u);
 // 2.11.0 (COD-01): el núcleo va en el caché de la versión; las ilustraciones van en un caché aparte que no se borra
 // al publicar una versión nueva. Se guardan una por una, de a 6, y si alguna falla la instalación sigue: esa imagen
