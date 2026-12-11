@@ -49,7 +49,7 @@ CH.RUTAS.arroyo = [
         cierre: { t: 'Si la basura no queda en la calle, el arroyo no la arrastra.' } },
       { tipo: 'estima', pide: { t: '¿Cuántos kilómetros de arroyos crees que ha canalizado Barranquilla desde 2008?' },
         min: 0, max: 150, paso: 5, inicio: 20, unidad: 'kilómetros', r: 70, tol: 0.08,
-        revela: { t: 'Unos 70 kilómetros, según la Alcaldía. Aun así, la basura en la calle sigue tapando el camino del agua.' }, fuente: 'arroyos70' }
+        revela: { t: 'Unos 70 kilómetros, según la Alcaldía. Aun así, la basura en la calle sigue tapando el camino del agua.', x: 'Unos 70 kilómetros desde 2008, según la Alcaldía: cerca de 4 kilómetros por año. Aun así, la basura en la calle sigue tapando el camino del agua.' }, fuente: 'arroyos70' }
     ]
   },
   {
@@ -63,7 +63,7 @@ CH.RUTAS.arroyo = [
       ] },
       { tipo: 'juego', juego: 'arroyo', nivel: 1 },
       { tipo: 'dato', pide: { t: '¿Cuánta basura había sacado la trampa del arroyo León hasta 2024?' }, ops: ['40 toneladas', '400 toneladas', '4.000 toneladas'], r: 2,
-        revela: { t: 'Cerca de 4.000 toneladas. Todo eso no llegó a la ciénaga.' },
+        revela: { t: 'Cerca de 4.000 toneladas. Todo eso no llegó a la ciénaga.', x: 'Cerca de 4.000 toneladas: 10 veces 400 y 100 veces 40. Todo eso no llegó a la ciénaga.' },
         picto: { o: 'bolsa', total: 8, on: 8, ley: 'Cada bolsa equivale a 500 toneladas' }, fuente: 'trampa' }
     ]
   },
@@ -118,7 +118,7 @@ CH.RUTAS.cienaga = [
         antes: { r: 'Sin manglar', img: 'ad-costa-antes', cielo: '#D7E9EC', esc: [{ o: 'ola', x: 6, y: 46, s: 34 }, { o: 'ola', x: 30, y: 52, s: 30 }, { o: 'casa', x: 64, y: 24, s: 28 }] },
         despues: { r: 'Con manglar', img: 'ad-costa-despues', cielo: '#DDEFE3', esc: [{ o: 'ola', x: 4, y: 56, s: 20 }, { o: 'mangle', x: 28, y: 22, s: 30 }, { o: 'mangle', x: 44, y: 30, s: 24 }, { o: 'casa', x: 70, y: 26, s: 24 }] },
         pregunta: { t: '¿Qué hicieron los manglares cuando pasó el huracán Iota?', ops: ['Las casas detrás del manglar sufrieron menos daño', 'El manglar atrajo el huracán', 'No hicieron nada'], r: 0, e: 'Las raíces frenan el agua y protegen la costa.', fuente: 'iota' } },
-      { tipo: 'une', pide: { t: 'Une cada animal con su lugar en el manglar.' },
+      { tipo: 'une', pide: { t: 'Une cada animal con su lugar en el manglar.', x: 'Une cada animal con su lugar en el manglar. Piensa en cómo come cada uno.' },
         pares: [
           { a: { o: 'cangrejo', n: 'Cangrejo' }, b: { o: 'barro', n: 'El barro entre raíces' }, e: 'Hace cuevas en el barro.' },
           { a: { o: 'garza', n: 'Garza' }, b: { o: 'ola', n: 'La orilla, pescando' }, e: 'Camina despacio y pesca.' },
@@ -137,7 +137,7 @@ CH.RUTAS.cienaga = [
         { t: 'Y el manglar es un guardián muy bueno de ese carbono.' }
       ] },
       { tipo: 'dato', pide: { t: 'Manglares, pastos marinos y marismas: ¿cuánto del carbono enterrado en el fondo del mar guardan?' }, ops: ['Casi nada', 'La mitad', 'Todo'], r: 1,
-        revela: { t: 'La mitad, aunque ocupan muy poquito espacio. Por eso cuidarlos ayuda al clima.' },
+        revela: { t: 'La mitad, aunque ocupan muy poquito espacio. Por eso cuidarlos ayuda al clima.', x: 'La mitad, aunque ocupan muy poquito espacio. En proporción a su tamaño, son de los mejores guardianes de carbono del planeta.' },
         picto: { o: 'mangle', total: 2, on: 1, cols: 2, ley: 'Del carbono enterrado en el fondo del mar' }, fuente: 'manglar' },
       { tipo: 'ordena', pide: { t: 'Ordena los mangles desde el agua hacia la tierra.' },
         pasos: [

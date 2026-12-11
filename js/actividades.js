@@ -206,6 +206,8 @@
   ACT.busca = (p, ctx) => {
     const cosas = CH.nivel(p, 'cosas'), meta = cosas.filter(c => c.si).length;
     let halladas = 0;
+    // 2.13.0 (VIS-02): un paso puede traer su propio fondo (Techos 4 busca dentro de la casa, no en la azotea).
+    if (p.fondo && CH.hayImagen('fondo', p.fondo)) { const f = CH.$main.querySelector('.ep-fondo'); if (f) f.innerHTML = CH.fondo(p.fondo); }
     ctx.lienzo.innerHTML = `<div class="busca" role="group" aria-label="${esc(T(p.pide))}">${cosas.map((c, j) =>
       `<button class="busca-c" style="left:${c.x}%;top:${c.y}%" data-j="${j}" aria-label="${esc(c.n)}">${CH.ilus('objeto', c.o)}</button>`).join('')}</div>`;
     ctx.hoja.innerHTML = `<h2 class="hoja-titulo">${esc(T(p.pide))}</h2><p class="contador" aria-live="polite"><b data-n>0</b> de ${meta}</p><div data-acciones class="acciones"></div>`;
@@ -536,7 +538,7 @@
   ACT.mision = (p, ctx) => {
     const t = T(CH.E.nivel === 'experto' && p.x ? { t: p.x } : { t: p.t });
     ctx.lienzo.innerHTML = `<div class="mision-c"><span class="chip-act">Misión en casa · con un adulto</span><p class="mision-t">${esc(t)}</p></div>`;
-    ctx.hoja.innerHTML = `<p class="t-nota">Márquenla como cumplida en Casillero cuando la hagan.</p><div data-acciones class="acciones"><button class="btn btn-primario" data-ok>¡Acepto la misión!</button></div>`;
+    ctx.hoja.innerHTML = `<p class="t-nota">Márquenla como cumplida en «Mi taller» cuando la hagan.</p><div data-acciones class="acciones"><button class="btn btn-primario" data-ok>¡Acepto la misión!</button></div>`;
     CH.hablar({ t: 'Tu misión en casa: ' + t });
     CH.on('[data-ok]', 'click', () => { if (!(ctx.ep.id in CH.E.misiones)) CH.E.misiones[ctx.ep.id] = false; CH.guardar(); CH.sonido('estrella'); ctx.terminar(); }, ctx.hoja);
   };

@@ -1400,3 +1400,51 @@ html:has(.nav) { scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom,
 /* COD-09: la región de anuncios para lectores de pantalla ya no agrega 1 px de alto a la página. */
 #anuncio.solo-lector { position: fixed !important; top: 0; left: 0; }
 .aviso-nuevo b, .aviso-guardado b { color: var(--carbon); }
+
+/* ================= 2.13.0 · proyectos clave ================= */
+/* COD-02: código de respaldo. */
+.codigo-respaldo { width: 100%; font-family: ui-monospace, monospace; font-size: 13px; line-height: 1.35; padding: var(--e2); border-radius: var(--r-s); border: 2px solid var(--carbon); background: var(--crema); color: var(--carbon); word-break: break-all; resize: vertical; }
+/* UX-02: «Mi taller» separado en Mis cosas, Misiones y Mis registros; el manglar vive en el mapa. */
+.t-sub2 { font-family: var(--titulo); font-weight: 700; font-size: var(--f-cuerpo); margin: 0; }
+.taller-sec { margin-top: var(--e3); padding-top: var(--e3); border-top: 2px dashed var(--linea); }
+.taller-sec:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+.mapa-manglar { position: absolute; left: 0; top: 26px; transform: translateX(-50%); width: 44px; height: 44px; border-radius: 50%; border: var(--borde); background: var(--hoja-clara); box-shadow: var(--sombra-dura-s); display: grid; place-items: center; z-index: 2; }
+.mapa-manglar svg, .mapa-manglar img { width: 34px; height: 34px; }
+/* PED-03: repaso de la semana. */
+.repaso { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e3); color: var(--carbon); }
+.repaso-dato { font-size: var(--f-cuerpo); font-weight: 500; margin: 0; }
+.repaso-ops { display: flex; flex-direction: column; gap: var(--e2); }
+.repaso-ops .btn.bien { background: var(--hoja-clara); border-color: var(--hoja); }
+.repaso-ops .btn.mal { border-style: dashed; }
+/* ANI-02 / GLO-01: momento de encender una zona, la mitad del barrio y el barrio entero. */
+@property --m-r { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+.momento { position: fixed; inset: 0; z-index: 80; overflow: hidden; background: #120E18; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: var(--e5) var(--lado) calc(var(--e5) + env(safe-area-inset-bottom, 0px)); gap: var(--e3); animation: m-entra .35s ease both; }
+.momento.sale { animation: m-sale .35s ease both; }
+@keyframes m-entra { from { opacity: 0; } }
+@keyframes m-sale { to { opacity: 0; } }
+.momento-mapa { position: absolute; left: 50%; top: 40%; width: min(130vw, 640px); aspect-ratio: 1400 / 2662; transform: translate(-50%, calc(-1 * var(--y))); }
+.m-fin .momento-mapa { top: 50%; width: auto; height: 118vh; transform: translate(-50%, -50%); }
+.momento-mapa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.m-dia { --m-r: 0%; -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), #000 var(--m-r), transparent calc(var(--m-r) + 10%)); mask-image: radial-gradient(circle at var(--x) var(--y), #000 var(--m-r), transparent calc(var(--m-r) + 10%)); animation: m-abre 2.4s .6s cubic-bezier(.3,.7,.3,1) forwards; }
+.m-zona .m-dia { --m-max: 22%; } .m-mitad .m-dia { --m-max: 42%; } .m-fin .m-dia { --m-max: 140%; animation-duration: 3.6s; }
+@keyframes m-abre { to { --m-r: var(--m-max); } }
+.m-luces i { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #FFE58A; box-shadow: 0 0 10px 4px rgba(255, 214, 77, .75); opacity: 0; animation: m-luz .5s var(--d) ease-out forwards; }
+@keyframes m-luz { 0% { opacity: 0; transform: scale(.2); } 60% { opacity: 1; transform: scale(1.5); } 100% { opacity: .9; transform: scale(1); } }
+.momento-txt { position: relative; z-index: 1; text-align: center; display: flex; flex-direction: column; align-items: center; gap: var(--e2); padding: var(--e4); border-radius: var(--r-l); background: rgba(18, 14, 24, .72); max-width: 30rem; opacity: 0; animation: m-texto .5s 1.5s ease forwards; }
+.momento-txt p { margin: 0; }
+@keyframes m-texto { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.m-caras { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; }
+.m-caras > span { opacity: 0; animation: m-texto .4s calc(1.9s + var(--k) * .12s) ease forwards; }
+.m-cara { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #FFE58A; background: var(--crema); object-fit: cover; }
+.momento-seguir { position: relative; z-index: 1; min-width: 12rem; }
+html[data-movimiento="menos"] .momento *, html[data-movimiento="menos"] .momento { animation-duration: .01ms !important; animation-delay: 0s !important; }
+@media (prefers-reduced-motion: reduce) { .momento *, .momento { animation-duration: .01ms !important; animation-delay: 0s !important; } }
+/* VIS-02: en «Busca» los objetos se apoyan en la escena (sombra de contacto y un brillo suave), sin el círculo blanco. */
+.busca-c { border: 0; background: none; box-shadow: none; padding: 4px; border-radius: var(--r-m); }
+.busca-c::before { content: ""; position: absolute; left: 14%; right: 14%; bottom: 2px; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(43,33,29,.45), rgba(43,33,29,0)); z-index: -1; }
+.busca-c img.obj3d, .busca-c .ilus, .busca-c svg { position: relative; filter: drop-shadow(0 0 1.5px rgba(255,250,242,.95)) drop-shadow(0 0 1.5px rgba(255,250,242,.95)) drop-shadow(0 4px 4px rgba(43,33,29,.25)); }
+.busca-c:not(.hallado)::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,229,138,.55), rgba(255,229,138,0)); z-index: -2; animation: busca-pista 2.6s ease-in-out infinite; }
+@keyframes busca-pista { 0%, 100% { opacity: .25; } 50% { opacity: .8; } }
+.busca-c:focus-visible { outline: 3px solid var(--carbon); outline-offset: 2px; }
+.busca-c.hallado { border: 0; background: radial-gradient(closest-side, rgba(228,243,234,.95), rgba(228,243,234,.6) 70%, rgba(228,243,234,0)); box-shadow: 0 0 0 3px var(--hoja); }
+@media (prefers-reduced-motion: reduce) { .busca-c::after { animation: none; } }

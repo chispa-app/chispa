@@ -59,6 +59,33 @@
   }
   CH.borrarTodo = () => { CH.E = BASE(); CH.guardar(); aplicarAjustes(); };
 
+  /* ================= RESPALDO DEL AVANCE (2.13.0, COD-02) ================= */
+  // Pide al navegador que no borre el almacenamiento (Safari lo borra a los 7 días si la app no está instalada).
+  CH.persistir = () => { try { if (navigator.storage && navigator.storage.persist) return navigator.storage.persist(); } catch (e) { /* sin soporte */ } return Promise.resolve(false); };
+  // Código de respaldo: el avance sin los dibujos (que pesan mucho), comprimido y en texto seguro para copiar.
+  const B64 = { a: u8 => btoa(String.fromCharCode(...u8)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''),
+    de: t => { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; return Uint8Array.from(atob(t), c => c.charCodeAt(0)); } };
+  const flujo = async (u8, Tipo) => new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new Tipo('gzip'))).arrayBuffer());
+  CH.codigoRespaldo = async () => {
+    const copia = Object.assign({}, CH.E, { dibujos: [], boceto: null });
+    const u8 = new TextEncoder().encode(JSON.stringify(copia));
+    return window.CompressionStream ? 'CH2' + B64.a(await flujo(u8, CompressionStream)) : 'CH1' + B64.a(u8);
+  };
+  CH.leerRespaldo = async codigo => {
+    const t = (codigo || '').replace(/\s+/g, '');
+    if (!/^CH[12][A-Za-z0-9_-]+$/.test(t)) throw new Error('formato');
+    let u8 = B64.de(t.slice(3));
+    if (t[2] === '2') { if (!window.DecompressionStream) throw new Error('navegador'); u8 = await flujo(u8, DecompressionStream); }
+    const g = JSON.parse(new TextDecoder().decode(u8));
+    if (!g || g.v !== 2 || typeof g.eps !== 'object') throw new Error('contenido');
+    return g;
+  };
+  CH.restaurar = g => {
+    const actuales = { dibujos: CH.E.dibujos, boceto: CH.E.boceto };
+    const b = BASE(); CH.E = Object.assign(b, g, actuales); CH.E.aj = Object.assign({}, AJ, g.aj || {});
+    CH.guardar(); aplicarAjustes();
+  };
+
   const pad = n => String(n).padStart(2, '0');
   CH.hoy = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
   function registrarDia() {
@@ -91,6 +118,13 @@
   /* ================= VOZ ================= */
   // Usa archivos grabados si existen (js/audios.js los lista); si no, la voz del sistema.
   const GRABADAS = new Set(window.AUDIOS || []);
+  // 2.13.0 (AUD-01): cada línea de escena tiene su voz grabada: audio/esc-<episodio>-<paso>-<línea>.mp3.
+  // Las líneas con variante de género ({mijo|mija}) tienen dos archivos: …-m y …-f, según el avatar.
+  if (CH.RUTAS) for (const z in CH.RUTAS) CH.RUTAS[z].forEach(e => e.pasos.forEach((p, pi) => {
+    if (p.tipo !== 'escena' || !p.lineas) return;
+    p.lineas.forEach((l, li) => { const o = typeof l === 'string' ? (p.lineas[li] = { t: l }) : l; if (!o.v) o.v = `esc-${e.id}-${pi}-${li}`; });
+  }));
+  const idVoz = l => { if (!l || !l.v) return null; return /\{[^}]*\|[^}]*\}/.test(l.t || '') ? l.v + (CH.esInventora && CH.esInventora() ? '-f' : '-m') : l.v; };
   let audio = null, ultima = null, vozElegida = null;
   function elegirVoz() {
     if (!('speechSynthesis' in window)) return null;
@@ -112,15 +146,21 @@
     ultima = l;
     if (!CH.E.aj.voz) return;
     if (CH.E.aj.vozAlTocar && !porToque) return;
-    const id = l && l.v;
+    const id = idVoz(l);
     if (id && GRABADAS.has(id)) {
       try {
-        audio = new Audio('audio/' + id + '.mp3'); audio.playbackRate = CH.E.aj.vozLenta ? 0.85 : 1;
-        if (fin) audio.onended = fin;
-        const p = audio.play(); if (p && p.catch) p.catch(() => {});
-      } catch (e) { /* sin audio */ }
+        const a = audio = new Audio('audio/' + id + '.mp3'); a.playbackRate = CH.E.aj.vozLenta ? 0.85 : 1;
+        if (fin) a.onended = fin;
+        // Si el archivo no carga (sin internet la primera vez), habla la voz del sistema.
+        const sintetica = () => { if (audio === a) { audio = null; sintetizar(t, fin); } };
+        a.onerror = sintetica;
+        const p = a.play(); if (p && p.catch) p.catch(e => { if (e && e.name !== 'NotAllowedError' && e.name !== 'AbortError') sintetica(); });
+      } catch (e) { sintetizar(t, fin); }
       return;
     }
+    sintetizar(t, fin);
+  };
+  function sintetizar(t, fin) {
     if (!('speechSynthesis' in window)) return;
     try {
       const u = new SpeechSynthesisUtterance(t.replace(/«|»/g, ''));
@@ -136,8 +176,19 @@
   /* ================= SONIDOS (sintetizados, sin archivos) ================= */
   let ctx = null;
   const NOTAS = { bien: [660, 880], casi: [440, 392], toque: [540], enciende: [523, 659, 784, 1047], cromo: [784, 988, 1175, 1568], pop: [700], pasa: [380, 300], estrella: [988, 1319] };
+  // 2.13.0 (AUD-03): efectos grabados (audio/efecto-<tipo>.mp3) para encender, cromo, acierto, casi, toque y estrella;
+  // los demás, y cualquiera que no cargue, siguen con los tonos generados.
+  const EFECTOS = {};
   CH.sonido = tipo => {
     if (!CH.E.aj.voz) return;
+    if ((window.AUDIOS || []).includes('efecto-' + tipo)) {
+      try {
+        const base = EFECTOS[tipo] || (EFECTOS[tipo] = new Audio('audio/efecto-' + tipo + '.mp3'));
+        const a = base.paused ? base : base.cloneNode(); a.currentTime = 0; a.volume = tipo === 'toque' ? 0.6 : 0.9;
+        const p = a.play(); if (p && p.catch) p.catch(() => {});
+        return;
+      } catch (e) { /* sigue con el tono */ }
+    }
     try {
       ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
       (NOTAS[tipo] || [600]).forEach((f, i) => {
@@ -172,6 +223,7 @@
   };
   const COC_VIEJO = { celebrando: 'bien', saludando: 'hola', feliz: 'bien', curioso: 'idea', sorprendido: 'casi', pensando: 'pensando', senalando: 'idea', dormido: 'descansa' };
   CH.hayImagen = (tipo, id) => HAY.has(RUTA[tipo](id));
+  CH.rutaImg = (tipo, id) => RUTA[tipo](id);
   // Devuelve HTML de una ilustración: <img> si existe el archivo; si no, un respaldo dibujado.
   CH.ilus = (tipo, id, o = {}) => {
     const src = RUTA[tipo](id), cls = 'ilus ilus-' + tipo + (o.cls ? ' ' + o.cls : ''), alt = o.alt || '';
@@ -322,6 +374,8 @@
   CH.arrancar = () => {
     aplicarAjustes();
     ruta();
+    // 2.13.0 (COD-02): pedir almacenamiento persistente sin molestar (Firefox muestra un aviso, ahí se pide desde Adultos).
+    if (!/Firefox\//.test(navigator.userAgent)) CH.persistir();
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       // 2.12.0 (COD-04): si llega una versión nueva mientras la app está abierta, se ofrece recargar (nunca a la fuerza).
       const habiaVersion = !!navigator.serviceWorker.controller;

@@ -77,7 +77,7 @@ CH.RUTAS.plaza = [
         { t: '¡{Bienvenido|Bienvenida} al taller de inventores! Soy Julián y aquí inventamos con lo que tenemos.' },
         { t: 'Muchos inventos copian ideas de la naturaleza. Se llama biomimética.' }
       ] },
-      { tipo: 'une', quien: 'julian', pide: { t: 'Une cada invento con lo que lo inspiró.' },
+      { tipo: 'une', quien: 'julian', pide: { t: 'Une cada invento con lo que lo inspiró.', x: 'Une cada invento con lo que lo inspiró. Copiar soluciones de la naturaleza se llama biomimética.' },
         pares: [
           { a: { o: 'velcro', n: 'El velcro' }, b: { o: 'cadillo', n: 'Semillas que se pegan a la ropa' }, e: 'Tienen ganchitos que se enganchan.' },
           { a: { o: 'tren', n: 'La nariz del tren bala' }, b: { o: 'martin', n: 'El pico del martín pescador' }, e: 'Entra al agua sin salpicar.' },
@@ -85,7 +85,7 @@ CH.RUTAS.plaza = [
           { a: { o: 'ventana', n: 'Vidrio que las aves ven' }, b: { o: 'arana', n: 'La tela de araña' }, e: 'Refleja una luz que las aves sí ven.' }
         ], fuente: 'biomimetica' },
       { tipo: 'dato', quien: 'cocuyo', pide: { t: '¿Cuánto calor produce la luz de una luciérnaga como yo?' }, ops: ['Mucho, como un bombillo viejo', 'Casi nada', 'Tanto como una vela'], r: 1,
-        revela: { t: 'Casi nada: es luz fría. Los inventores la estudian para hacer luces que gasten menos.' }, fuente: 'luciernaga' }
+        revela: { t: 'Casi nada: es luz fría. Los inventores la estudian para hacer luces que gasten menos.', x: 'Casi nada: es luz fría. Un bombillo viejo gastaba casi toda su energía en calor y muy poca en luz.' }, fuente: 'luciernaga' }
     ]
   },
   {

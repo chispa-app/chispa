@@ -42,7 +42,7 @@ CH.RUTAS.techos = [
         listo: { t: '¡Se prendió!' }, e: { t: 'El panel capta el sol, la batería guarda y el bombillo alumbra.' } },
       { tipo: 'estima', pide: { t: 'En 2022, Colombia tenía unos 200 megavatios de energía solar y eólica. ¿Cuántos crees que tenía en 2026?' },
         min: 0, max: 6000, paso: 100, inicio: 600, unidad: 'megavatios', r: 4626, tol: 0.08,
-        revela: { t: 'Más de 4.600. ¡En cuatro años se multiplicó más de veinte veces!' },
+        revela: { t: 'Más de 4.600. ¡En cuatro años se multiplicó más de veinte veces!', x: 'Más de 4.600. Pasar de 200 a 4.626 es multiplicar por 23 en cuatro años.' },
         picto: { o: 'sol', comparar: [{ etiqueta: '2022', valor: 200 }, { etiqueta: '2026', valor: 4626 }], unidad: 500, ley: 'Cada sol equivale a 500 megavatios' }, fuente: 'minenergia' }
     ]
   },
@@ -65,7 +65,7 @@ CH.RUTAS.techos = [
         ] },
       { tipo: 'juego', juego: 'red', nivel: 1 },
       { tipo: 'dato', pide: { t: '¿Qué parte de la capacidad eléctrica de Colombia viene ya del sol y del viento?' }, ops: ['1 de cada 50', 'Casi 1 de cada 5', 'La mitad'], r: 1,
-        revela: { t: 'Casi 1 de cada 5 partes. Y sigue creciendo.' },
+        revela: { t: 'Casi 1 de cada 5 partes. Y sigue creciendo.', x: 'Casi 1 de cada 5: el 19 % de la capacidad en julio de 2026, según MinEnergía. Y sigue creciendo.' },
         picto: { o: 'sol', total: 5, on: 1, ley: 'De cada 5 partes de la capacidad eléctrica' }, fuente: 'minenergia' },
       { tipo: 'dato', solo: 'experto', pide: { t: 'Dos fuentes, dos cifras. XM contó el sol en 7,6 % de la capacidad, en diciembre de 2025. MinEnergía contó el sol y el viento en 19 %, en julio de 2026. ¿Por qué no coinciden?' },
         ops: ['Una de las dos miente', 'Miden cosas distintas y en fechas distintas', 'Los números cambian solos'], r: 1,
@@ -80,13 +80,13 @@ CH.RUTAS.techos = [
         { t: 'Hay energía que se gasta sin que nadie la use: luces en cuartos vacíos, cargadores conectados sin nada.' },
         { t: 'Vamos a cazarla. ¡Mira bien!', exp: 'feliz' }
       ] },
-      { tipo: 'busca', pide: { t: 'Toca lo que gasta energía sin que nadie lo use.' },
+      { tipo: 'busca', fondo: 'techos-interior', pide: { t: 'Toca lo que gasta energía sin que nadie lo use.' },
         cosas: [
-          { o: 'bombillo', n: 'Luz prendida en un cuarto vacío', x: 18, y: 18, si: 1, e: 'Se apaga al salir.' },
-          { o: 'cargador', n: 'Cargador conectado sin celular', x: 70, y: 30, si: 1, e: 'Se desconecta con un adulto.' },
-          { o: 'tele', n: 'Televisor prendido sin nadie', x: 40, y: 56, si: 1, e: 'Si nadie lo ve, se apaga.' },
-          { o: 'ventilador', n: 'Ventilador en un cuarto vacío', x: 80, y: 70, si: 1, e: 'Solo cuando hay alguien.' },
-          { o: 'nevera', n: 'Nevera funcionando', x: 20, y: 66, si: 0, e: 'La nevera sí debe estar prendida, guarda la comida.' }
+          { o: 'bombillo', n: 'Luz prendida en un cuarto vacío', x: 50, y: 9, si: 1, e: 'Se apaga al salir.' },
+          { o: 'cargador', n: 'Cargador conectado sin celular', x: 50, y: 36, si: 1, e: 'Se desconecta con un adulto.' },
+          { o: 'tele', n: 'Televisor prendido sin nadie', x: 18, y: 43, si: 1, e: 'Si nadie lo ve, se apaga.' },
+          { o: 'ventilador', n: 'Ventilador en un cuarto vacío', x: 74, y: 72, si: 1, e: 'Solo cuando hay alguien.' },
+          { o: 'nevera', n: 'Nevera funcionando', x: 91, y: 58, si: 0, e: 'La nevera sí debe estar prendida, guarda la comida.' }
         ],
         cierre: { t: '¡Eres {un cazador|una cazadora} de energía!' } },
       { tipo: 'mision', t: 'Con un adulto, recorran la casa una noche y anoten en la bitácora cuántas luces y aparatos estaban prendidos sin uso.', x: 'Con un adulto, cuenten los cargadores conectados sin nada, desconéctenlos y anótenlo en la bitácora tres días seguidos.' }
@@ -109,14 +109,14 @@ CH.RUTAS.parque = [
         pregunta: { t: '¿En cuál calle esperarías el bus?', ops: ['En la que no tiene árboles', 'En la que tiene árboles'], r: 1, e: 'La sombra de los árboles refresca el piso y el aire.' } },
       { tipo: 'estima', pide: { t: 'Al mediodía, ¿cuántos grados más fresca puede estar una superficie a la sombra que una al sol?' },
         min: 0, max: 40, paso: 1, inicio: 3, unidad: 'grados', r: 25, tol: 0.1,
-        revela: { t: 'Entre 11 y 25 grados más fresca. ¡Esa es la magia de la sombra!' }, fuente: 'sombra' }
+        revela: { t: 'Entre 11 y 25 grados más fresca. ¡Esa es la magia de la sombra!', x: 'Entre 11 y 25 grados más fresca. En una ciudad caliente como Barranquilla, cada árbol en la calle cuenta.' }, fuente: 'sombra' }
     ]
   },
   {
     id: 'parque-2', titulo: 'Los árboles del barrio',
     cromo: { t: 'Don Abel', p: 'don-abel', dato: 'El 22 % de Barranquilla está cubierto por copas de árboles.', f: 'copas' },
     pasos: [
-      { tipo: 'une', quien: 'don-abel', pide: { t: 'Une cada parte del árbol con lo que le da al barrio.' },
+      { tipo: 'une', quien: 'don-abel', pide: { t: 'Une cada parte del árbol con lo que le da al barrio.', x: 'Une cada parte del árbol con lo que le da al barrio. Después piensa: ¿qué se pierde si cortan el árbol?' },
         pares: [
           { a: { o: 'arbol', n: 'La copa' }, b: { o: 'banca', n: 'Sombra fresca' }, e: 'La copa tapa el sol.' },
           { a: { o: 'mangoFruta', n: 'Las ramas del mango' }, b: { o: 'mangoFruta', n: 'Fruta' }, e: '¡Mangos para el barrio!' },
@@ -124,7 +124,7 @@ CH.RUTAS.parque = [
           { a: { o: 'raices', n: 'Las raíces' }, b: { o: 'gota', n: 'Agua que entra al suelo' }, e: 'Ayudan a que la lluvia entre a la tierra.' }
         ] },
       { tipo: 'dato', pide: { t: '¿Qué parte de Barranquilla está cubierta por copas de árboles?' }, ops: ['2 %', '22 %', '72 %'], r: 1,
-        revela: { t: 'El 22 %, casi una quinta parte de la ciudad, según una medición de 2020.' },
+        revela: { t: 'El 22 %, casi una quinta parte de la ciudad, según una medición de 2020.', x: 'El 22 %, según una medición de 2020: un poco más de 1 de cada 5 partes de la ciudad. ¿Cuánta sombra crees que hay en tu cuadra?' },
         picto: { o: 'arbol', total: 10, on: 2, parcial: 0.2, ley: 'Cada árbol es 10 % de la ciudad' }, fuente: 'copas' }
     ]
   },
@@ -139,7 +139,7 @@ CH.RUTAS.parque = [
       { tipo: 'juego', juego: 'sombra', nivel: 1 },
       { tipo: 'estima', pide: { t: '¿Cuántos árboles crees que ha sembrado Barranquilla en los últimos años?' },
         min: 0, max: 400000, paso: 10000, inicio: 20000, unidad: 'árboles', r: 200000, tol: 0.1,
-        revela: { t: 'Más de 200.000, según la Alcaldía. ¡Cada uno será sombra para alguien!' }, fuente: 'arboles' }
+        revela: { t: 'Más de 200.000, según la Alcaldía. ¡Cada uno será sombra para alguien!', x: 'Más de 200.000, según la Alcaldía. Un árbol tarda años en dar buena sombra: lo que se siembra hoy refresca la ciudad dentro de mucho tiempo.' }, fuente: 'arboles' }
     ]
   },
   {

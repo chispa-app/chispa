@@ -37,7 +37,7 @@ CH.RUTAS.casa = [
         cierre: { t: '¡Las encontraste todas! Si se separan, pueden volver a usarse.' } },
       { tipo: 'estima', pide: { t: 'En Colombia, de cada 10 kilos de basura, ¿cuántos crees que se aprovechan?' },
         min: 0, max: 10, paso: 1, inicio: 5, unidad: 'kilos', r: 1, tol: 0.1,
-        revela: { t: 'Solo 1 de cada 10. Los otros 9 se pierden. Separar en casa es el primer paso.' },
+        revela: { t: 'Solo 1 de cada 10. Los otros 9 se pierden. Separar en casa es el primer paso.', x: 'Solo 1 de cada 10, o sea, el 10 %. Lo que llega revuelto y sucio se pierde; lo que llega limpio y seco se puede vender y transformar. Separar en casa sube ese número.' },
         picto: { o: 'bolsa', total: 10, on: 1, ley: 'Cada bolsa es 1 kilo de basura' }, fuente: 'dane' },
       { tipo: 'vm', solo: 'experto', cartas: [
         { t: 'Si todo va en la misma bolsa, igual se puede reciclar después.', v: false, e: 'Revuelto se ensucia y se pierde. Por eso se separa en casa.' },
@@ -164,7 +164,7 @@ CH.RUTAS.cuadra = [
         ],
         cierre: { t: 'Así viaja una botella cuando se separa bien.' } },
       { tipo: 'dato', pide: { t: '¿Qué es un relleno sanitario?' }, ops: ['Un lugar diseñado para enterrar la basura con cuidado', 'Una fábrica que recicla todo', 'Un parque con árboles'], r: 0,
-        revela: { t: 'Es un lugar donde se entierra la basura controlando sus gases y líquidos. Lo que llega allí ya no se recicla.' }, fuente: 'relleno' }
+        revela: { t: 'Es un lugar donde se entierra la basura controlando sus gases y líquidos. Lo que llega allí ya no se recicla.', x: 'Es un lugar donde se entierra la basura controlando sus gases y líquidos. Con los años se llena y la ciudad necesita otro: por eso conviene que llegue menos.' }, fuente: 'relleno' }
     ]
   },
   {
@@ -188,7 +188,7 @@ CH.RUTAS.cuadra = [
       ] },
       { tipo: 'estima', pide: { t: '¿Cuántos recicladores de oficio crees que hay registrados en Colombia?' },
         min: 0, max: 100000, paso: 1000, inicio: 30000, unidad: 'personas', r: 77000, tol: 0.12,
-        revela: { t: 'Casi 77.000. Cada bolsa bien separada les facilita el trabajo.' },
+        revela: { t: 'Casi 77.000. Cada bolsa bien separada les facilita el trabajo.', x: 'Casi 77.000 personas viven de recuperar materiales. Lo que separas en casa es parte de su sueldo: si llega limpio, vale más.' },
         picto: { o: 'persona', total: 8, on: 8, parcial: 0.7, ley: 'Cada figura equivale a 10.000 recicladores' }, fuente: 'superservicios' }
     ]
   },
@@ -211,14 +211,14 @@ CH.RUTAS.cuadra = [
         ] },
       { tipo: 'juego', juego: 'reciclador', nivel: 1 },
       { tipo: 'dato', pide: { t: '¿Cuántas estaciones de clasificación tiene Barranquilla?' }, ops: ['8', '82', '820'], r: 1,
-        revela: { t: '82 estaciones. Allí llega lo que separan las familias y recogen los recicladores.' }, fuente: 'superservicios' }
+        revela: { t: '82 estaciones. Allí llega lo que separan las familias y recogen los recicladores.', x: '82 estaciones. Si se repartieran entre las 8 zonas de chispa, tocarían a unas 10 por zona.' }, fuente: 'superservicios' }
     ]
   },
   {
     id: 'cuadra-4', titulo: 'Segunda vida', dorado: true,
     cromo: { t: 'Segunda vida', o: 'vidrio', dato: 'El vidrio se recicla sin fin y vuelve como frasco nuevo en unos 30 días.', f: 'vidrio' },
     pasos: [
-      { tipo: 'une', pide: { t: 'Une cada material con lo que puede volver a ser.' },
+      { tipo: 'une', pide: { t: 'Une cada material con lo que puede volver a ser.', x: 'Une cada material con lo que puede volver a ser. Ojo: uno no se recicla, se transforma de otra manera.' },
         pares: [
           { a: { o: 'vidrio', n: 'Botella de vidrio' }, b: { o: 'frasco', n: 'Un frasco nuevo' }, e: 'El vidrio se recicla sin fin.' },
           { a: { o: 'periodico', n: 'Papel y cartón' }, b: { o: 'cuaderno', n: 'Papel reciclado' }, e: 'El papel vuelve a ser papel.' },
@@ -233,6 +233,22 @@ CH.RUTAS.cuadra = [
           { t: 'Una botella de vidrio reciclada puede volver como frasco nuevo en unos 30 días.', v: true, e: 'Así de rápido puede tener otra vida.', f: 'vidrio' },
           { t: 'Reciclar es lo único que podemos hacer con la basura.', v: false, e: 'Antes de reciclar está reducir, reutilizar y reparar.' },
           { t: 'La mejor basura es la que no existe.', v: true, e: 'Reducir es lo primero: usar un termo en vez de comprar botellas.' }
+        ] },
+      // 2.13.0 (EDU-08): antes de reciclar, reducir, reutilizar y reparar.
+      { tipo: 'arrastra', etiqueta: 'Elige', pide: { t: 'Antes de botar algo, piensa: ¿se puede reducir, reutilizar o reparar?' }, pregunta: '¿Qué harías primero?',
+        destinos: [{ id: 'reducir', n: 'Reducir', sub: 'usar menos', o: 'bolsaTela' }, { id: 'reutilizar', n: 'Reutilizar', sub: 'darle otro uso', o: 'frascoLapices' }, { id: 'reparar', n: 'Reparar', sub: 'arreglarlo', o: 'herramientas' }],
+        cosas: [
+          { o: 'botella', n: 'Botella de agua que se bota después de usarla', a: 'reducir', si: 'Un termo se llena muchas veces y no se bota.', casi: '¿Y si no la compramos? ¿Qué usarías en vez de ella?' },
+          { o: 'frasco', n: 'Frasco de salsa vacío y limpio', a: 'reutilizar', si: 'Sirve de portalápices o para guardar semillas.', casi: 'Está sano y limpio. ¿Para qué más podría servir?' },
+          { o: 'camiseta', n: 'Camiseta con un huequito', a: 'reparar', si: 'Un parche y queda lista para muchos años más.', casi: 'Solo tiene un hueco. ¿Se puede arreglar?' },
+          { o: 'bolsa', n: 'Bolsa plástica para una sola compra', a: 'reducir', si: 'Una bolsa de tela sirve para cientos de compras.', casi: '¿Qué llevarías a la tienda para no pedir bolsa?' }
+        ],
+        xcosas: [
+          { o: 'botella', n: 'Botella de agua que se bota después de usarla', a: 'reducir', si: 'Un termo se llena muchas veces y no se bota.', casi: '¿Y si no la compramos? ¿Qué usarías en vez de ella?' },
+          { o: 'frasco', n: 'Frasco de salsa vacío y limpio', a: 'reutilizar', si: 'Sirve de portalápices o para guardar semillas.', casi: 'Está sano y limpio. ¿Para qué más podría servir?' },
+          { o: 'camiseta', n: 'Camiseta con un huequito', a: 'reparar', si: 'Un parche y queda lista para muchos años más.', casi: 'Solo tiene un hueco. ¿Se puede arreglar?' },
+          { o: 'icopor', n: 'Almuerzo en un plato de icopor todos los días', a: 'reducir', si: 'Una lonchera se lava y se usa todo el año.', casi: 'Se repite todos los días. ¿Cómo evitar ese icopor?' },
+          { o: 'herramientas', n: 'Silla con una pata floja', a: 'reparar', si: 'Con un tornillo vuelve a quedar firme.', casi: 'Está casi buena. ¿Qué necesita?' }
         ] },
       { tipo: 'mision', t: 'Con un adulto, entreguen lo que separaron a un reciclador de oficio o averigüen qué día pasa por su cuadra.', x: 'Con un adulto, averigüen qué día pasa el reciclaje por su cuadra y entreguen la bolsa blanca ese día, limpia y seca.' }
     ]

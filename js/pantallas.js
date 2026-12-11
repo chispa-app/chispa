@@ -18,7 +18,7 @@
   const nav = actual => {
     const n = CH.E.nuevos.length;
     const it = (h, txt, ic, extra = '') => `<a href="#${h}" ${actual === h ? 'aria-current="page"' : ''}><span class="nav-ico">${NAV_ICO[ic]}</span><span class="nav-txt">${txt}</span>${extra}</a>`;
-    return `<nav class="nav" aria-label="Secciones">${it('barrio', 'Barrio', 'barrio')}${it('album', 'Álbum', 'album', n ? `<b class="insignia" aria-hidden="true">${n}</b><span class="solo-lector">, ${n} cromo${n > 1 ? 's' : ''} nuevo${n > 1 ? 's' : ''}</span>` : '')}${it('reto', 'Reto', 'reto')}${it('casillero', 'Casillero', 'casillero')}</nav>`;
+    return `<nav class="nav" aria-label="Secciones">${it('barrio', 'Barrio', 'barrio')}${it('album', 'Álbum', 'album', n ? `<b class="insignia" aria-hidden="true">${n}</b><span class="solo-lector">, ${n} cromo${n > 1 ? 's' : ''} nuevo${n > 1 ? 's' : ''}</span>` : '')}${it('reto', 'Reto', 'reto')}${it('casillero', 'Mi taller', 'casillero')}</nav>`;
   };
   CH.nav = nav;
   const estrellasHTML = (n, max = 3) => `<span class="estrellas" role="img" aria-label="${n} de ${max} chispas">${Array.from({ length: max }, (_, i) => i < n ? I.estrella : I.estrellaVacia).join('')}</span>`;
@@ -46,9 +46,9 @@
         <p class="ap-sub">Tu barrio está apagado. Con cada idea verde lo vamos a encender.</p>
         <div class="ap-vecinos" aria-hidden="true"><span class="caras">${vecinos.map(v => CH.cara(v, 'ap-cara')).join('')}</span><span>Tus vecinos te esperan</span></div>
         <div class="ap-acciones"><button class="btn-redondo ap-voz" data-voz aria-label="Escuchar">${I.voz}</button><button class="btn btn-primario ap-btn" data-sig>Encender mi barrio</button></div></div>
-    </div>`, { clase: 'modo-noche', voz: { t: '¡Hola! Soy Cocuyo, una luciérnaga. ¿Y si lo inventas tú? Tu barrio está apagado. Con cada idea verde lo vamos a encender.' } });
+    </div>`, { clase: 'modo-noche', voz: { t: '¡Hola! Soy Cocuyo, una luciérnaga. ¿Y si lo inventas tú? Tu barrio está apagado. Con cada idea verde lo vamos a encender.', v: 'bienvenida' } });
     // 2.11.0: botón visible para escuchar (antes la voz solo sonaba sola, y muchos navegadores la bloquean sin un toque).
-    CH.on('[data-voz]', 'click', () => CH.hablar({ t: '¡Hola! Soy Cocuyo, una luciérnaga. ¿Y si lo inventas tú? Tu barrio está apagado. Con cada idea verde lo vamos a encender.' }, null, true));
+    CH.on('[data-voz]', 'click', () => CH.hablar({ t: '¡Hola! Soy Cocuyo, una luciérnaga. ¿Y si lo inventas tú? Tu barrio está apagado. Con cada idea verde lo vamos a encender.', v: 'bienvenida' }, null, true));
     CH.on('[data-sig]', 'click', ev => { CH.sonido('enciende'); CH.chispas(ev.currentTarget, 18); setTimeout(eleccion, CH.menosMovimiento() ? 0 : 450); });
   };
   // Colores suaves para el fondo de cada inventor, como cromos.
@@ -74,8 +74,8 @@
       </section>
       <div class="abajo fila"><button class="btn-redondo" data-voz aria-label="Escuchar">${I.voz}</button><button class="btn btn-primario crece" data-ok>¡Vamos a inventar!</button></div>
       <a class="btn-texto pie-adultos" href="#adultos">Para adultos</a>
-    </div>`, { voz: { t: '¿Quién va a inventar hoy? Elige tu inventor y tu edad.' } });
-    CH.on('[data-voz]', 'click', () => CH.hablar({ t: '¿Quién va a inventar hoy? Elige tu inventor y tu edad.' }, null, true));
+    </div>`, { voz: { t: '¿Quién va a inventar hoy? Elige tu inventor y tu edad.', v: 'eleccion' } });
+    CH.on('[data-voz]', 'click', () => CH.hablar({ t: '¿Quién va a inventar hoy? Elige tu inventor y tu edad.', v: 'eleccion' }, null, true));
     CH.on('[data-av]', 'click', ev => { av = ev.currentTarget.dataset.av; CH.$main.querySelectorAll('[data-av]').forEach(b => b.setAttribute('aria-checked', b.dataset.av === av));
       const tu = CH.$main.querySelector('[data-esc-av]'); if (tu) { tu.innerHTML = cuerpo(av); tu.classList.remove('salta'); void tu.offsetWidth; tu.classList.add('salta'); }
       CH.sonido('toque'); });
@@ -103,7 +103,7 @@
       const persona = e === 'completa' && z.quien !== 'cocuyo' ? `<button class="vecino" data-vecino="${z.id}" aria-label="Hablar con ${esc(CH.PERSONAJES[z.quien].nombre)}">${CH.personaje(z.quien, 'vecino-img')}</button>` : '';
       return `<div class="zona-pin ${e} ${z.mapa.x < 50 ? 'izq' : 'der'}" data-pin="${z.id}" style="left:${z.mapa.x}%;top:${z.mapa.y}%;--z:${z.color};--zt:${z.tinta}">
         ${persona}
-        <a class="zona-et" href="${abierta ? '#zona/' + z.id : '#barrio'}" ${abierta ? '' : 'aria-disabled="true" data-cerrada="' + z.id + '"'} aria-label="${esc(desc)}"><span>${esc(z.nombre)}</span>${estado}</a></div>`;
+        <a class="zona-et" href="${abierta ? '#zona/' + z.id : '#barrio'}" ${abierta ? '' : 'aria-disabled="true" data-cerrada="' + z.id + '"'} aria-label="${esc(desc)}"><span>${esc(z.nombre)}</span>${estado}</a>${z.id === 'cienaga' && CH.etapaManglar() >= 0 ? `<a class="mapa-manglar" href="#manglar" aria-label="Mi manglar">${CH.objeto('mangle')}</a>` : ''}</div>`;
     }).join('');
     // Manzanas: zona de toque grande y velo de estado (apagada, tenue, encendida).
     // 2.7: el mapa base es la versión de noche; cada manzana tiene encima su versión de día recortada con bordes difusos,
@@ -126,7 +126,7 @@
     const cy = zs ? (zs.bloque[1] + zs.bloque[3]) / 2 - 5 : 28, cx = zs ? (zs.mapa.x < 50 ? 45 : 55) : 50;
     CH.pintar(`<div class="pantalla-mapa">
       <header class="barra-mapa">
-        <a class="mi-inventor" href="#casillero" aria-label="Mi casillero">${CH.avatar(CH.E.avatar, 'av-mini')}</a>
+        <a class="mi-inventor" href="#casillero" aria-label="Mi taller">${CH.avatar(CH.E.avatar, 'av-mini')}</a>
         <div class="crece"><b class="barra-nombre">${esc((CH.AVATARES.find(a => a.id === CH.E.avatar) || {}).nombre || nivelNombre())}</b>
           <span class="barra-nivel">${nivelNombre()}</span>
           <span class="barra-avance"><span class="segmentos" aria-hidden="true">${CH.ZONAS.map((z, k) => `<i class="${k < enc ? 'si' : ''}"></i>`).join('')}</span><span class="t-nota">${enc} de 8 zonas</span></span></div>
@@ -204,6 +204,29 @@
   const mayus = t => t.charAt(0).toUpperCase() + t.slice(1);
   CH.nombreZona = id => NOMBRE_ZONA[id] || [CH.zona(id).nombre, 'brilla', 'encendida'];
   const CONFETI = ['#FFB627', '#E85D2A', '#D9667B', '#1F7A5C', '#5B4BD6', '#1F6FA8', '#FFE58A'];
+  /* ================= MOMENTOS DE ENCENDER (2.13.0, ANI-02 / GLO-01) ================= */
+  // Al completar una zona, el mapa de noche se enciende alrededor de ella; a la mitad del barrio, más grande;
+  // al terminar la feria, el barrio entero pasa de noche a día. Se salta con un toque y respeta «menos movimiento».
+  function momento(tipo, zona, titulo) {
+    const z = CH.zona(zona), x = tipo === 'fin' ? 50 : z.mapa.x, y = tipo === 'fin' ? 50 : z.mapa.y;
+    const caras = tipo === 'fin' ? CH.ZONAS.filter(q => q.quien !== 'cocuyo' && CH.PERSONAJES[q.quien]).map(q => q.quien) : [z.quien === 'cocuyo' || !CH.PERSONAJES[z.quien] ? null : z.quien].filter(Boolean);
+    const luces = Array.from({ length: tipo === 'zona' ? 9 : 16 }, (_, k) => { const a = k * 2.399, rr = (tipo === 'zona' ? 7 : 16) + (k % 4) * (tipo === 'zona' ? 3 : 6); return `<i style="left:calc(${x}% + ${(Math.cos(a) * rr).toFixed(1)}%);top:calc(${y}% + ${(Math.sin(a) * rr * .55).toFixed(1)}%);--d:${(.7 + k * .12).toFixed(2)}s"></i>`; }).join('');
+    const sub = tipo === 'fin' ? 'Gracias a tus ideas verdes, todo el barrio tiene luz.' : tipo === 'mitad' ? '¡Ya va la mitad del barrio! Sigue así.' : 'Tus ideas verdes encendieron esta parte del barrio.';
+    const d = document.createElement('div');
+    d.className = `momento m-${tipo}`; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', titulo);
+    d.innerHTML = `<div class="momento-mapa" style="--x:${x}%;--y:${y}%"><img class="m-noche" src="${CH.rutaImg('mapaNoche', '')}" alt=""><img class="m-dia" src="${CH.rutaImg('mapa', '')}" alt=""><span class="m-luces">${luces}</span></div>
+      <div class="momento-txt"><h2 class="t-display claro">${esc(titulo)}</h2><p class="claro">${sub}</p>${caras.length ? `<span class="m-caras">${caras.map((c, k) => `<span style="--k:${k}">${CH.cara(c, 'm-cara')}</span>`).join('')}</span>` : ''}</div>
+      <button class="btn btn-primario momento-seguir" type="button">Seguir</button>`;
+    document.body.appendChild(d);
+    const cerrar = () => { if (!d.isConnected) return; d.classList.add('sale'); setTimeout(() => d.remove(), CH.menosMovimiento() ? 0 : 350); const f = CH.$main.querySelector('.cierre .btn-primario'); if (f) f.focus(); };
+    d.querySelector('.momento-seguir').addEventListener('click', cerrar);
+    d.addEventListener('keydown', ev => { if (ev.key === 'Escape') cerrar(); });
+    d.querySelector('.momento-seguir').focus({ preventScroll: true });
+    setTimeout(() => CH.sonido('enciende'), CH.menosMovimiento() ? 0 : 600);
+    setTimeout(cerrar, tipo === 'fin' ? 7000 : 5200);
+  }
+
+  CH.momento = momento;
   S.cierre = ({ ep, zona, estrellas, nuevo, cromoNuevo }) => {
     const z = CH.zona(zona), cromo = CH.cromos().find(c => c.id === ep.id);
     const completa = P.completa(zona), i = CH.RUTAS[zona].indexOf(ep) + 1, n = P.cuantos(zona), t = P.total(zona);
@@ -230,6 +253,7 @@
       <div class="abajo">${fin ? '<a class="btn btn-primario" href="#diploma">Ver mi diploma</a>' : cromo ? `<a class="btn btn-primario" href="#album/${zona}">${cromoNuevo ? 'Pegar en mi álbum' : 'Ver en mi álbum'}</a>` : `<a class="btn btn-primario" href="#zona/${zona}">Seguir</a>`}<a class="btn btn-claro" href="#barrio">Volver al barrio</a></div>
     </div>`, { clase: 'modo-noche', voz });
     CH.sonido('cromo');
+    if (completa && nuevo) momento(fin ? 'fin' : plazaNueva ? 'mitad' : 'zona', zona, titulo);
     setTimeout(() => CH.chispas(CH.$main.querySelector('.cierre-cromo .cromo-t') || CH.$main.querySelector('.coc-cierre'), 24), CH.menosMovimiento() ? 0 : 1300);
     CH.on('[data-voltear]', 'click', ev => { ev.currentTarget.classList.toggle('volteado'); if (cromo) CH.hablar({ t: cromo.dato }); });
   };
@@ -428,9 +452,11 @@
       <header class="reto-cab"><h1 class="t-titulo">Reto de 14 días</h1><p>Cada acción enciende un cocuyo en tu frasco.</p></header>
       <div class="reto-frasco"><div class="frasco">${frascoSVG(hechos, false, retoRecien)}</div><p class="frasco-cuenta"><b>${hechos}</b><span>de 14<br>cocuyos</span></p></div>
       ${tarjeta}
+      ${repasoHTML()}
       <ol class="reto-dias" aria-label="Días del reto">${CH.RETO.map((t, i) => { const d = i + 1, h = R[d], es = d === dia && !hoyHecho; return `<li class="${h ? 'hecho' : es ? 'hoy' : ''}"><span class="d" aria-hidden="true">${h ? '<i class="punto-luz"></i>' : d}</span><span class="solo-lector">Día ${d}: ${h ? 'hecho' : es ? 'hoy' : 'pendiente'}.</span></li>`; }).join('')}</ol>
     </div>${nav('reto')}`, { clase: 'modo-noche', voz: hechos < 14 && !hoyHecho ? { t: 'Día ' + dia + '. ' + CH.RETO[dia - 1] } : null });
     retoRecien = -1;
+    CH.on('[data-repaso]', 'click', repasar);
     CH.on('[data-hice]', 'click', ev => {
       CH.E.reto[dia] = hoy; CH.ganarCromo('reto-' + dia); CH.guardar(); CH.sonido('cromo'); retoRecien = hechos;
       if (!CH.menosMovimiento()) {
@@ -443,6 +469,45 @@
       setTimeout(S.reto, CH.menosMovimiento() ? 0 : 900);
     });
   };
+
+  /* ================= REPASO DE LA SEMANA (2.13.0, PED-03) ================= */
+  // Tres preguntas con los datos de cromos ya ganados: «¿qué cromo dice esto?». Da un cocuyo de repaso por semana.
+  const semana = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7)); const a = new Date(d.getFullYear(), 0, 4); return d.getFullYear() + '-' + (1 + Math.round(((d - a) / 864e5 - 3 + ((a.getDay() + 6) % 7)) / 7)); };
+  const cromosRepaso = () => CH.cromos().filter(c => c.dato && !String(c.id).startsWith('reto-') && CH.E.cromos.includes(c.id));
+  function repasoHTML() {
+    const R = CH.E.repasos || {}, total = Object.keys(R).length, lista = cromosRepaso();
+    if (lista.length < 3) return total ? '' : `<section class="repaso tarjeta"><h2 class="t-sub">Repaso de la semana</h2><p class="t-nota">Se abre cuando tengas 3 cromos con datos.</p></section>`;
+    const hecho = R[semana()] !== undefined;
+    return `<section class="repaso tarjeta"><div class="crece"><h2 class="t-sub">Repaso de la semana</h2>
+      <p class="t-nota">${hecho ? `¡Hecho esta semana! Vuelve la próxima.` : 'Tres preguntas de tus cromos. Ganas un cocuyo de repaso.'}${total ? ` Llevas ${total} cocuyo${total === 1 ? '' : 's'} de repaso.` : ''}</p></div>
+      ${hecho ? '' : '<button class="btn btn-primario" data-repaso>Repasar</button>'}</section>`;
+  }
+  function repasar() {
+    const todos = CH.cromos().filter(c => c.dato && !String(c.id).startsWith('reto-'));
+    const mios = cromosRepaso().sort(() => Math.random() - .5).slice(0, 3);
+    let k = 0, bien = 0;
+    const pregunta = () => {
+      const c = mios[k], otros = todos.filter(x => x.id !== c.id && x.t !== c.t).sort(() => Math.random() - .5).slice(0, 2);
+      const ops = [c, ...otros].sort(() => Math.random() - .5);
+      CH.dialogo(`<p class="t-nota">Pregunta ${k + 1} de 3</p><h2 class="t-sub">¿Qué cromo dice esto?</h2><p class="repaso-dato">«${esc(c.dato)}»</p>
+        <div class="repaso-ops" role="group" aria-label="Opciones">${ops.map(o => `<button class="btn btn-borde" data-op="${o.id}">${esc(o.t)}</button>`).join('')}</div><p class="t-nota" data-estado role="status"></p>`, 'Repaso de la semana');
+      const d = document.querySelector('.dialogo');
+      d.querySelectorAll('[data-op]').forEach(b => b.addEventListener('click', () => {
+        const ok = b.dataset.op === c.id; if (ok) bien++;
+        d.querySelectorAll('[data-op]').forEach(x => { x.disabled = true; if (x.dataset.op === c.id) x.classList.add('bien'); });
+        if (!ok) b.classList.add('mal');
+        d.querySelector('[data-estado]').textContent = ok ? '¡Eso es!' : `Era «${c.t}».`;
+        CH.sonido(ok ? 'bien' : 'casi');
+        setTimeout(() => { k++; if (k < 3) pregunta(); else fin(); }, 1300);
+      }));
+    };
+    const fin = () => {
+      CH.E.repasos = CH.E.repasos || {}; CH.E.repasos[semana()] = bien; CH.guardar(); CH.sonido('cromo');
+      CH.dialogo(`${CH.cocuyo('celebrando', 'reto-coc')}<h2 class="t-sub">¡Repaso hecho!</h2><p>Acertaste ${bien} de 3. Ganaste un cocuyo de repaso.</p><button class="btn btn-primario" data-cancelar>Listo</button>`, 'Repaso terminado');
+      document.querySelector('.dialogo [data-cancelar]').addEventListener('click', () => { CH.cerrarDialogo(); S.reto(); });
+    };
+    pregunta();
+  }
 
   /* ================= MANGLAR QUE CRECE CON LOS DÍAS ================= */
   const ETAPAS = [
@@ -487,12 +552,14 @@
     const est = P.estrellas(), misiones = Object.keys(CH.E.misiones);
     const todosEps = CH.ZONAS.flatMap(z => CH.RUTAS[z.id]);
     CH.pintar(`<div class="pantalla">
-      <h1 class="t-titulo">Mi casillero</h1>
+      <h1 class="t-titulo">Mi taller</h1>
+      <h2 class="t-sub taller-sec">Mis cosas</h2>
       <section class="casillero-yo">${CH.avatar(CH.E.avatar, 'av-grande')}<div><b>${nivelNombre()}</b><span class="pildora">${I.estrella}<b>${est}</b> chispas</span><button class="btn btn-borde btn-chico" data-cambiar aria-label="Cambiar inventor o edad">Cambiar</button></div></section>
-      <section><h2 class="t-sub">Accesorios</h2><p class="t-nota">Se abren con chispas. No hay tienda ni monedas.</p>
+      <section><h3 class="t-sub2">Accesorios</h3><p class="t-nota">Se abren con chispas. No hay tienda ni monedas.</p>
         <ul class="accesorios">${CH.ACCESORIOS.map(a => { const ok = est >= a.estrellas; return `<li><button class="acc ${ok ? '' : 'cerrado'}" ${ok ? '' : 'disabled'} data-acc="${a.id}" aria-pressed="${CH.E.accesorio === a.id}">${CH.hayImagen('accesorio', a.id) ? CH.ilus('accesorio', a.id) : CH.ilus('objeto', a.o)}<span>${esc(a.n)}</span><small>${ok ? (CH.E.accesorio === a.id ? 'Puesto' : 'Ponerlo') : a.estrellas + ' chispas'}</small></button></li>`; }).join('')}</ul></section>
-      <section><h2 class="t-sub">Misiones en casa</h2>${misiones.length ? `<ul class="lista-misiones">${misiones.map(id => { const ep = todosEps.find(e => e.id === id), m = ep && ep.pasos.find(p => p.tipo === 'mision'); const t = m ? (CH.E.nivel === 'experto' && m.x ? m.x : m.t) : ''; const ok = CH.E.misiones[id]; return `<li class="tarjeta"><p class="t-nota">${esc(ep ? ep.titulo : '')}</p><p>${esc(t)}</p><button class="btn ${ok ? 'btn-borde' : 'btn-oscuro'} btn-chico" data-mision="${id}" aria-pressed="${ok}">${ok ? '¡Hecha!' : 'La hicimos'}</button>${ok && (CH.E.notasMision || {})[id] ? `<span class="t-nota nota-mision">${{ bien: 'Salió bien', regular: 'Más o menos', dificil: 'Fue difícil' }[CH.E.notasMision[id]]}</span>` : ''}</li>`; }).join('')}</ul>` : '<p class="t-nota">Aparecen al terminar la última parte de cada ruta.</p>'}</section>
-      <section class="fila-enlaces"><a class="btn btn-borde" href="#manglar">${I.hoja}Mi manglar</a><a class="btn btn-borde" href="#bitacora">${I.reto}Bitácora</a><a class="btn btn-borde" href="#galeria">${I.lapiz}Galería</a></section>
+      <section><h2 class="t-sub taller-sec">Misiones en casa</h2>${misiones.length ? `<ul class="lista-misiones">${misiones.map(id => { const ep = todosEps.find(e => e.id === id), m = ep && ep.pasos.find(p => p.tipo === 'mision'); const t = m ? (CH.E.nivel === 'experto' && m.x ? m.x : m.t) : ''; const ok = CH.E.misiones[id]; return `<li class="tarjeta"><p class="t-nota">${esc(ep ? ep.titulo : '')}</p><p>${esc(t)}</p><button class="btn ${ok ? 'btn-borde' : 'btn-oscuro'} btn-chico" data-mision="${id}" aria-pressed="${ok}">${ok ? '¡Hecha!' : 'La hicimos'}</button>${ok && (CH.E.notasMision || {})[id] ? `<span class="t-nota nota-mision">${{ bien: 'Salió bien', regular: 'Más o menos', dificil: 'Fue difícil' }[CH.E.notasMision[id]]}</span>` : ''}</li>`; }).join('')}</ul>` : '<p class="t-nota">Aparecen al terminar la última parte de cada ruta.</p>'}</section>
+      <section><h2 class="t-sub taller-sec">Mis registros</h2><div class="fila-enlaces"><a class="btn btn-borde" href="#bitacora">${I.reto}Bitácora</a><a class="btn btn-borde" href="#galeria">${I.lapiz}Galería</a></div>
+        <p class="t-nota">Tu manglar está en el mapa, junto a la Ciénaga. <a href="#manglar">Ver mi manglar</a></p></section>
     </div>${nav('casillero')}`);
     CH.on('[data-cambiar]', 'click', () => eleccion());   // 2.12.0 (COD-11): no se toca «visto» hasta confirmar la elección
     CH.on('[data-acc]', 'click', ev => { const id = ev.currentTarget.dataset.acc; CH.E.accesorio = CH.E.accesorio === id ? null : id; CH.guardar(); CH.sonido('toque'); S.casillero(); });
@@ -605,9 +672,14 @@
     const usadas = new Set(); CH.ZONAS.forEach(z => CH.RUTAS[z.id].forEach(ep => { if (ep.cromo && ep.cromo.f) usadas.add(ep.cromo.f); ep.pasos.forEach(p => { if (p.fuente) usadas.add(p.fuente); if (p.pregunta && p.pregunta.fuente) usadas.add(p.pregunta.fuente); (p.cartas || []).concat(p.xcartas || []).forEach(c => c.f && usadas.add(c.f)); }); }));
     CH.pintar(`<div class="pantalla adultos">
       <div class="barra"><a class="btn-redondo" href="#barrio" aria-label="Volver al barrio">${I.atras}</a><div class="crece"><h1 class="t-titulo">Para adultos</h1><span class="t-nota">Familias y docentes</span></div></div>
-      <nav class="indice-chips" aria-label="Secciones">${[['progreso', 'Progreso'], ['ajustes', 'Ajustes'], ['familia', 'Familia'], ['aula', 'Modo aula'], ['aprende', 'Qué aprende'], ['privacidad', 'Privacidad'], ['fuentes', 'Fuentes']].map(([h, t]) => `<a class="chip" href="#adultos" data-ir="${h}">${t}</a>`).join('')}</nav>
+      <nav class="indice-chips" aria-label="Secciones">${[['progreso', 'Progreso'], ['respaldo', 'Respaldo'], ['ajustes', 'Ajustes'], ['familia', 'Familia'], ['aula', 'Modo aula'], ['aprende', 'Qué aprende'], ['privacidad', 'Privacidad'], ['fuentes', 'Fuentes']].map(([h, t]) => `<a class="chip" href="#adultos" data-ir="${h}">${t}</a>`).join('')}</nav>
       ${CH.sinGuardar ? '<p class="aviso-claro aviso-error" role="alert"><span><b>El avance no se está guardando.</b> El navegador no deja guardar datos: puede estar en modo privado o sin espacio. Ábranla en una ventana normal o instálenla en la pantalla de inicio.</span></p>' : ''}
       <section id="s-progreso" class="tarjeta"><h2>Progreso</h2><div class="stats"><div><b>${P.zonasEncendidas()} de 8</b><span>zonas encendidas</span></div><div><b>${Object.keys(CH.E.eps).length} de 33</b><span>episodios</span></div><div><b>${CH.E.cromos.length}</b><span>cromos</span></div><div><b>${Object.keys(CH.E.reto).length} de 14</b><span>días del reto</span></div><div><b>${P.nivelesSuperados ? P.nivelesSuperados() : 0} de 56</b><span>niveles de minijuegos</span></div><div><b>${P.estrellas()}</b><span>chispas en total</span></div></div></section>
+      <section id="s-respaldo" class="tarjeta"><h2>Respaldo del avance</h2>
+        <p>El avance vive solo en este aparato. Si se borra el navegador, se pierde. Guarden un código de respaldo: con él se recupera aquí o en otro aparato (los dibujos no se incluyen).</p>
+        <p class="t-nota" data-persistente></p>
+        <div class="acciones"><button class="btn btn-primario" data-respaldo>Crear código de respaldo</button><button class="btn btn-borde" data-restaurar>Recuperar con un código</button></div>
+        <p class="t-nota">Consejo: instalen chispa en la pantalla de inicio (en el menú del navegador, «Agregar a pantalla de inicio»). Así el navegador no borra el avance.</p></section>
       <section id="s-ajustes"><h2>Ajustes</h2><div class="lista-ajustes">
         ${sw('voz', 'Voz de Cocuyo y sonidos')}${sw('vozLenta', 'Voz más lenta')}${sw('letra', 'Letra más grande')}${sw('movimiento', 'Menos movimiento')}${sw('sinTiempo', 'Juegos sin tiempo', 'Los minijuegos esperan sin apurar.')}${sw('vozAlTocar', 'Voz solo al tocar (aula)', 'Cocuyo no habla solo: la voz suena al tocar el parlante. Así no se oyen 20 tabletas a la vez.')}${sw('abrirTodo', 'Abrir todo (docentes)', 'Abre todas las zonas, episodios y juegos y quita el límite diario. Útil en clase o para mostrar la app.')}
         <div class="ajuste"><span><b id="aj-lim">Episodios nuevos por día</b><small>Después, Cocuyo propone descansar.</small></span><div class="paso-c"><button class="btn-redondo" data-lim="-1" aria-label="Menos">−</button><output aria-labelledby="aj-lim">${aj.limite}</output><button class="btn-redondo" data-lim="1" aria-label="Más">+</button></div></div>
@@ -615,7 +687,7 @@
       <section id="s-familia" class="tarjeta crema"><h2>Rincón de la familia</h2>
         ${recientes.length ? `<p><b>Lo último que aprendió:</b></p><ul>${recientes.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : '<p>Aún no ha terminado episodios.</p>'}
         <p><b>Tres preguntas para la mesa:</b></p><ol><li>¿Qué cosa de la casa podría tener otra vida?</li><li>¿Dónde se siente más fresco en la casa, y por qué?</li><li>¿Qué invento harías para el barrio?</li></ol>
-        <p>Las misiones para hacer juntos están en «Casillero». Ninguna lleva a los niños a la calle ni cerca de un arroyo.</p></section>
+        <p>Las misiones para hacer juntos están en «Mi taller». Ninguna lleva a los niños a la calle ni cerca de un arroyo.</p></section>
       <section id="s-aula"><h2>Modo aula</h2><p>Ocho sesiones de 45 minutos. En un computador o televisor horizontal, chispa muestra la escena grande y el panel al lado, para proyectar. Con varias tabletas, activen «Voz solo al tocar» en Ajustes para que no hablen todas a la vez.</p>
         <ol class="aula">${CH.AULA.map((s, i) => `<li><b>Sesión ${i + 1} · ${esc(CH.zona(s.z).nombre)}: ${esc(s.t)}</b><span>Juntos: un episodio de la ruta en voz alta, con el curso votando cada respuesta (20 min). En grupo: ${esc(s.g)} (20 min). Cierre: el dato con su fuente (5 min).</span></li>`).join('')}</ol>
         <p class="t-nota">Apoya el Proyecto Ambiental Escolar (PRAE, Ley 1549 de 2012).</p></section>
@@ -637,6 +709,30 @@
     });
     CH.on('[data-lim]', 'click', ev => { aj.limite = Math.max(1, Math.min(10, aj.limite + +ev.currentTarget.dataset.lim)); CH.guardar(); ev.currentTarget.parentElement.querySelector('output').textContent = aj.limite; });
     CH.on('[data-nivel]', 'click', () => { CH.E.nivel = CH.E.nivel === 'experto' ? 'explorador' : 'experto'; CH.guardar(); CH.aplicarAjustes(); S.adultos(); });
+    // 2.13.0 (COD-02): respaldo con código.
+    const pp = CH.$main.querySelector('[data-persistente]');
+    if (pp && navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(ok => { pp.textContent = ok ? 'Este navegador protege el avance: no lo borra solo.' : 'Este navegador todavía puede borrar el avance si no se abre en varios días.'; if (!ok) CH.persistir(); });
+    CH.on('[data-respaldo]', 'click', async () => {
+      const cod = await CH.codigoRespaldo();
+      CH.dialogo(`<h2 class="t-sub">Código de respaldo</h2><p>Cópienlo y guárdenlo en un mensaje o en una nota. Es de hoy: si siguen jugando, creen otro más adelante.</p>
+        <label for="cod-resp" class="solo-lector">Código de respaldo</label><textarea id="cod-resp" class="codigo-respaldo" readonly rows="4">${cod}</textarea>
+        <div class="acciones"><button class="btn btn-primario" data-copiar>Copiar</button><button class="btn btn-borde" data-bajar>Descargar archivo</button><button class="btn-texto" data-cancelar>Cerrar</button></div><p class="t-nota" data-estado role="status"></p>`, 'Código de respaldo');
+      const d = document.querySelector('.dialogo'), est = d.querySelector('[data-estado]');
+      d.querySelector('[data-copiar]').addEventListener('click', async () => { try { await navigator.clipboard.writeText(cod); est.textContent = 'Copiado.'; } catch (e) { const t = d.querySelector('#cod-resp'); t.focus(); t.select(); est.textContent = 'Selecciónenlo y cópienlo a mano.'; } });
+      d.querySelector('[data-bajar]').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([cod], { type: 'text/plain' })); a.download = `chispa-respaldo-${CH.hoy()}.txt`; document.body.appendChild(a); a.click(); a.remove(); est.textContent = 'Archivo descargado.'; });
+      d.querySelector('[data-cancelar]').addEventListener('click', () => CH.cerrarDialogo());
+    });
+    CH.on('[data-restaurar]', 'click', () => {
+      CH.dialogo(`<h2 class="t-sub">Recuperar con un código</h2><p>Peguen el código de respaldo. Se reemplaza el avance de este aparato (los dibujos de aquí se conservan).</p>
+        <label for="cod-rest">Código</label><textarea id="cod-rest" class="codigo-respaldo" rows="4" autocomplete="off" spellcheck="false"></textarea>
+        <div class="acciones"><button class="btn btn-primario" data-si>Recuperar</button><button class="btn-texto" data-cancelar>Cancelar</button></div><p class="t-nota" data-estado role="alert"></p>`, 'Recuperar con un código');
+      const d = document.querySelector('.dialogo'), est = d.querySelector('[data-estado]');
+      d.querySelector('[data-si]').addEventListener('click', async () => {
+        try { const g = await CH.leerRespaldo(d.querySelector('#cod-rest').value); CH.restaurar(g); CH.cerrarDialogo(); CH.ir('#barrio'); }
+        catch (e) { est.textContent = e.message === 'navegador' ? 'Este navegador no puede abrir ese código. Prueben en Chrome o Safari actualizados.' : 'Ese código no se pudo leer. Revisen que esté completo.'; }
+      });
+      d.querySelector('[data-cancelar]').addEventListener('click', () => CH.cerrarDialogo());
+    });
     CH.on('[data-borrar]', 'click', () => {
       // 2.11.0: borrar pide escribir BORRAR, para que un toque accidental no se lleve todo el avance.
       CH.dialogo(`<h2 class="t-sub">¿Borrar todo el avance?</h2><p>Se borran los episodios, los cromos, los dibujos y la bitácora de este aparato. No se puede deshacer.</p>
@@ -654,7 +750,7 @@
     if (!CH.E.manglar) { CH.E.manglar = CH.hoy(); CH.guardar(); }
     ctx.lienzo.innerHTML = `<div class="revela manglar-escena">${manglarSVG(Math.max(0, CH.etapaManglar()))}</div>`;
     ctx.hoja.innerHTML = '<div data-acciones class="acciones"></div>';
-    ctx.respuesta(true, '¡Sembraste tu manglar!', 'Crecerá un poquito cada día que vuelvas. Lo ves en «Casillero».');
+    ctx.respuesta(true, '¡Sembraste tu manglar!', 'Crecerá un poquito cada día que vuelvas. Lo ves en el mapa, junto a la Ciénaga.');
     CH.sonido('enciende');
     ctx.seguir(ctx.terminar, { voz: { t: '¡Sembraste tu manglar! Crecerá un poquito cada día que vuelvas.' } });
   };

@@ -1,0 +1,7 @@
+{
+  "name": "chispa",
+  "private": true,
+  "description": "chispa · ¿Y si lo inventas tú? App educativa para niños de 8 a 12 años.",
+  "scripts": { "test": "node pruebas/recorrido.js" },
+  "devDependencies": { "axe-core": "^4.10.0", "playwright": "^1.49.0" }
+}
