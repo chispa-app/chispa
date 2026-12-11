@@ -1324,3 +1324,47 @@ img.obj3d { display: block; width: 100%; height: 100%; object-fit: contain; }
 @keyframes cr-barre-oro { to { background-position: -200% 0; } }
 .cromo-t.dorado .cromo-brillo, .cromo-t.sorpresa .cromo-brillo { display: none; }
 @media (max-height: 700px) { .cierre-cromo .cromo-t:not(.mini) { width: 160px; height: 224px; } .cierre-cromo .cr-pie .cromo-nombre { font-size: 15px; } }
+
+/* ================= 2.11.0 · arreglos de la auditoría ================= */
+/* UX-01: en pantallas bajas, Ordena y Clasifica se compactan y la hoja puede crecer para que se vean todas las opciones. */
+@media (max-height: 720px) {
+  .ep-hoja:has(.secuencia), .ep-hoja:has(.destinos) { max-height: 84dvh; }
+  .ep-hoja .secuencia { gap: 4px; }
+  .ep-hoja .secuencia li { min-height: 36px; padding-block: 2px; }
+  .ep-hoja .secuencia .num { width: 24px; height: 24px; flex-basis: 24px; font-size: 13px; }
+  .ep-hoja .destino { min-height: 84px; padding-top: var(--e2); }
+}
+/* Flecha «hay más abajo»: ocupa cero espacio (el margen negativo compensa el hueco) y solo se ve con .desborda. */
+.ep-hoja::after { content: ""; box-sizing: border-box; position: sticky; bottom: 0; flex: 0 0 40px; height: 40px; margin-top: calc(-1 * var(--e3) - 40px); align-self: center; width: 40px; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .2s ease;
+  background: var(--ambar) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%232B211D' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 24px no-repeat;
+  border: 2px solid var(--carbon); box-shadow: 0 2px 0 var(--carbon); }
+.ep-hoja.desborda::after { opacity: 1; animation: hay-mas 1.4s ease-in-out infinite; }
+@keyframes hay-mas { 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .ep-hoja.desborda::after { animation: none; } }
+html[data-movimiento="menos"] .ep-hoja.desborda::after { animation: none; }
+
+/* VIS-01: la etiqueta con el nombre del personaje queda siempre encima de su figura y de su objeto. */
+.globo-actor { position: relative; z-index: 2; }
+.globo-actor .quien { position: relative; z-index: 1; }
+
+/* A11Y (contraste): la etiqueta de la bandeja pasa de 4,49:1 a más de 5:1. */
+.bandeja-et { color: #A93A14; }
+
+/* AUD-02: botón visible para escuchar la bienvenida. */
+.ap-acciones { display: flex; align-items: center; gap: var(--e3); width: 100%; margin-top: var(--e1); }
+.ap-acciones .ap-btn { flex: 1; width: auto; margin-top: 0; }
+.ap-voz { flex: 0 0 auto; }
+
+/* SEG-01: puerta de adultos (mantener presionado). */
+.puerta-mantener { position: relative; overflow: hidden; isolation: isolate; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+.puerta-mantener .puerta-barra { position: absolute; inset: 0; z-index: -1; background: var(--ambar); transform: scaleX(0); transform-origin: left; }
+.puerta-mantener.cargando .puerta-barra { transform: scaleX(1); transition: transform 3s linear; }
+.puerta-mantener:disabled { opacity: 1; background: var(--hoja-clara); }
+.puerta-paso2 { display: flex; flex-direction: column; gap: var(--e3); }
+.puerta-paso2[hidden] { display: none; }
+.puerta-reves { font-family: 'Bricolage', sans-serif; letter-spacing: .12em; font-size: 1.15em; }
+
+/* COD-03: aviso cuando el navegador no deja guardar el avance. */
+.aviso-guardado { position: fixed; left: var(--lado); right: var(--lado); bottom: calc(96px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; flex-direction: column; gap: var(--e2); padding: var(--e3) var(--e4); border-radius: var(--r-m); border: var(--borde); background: #FFF1B8; color: var(--carbon); box-shadow: var(--sombra-dura-s); font-size: var(--f-nota); }
+.aviso-guardado .btn { align-self: flex-end; }
+.aviso-error { background: #FFF1B8; color: var(--carbon); border: 2px solid var(--carbon); }

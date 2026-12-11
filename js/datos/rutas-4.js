@@ -11,14 +11,14 @@ CH.RUTAS.colegio = [
         { t: 'Un dato es un número que cuenta algo real. Por ejemplo: 82 estaciones de reciclaje en Barranquilla.' },
         { t: 'Y un buen dato siempre dice de dónde salió: su fuente.', exp: 'feliz' }
       ] },
-      { tipo: 'ordena', pide: { t: 'Ordena estos datos del barrio, del más pequeño al más grande.' },
+      { tipo: 'ordena', pide: { t: 'Ordena estos números del barrio, del más pequeño al más grande.' },
         pasos: [
           { o: 'eca', n: '82 estaciones de reciclaje', si: 'El más pequeño.' },
           { o: 'trampa', n: '4.000 toneladas en la trampa del arroyo', si: 'Miles.' },
           { o: 'persona', n: '77.000 recicladores en Colombia', si: 'Decenas de miles.' },
           { o: 'arbol', n: '200.000 árboles sembrados', si: '¡El más grande!' }
         ],
-        cierre: { t: 'Ordenar números ayuda a compararlos.' } },
+        cierre: { t: 'Ojo, detective: son números de cosas distintas. Estaciones, toneladas, personas y árboles no se comparan entre sí. Solo se comparan datos que miden lo mismo.' } },
       { tipo: 'vm', cartas: [
         { t: 'Un pictograma usa dibujitos para mostrar cantidades.', v: true, e: 'Cada dibujito vale una cantidad que se dice en la leyenda.' },
         { t: 'Si un dato no tiene fuente, igual podemos creerle.', v: false, e: 'Primero hay que saber de dónde salió.' }
@@ -74,7 +74,7 @@ CH.RUTAS.plaza = [
     cromo: { t: 'Luz fría', o: 'luciernaga', dato: 'La luz de la luciérnaga casi no produce calor.', f: 'luciernaga' },
     pasos: [
       { tipo: 'escena', quien: 'julian', lineas: [
-        { t: '¡Bienvenido al taller de inventores! Soy Julián y aquí inventamos con lo que tenemos.' },
+        { t: '¡{Bienvenido|Bienvenida} al taller de inventores! Soy Julián y aquí inventamos con lo que tenemos.' },
         { t: 'Muchos inventos copian ideas de la naturaleza. Se llama biomimética.' }
       ] },
       { tipo: 'une', quien: 'julian', pide: { t: 'Une cada invento con lo que lo inspiró.' },
@@ -145,7 +145,7 @@ CH.RUTAS.plaza = [
   },
   {
     id: 'plaza-5', titulo: 'La feria del barrio', dorado: true,
-    cromo: { t: 'Inventor del barrio', o: 'cocuyo', dato: '¡Encendiste el barrio entero!', f: null },
+    cromo: { t: '{Inventor|Inventora} del barrio', o: 'cocuyo', dato: '¡Encendiste el barrio entero!', f: null },
     pasos: [
       { tipo: 'escena', quien: 'julian', lineas: [
         { t: '¡Hoy es la feria del barrio! Todos vienen a ver los inventos.' },
@@ -154,7 +154,7 @@ CH.RUTAS.plaza = [
       { tipo: 'cartel', pide: { t: 'Tu cartel para la feria.' } },
       { tipo: 'escena', quien: 'cocuyo', lineas: [
         { t: 'Rosa, Lina, Tomás, Vale, Don Abel y la seño Inés vinieron a verte.', exp: 'feliz' },
-        { t: 'Eres un inventor de verdad. ¡El barrio entero brilla gracias a ti!', exp: 'celebrando' }
+        { t: 'Eres {un inventor|una inventora} de verdad. ¡El barrio entero brilla gracias a ti!', exp: 'celebrando' }
       ], fin: '¡Encender el barrio!' }
     ]
   }

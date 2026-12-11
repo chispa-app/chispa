@@ -48,11 +48,12 @@ CH.F = {
   medusas: { nombre: 'El Heraldo, 29 de agosto de 2023', url: 'https://www.elheraldo.co/barranquilla/2023/08/29/recuperacion-ambiental-de-mallorquin-dejo-ver-medusas-mantarrayas-y-otras-especies-1028375/' },
   manglar: { nombre: 'Minambiente, Día de la Defensa del Manglar, 26 de julio de 2022', url: 'https://www.minambiente.gov.co/asuntos-marinos-costeros-y-recursos-acuaticos/hoy-es-el-dia-de-la-defensa-del-manglar-ecosistema-clave-contra-el-cambio-climatico/' },
   zonas: { nombre: 'EPA Cartagena, «Ecosistema de manglar» (2016)', url: 'https://observatorio.epacartagena.gov.co/wp-content/uploads/2016/09/ECOSISTEMA-DE-MANGLAR-septiembre-1-de-2016-2-.pdf' },
-  matriz: { nombre: 'La República con datos de XM, 28 de mayo de 2026', url: 'https://www.larepublica.co/especiales/el-camino-hacia-una-economia-mas-verde/generacion-de-energia-hidraulica-pesa-62-8-en-la-matriz-energetica-la-solar-7-6-4402044' },
-  minenergia: { nombre: 'MinEnergía, 2026 (4.626 MW, 19,23 % de la capacidad)', url: 'https://minenergia.gov.co/es/sala-de-prensa/noticias-index/colombia-supera-los-4626-mw-de-energias-limpias-y-marca-un-nuevo-hito-en-la-transicion-energetica/' },
+  matriz: { nombre: 'La República con datos de XM al 31 de diciembre de 2025', url: 'https://www.larepublica.co/especiales/el-camino-hacia-una-economia-mas-verde/generacion-de-energia-hidraulica-pesa-62-8-en-la-matriz-energetica-la-solar-7-6-4402044' },
+  minenergia: { nombre: 'MinEnergía, 18 de julio de 2026 (4.626 MW solares y eólicos, 19,23 % de la capacidad del SIN)', url: 'https://minenergia.gov.co/es/sala-de-prensa/noticias-index/colombia-supera-los-4626-mw-de-energias-limpias-y-marca-un-nuevo-hito-en-la-transicion-energetica/' },
   sombra: { nombre: 'EPA (EE. UU.), «Using Trees and Vegetation to Reduce Heat Islands»', url: 'https://19january2021snapshot.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands_.html' },
   copas: { nombre: 'BLU Radio, 6 de febrero de 2020 (medición i-Tree Canopy)', url: 'https://www.bluradio.com/medio-ambiente/barranquilla-una-de-las-ciudades-mas-arborizadas-del-mundo-fao' },
   arboles: { nombre: 'Portafolio, 8 de septiembre de 2026', url: 'https://www.portafolio.co/economia/regiones/nuevos-puntos-de-fuentes-arboles-y-refugios-climaticos-la-apuesta-de-barranquilla-para-hacerle-frente-al-calor-502037' },
+  iota: { nombre: 'Semana, 17 de enero de 2021, con el Instituto Humboldt', url: 'https://www.semana.com/actualidad/articulo/providencia-huracan-iota-afecto-el-90-del-bosque-seco-tropical/58804/' },
   luciernaga: { nombre: 'Scientific American, «How and why do fireflies light up?»', url: 'https://www.scientificamerican.com/article/how-and-why-do-fireflies/' },
   biomimetica: { nombre: 'BBC Mundo en Prensa Libre, 17 de marzo de 2019', url: 'https://www.prensalibre.com/?p=2302844' }
 };

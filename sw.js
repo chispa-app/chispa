@@ -1,6 +1,6 @@
 /* chispa · service worker: guarda la app y sus ilustraciones para que abra sin internet. No envía nada a ningún lado. */
 'use strict';
-const VERSION = 'chispa-v2.10.0';
+const VERSION = 'chispa-v2.11.0';
 const VOZ = 'chispa-voz-1';
 importScripts('js/imagenes.js', 'js/audios.js');
 const NUCLEO = ['./', './index.html', './manifest.webmanifest', './css/chispa.css',
@@ -10,14 +10,28 @@ const NUCLEO = ['./', './index.html', './manifest.webmanifest', './css/chispa.cs
   './js/juegos/motor.js', './js/juegos/banda.js', './js/juegos/reciclador.js', './js/juegos/arroyo.js', './js/juegos/manglar.js',
   './js/juegos/red.js', './js/juegos/sombra.js', './js/juegos/detective.js',
   './icons/icono.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
-const ARCHIVOS = NUCLEO.concat((self.IMAGENES || []).map(u => './' + u));
-self.addEventListener('install', ev => { ev.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
-self.addEventListener('activate', ev => { ev.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== VOZ).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+const IMGS = (self.IMAGENES || []).map(u => './' + u);
+// 2.11.0 (COD-01): el núcleo va en el caché de la versión; las ilustraciones van en un caché aparte que no se borra
+// al publicar una versión nueva. Se guardan una por una, de a 6, y si alguna falla la instalación sigue: esa imagen
+// se guarda la primera vez que se vea. Si se cambia el dibujo de una imagen sin cambiarle el nombre, subir IMG.
+const IMG = 'chispa-img-1';
+const guardarImagenes = () => caches.open(IMG).then(c => {
+  const cola = IMGS.slice();
+  const uno = () => { const u = cola.shift(); if (!u) return Promise.resolve();
+    return c.match(u, { ignoreSearch: true }).then(g => g || c.add(new Request(u, { cache: 'reload' }))).catch(() => {}).then(uno); };
+  return Promise.all(Array.from({ length: 6 }, uno));
+});
+self.addEventListener('install', ev => { ev.waitUntil(caches.open(VERSION).then(c => c.addAll(NUCLEO.map(u => new Request(u, { cache: 'reload' })))).then(guardarImagenes).then(() => self.skipWaiting())); });
+self.addEventListener('activate', ev => { ev.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== VOZ && k !== IMG).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', ev => {
   const req = ev.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   if (new URL(req.url).pathname.includes('/audio/')) {
     ev.respondWith(caches.open(VOZ).then(c => c.match(req, { ignoreSearch: true }).then(g => g || fetch(req).then(r => { if (r && r.ok) c.put(req, r.clone()); return r; }))));
+    return;
+  }
+  if (new URL(req.url).pathname.includes('/img/')) {
+    ev.respondWith(caches.open(IMG).then(c => c.match(req, { ignoreSearch: true }).then(g => g || fetch(req).then(r => { if (r && r.ok) c.put(req, r.clone()); return r; }))));
     return;
   }
   ev.respondWith(caches.match(req, { ignoreSearch: true }).then(g => {

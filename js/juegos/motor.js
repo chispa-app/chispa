@@ -19,11 +19,11 @@
   CH.epDeJuego = id => { for (const z of CH.ZONAS) for (const ep of (CH.RUTAS[z.id] || [])) if (ep.pasos.some(p => p.tipo === 'juego' && p.juego === id)) return ep; return null; };
   P.juegoAbierto = id => {
     const G = CH.E.juegos[id];
-    if (G && Object.keys(G).length) return true;
+    if (P.todoAbierto() || (G && Object.keys(G).length)) return true;
     const ep = CH.epDeJuego(id);
     return ep ? !!CH.E.eps[ep.id] : false;
   };
-  P.nivelAbierto = (id, n) => n === 1 || ((CH.E.juegos[id] || {})[n - 1] || 0) >= 1;
+  P.nivelAbierto = (id, n) => n === 1 || P.todoAbierto() || ((CH.E.juegos[id] || {})[n - 1] || 0) >= 1;
   P.estrellasDe = id => Object.values(CH.E.juegos[id] || {}).reduce((a, x) => a + x, 0);
   P.nivelesSuperados = () => Object.values(CH.E.juegos).reduce((a, g) => a + Object.keys(g).length, 0);
 

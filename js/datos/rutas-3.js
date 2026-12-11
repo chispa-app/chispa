@@ -4,7 +4,7 @@
 CH.RUTAS.techos = [
   {
     id: 'techos-1', titulo: '¿De dónde viene la luz?',
-    cromo: { t: 'La represa', o: 'represa', dato: 'En Colombia, 62,8 % de la capacidad eléctrica es hidráulica.', f: 'matriz' },
+    cromo: { t: 'La represa', o: 'represa', dato: 'En Colombia, el 55 % de la capacidad eléctrica es hidráulica.', f: 'minenergia' },
     pasos: [
       { tipo: 'escena', quien: 'vale', lineas: [
         { t: '¡Hola! Soy Vale. Instalo paneles solares en los techos del barrio.' },
@@ -19,8 +19,8 @@ CH.RUTAS.techos = [
         ],
         cierre: { t: 'La luz recorre un camino larguísimo hasta tu casa.' } },
       { tipo: 'dato', pide: { t: '¿De dónde sale la mayor parte de la electricidad que Colombia puede producir?' }, ops: ['Del agua de los ríos', 'Del viento', 'Del sol'], r: 0,
-        revela: { t: 'Del agua: 62,8 %. Le siguen las térmicas, que queman combustible, con 29,6 %, y el sol con 7,6 %.' },
-        picto: { o: 'gota', comparar: [{ etiqueta: 'Agua', valor: 62.8 }, { etiqueta: 'Térmica', valor: 29.6 }, { etiqueta: 'Sol', valor: 7.6 }], unidad: 10, ley: 'Cada ícono es 10 % de la capacidad (2025)' }, fuente: 'matriz' },
+        revela: { t: 'Del agua: 55 %. Le siguen las térmicas, que queman combustible, con 26 %, y el sol y el viento juntos, con 19 %.' },
+        picto: { o: 'gota', comparar: [{ etiqueta: 'Agua', valor: 54.92 }, { etiqueta: 'Térmica', valor: 25.84 }, { etiqueta: 'Sol y viento', valor: 19.23 }], unidad: 10, ley: 'Cada ícono es 10 % de la capacidad (julio de 2026)' }, fuente: 'minenergia' },
       { tipo: 'vm', cartas: [
         { t: 'La energía del sol y del viento no se acaba.', v: true, e: 'Por eso se llaman renovables.' },
         { t: 'Las térmicas producen energía sin ensuciar el aire.', v: false, e: 'Queman combustibles, y eso ensucia el aire.' }
@@ -66,7 +66,10 @@ CH.RUTAS.techos = [
       { tipo: 'juego', juego: 'red', nivel: 1 },
       { tipo: 'dato', pide: { t: '¿Qué parte de la capacidad eléctrica de Colombia viene ya del sol y del viento?' }, ops: ['1 de cada 50', 'Casi 1 de cada 5', 'La mitad'], r: 1,
         revela: { t: 'Casi 1 de cada 5 partes. Y sigue creciendo.' },
-        picto: { o: 'sol', total: 5, on: 1, ley: 'De cada 5 partes de la capacidad eléctrica' }, fuente: 'minenergia' }
+        picto: { o: 'sol', total: 5, on: 1, ley: 'De cada 5 partes de la capacidad eléctrica' }, fuente: 'minenergia' },
+      { tipo: 'dato', solo: 'experto', pide: { t: 'Dos fuentes, dos cifras. XM contó el sol en 7,6 % de la capacidad, en diciembre de 2025. MinEnergía contó el sol y el viento en 19 %, en julio de 2026. ¿Por qué no coinciden?' },
+        ops: ['Una de las dos miente', 'Miden cosas distintas y en fechas distintas', 'Los números cambian solos'], r: 1,
+        revela: { t: 'Una cuenta solo el sol; la otra, el sol y el viento juntos. Y entre una fecha y otra se conectaron muchos paneles. Antes de comparar dos datos, mira qué miden y de cuándo son.' }, fuente: 'matriz' }
     ]
   },
   {
@@ -85,7 +88,7 @@ CH.RUTAS.techos = [
           { o: 'ventilador', n: 'Ventilador en un cuarto vacío', x: 80, y: 70, si: 1, e: 'Solo cuando hay alguien.' },
           { o: 'nevera', n: 'Nevera funcionando', x: 20, y: 66, si: 0, e: 'La nevera sí debe estar prendida, guarda la comida.' }
         ],
-        cierre: { t: '¡Eres un cazador de energía!' } },
+        cierre: { t: '¡Eres {un cazador|una cazadora} de energía!' } },
       { tipo: 'mision', t: 'Con un adulto, recorran la casa una noche y anoten en la bitácora cuántas luces y aparatos estaban prendidos sin uso.', x: 'Con un adulto, cuenten los cargadores conectados sin nada, desconéctenlos y anótenlo en la bitácora tres días seguidos.' }
     ]
   }

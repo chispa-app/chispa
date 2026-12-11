@@ -8,7 +8,7 @@
   const CLAVE = 'chispa-v2';
 
   /* ================= ESTADO ================= */
-  const AJ = { voz: true, vozLenta: false, subtitulos: true, letra: 'normal', movimiento: 'normal', sinTiempo: false, limite: 3 };
+  const AJ = { voz: true, vozLenta: false, subtitulos: true, letra: 'normal', movimiento: 'normal', sinTiempo: false, limite: 3, abrirTodo: false };
   const BASE = () => ({
     v: 2, visto: false, avatar: 'trenzas', nivel: 'explorador',
     eps: {},            // id de episodio → { estrellas, fecha }
@@ -36,7 +36,19 @@
     return b;
   }
   CH.E = cargar();
-  CH.guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(CH.E)); } catch (e) { /* sin almacenamiento: la app sigue */ } };
+  // 2.11.0: si el aparato no deja guardar (modo privado, sin espacio), se avisa una vez en vez de perder el avance en silencio.
+  CH.sinGuardar = false;
+  CH.guardar = () => {
+    try { localStorage.setItem(CLAVE, JSON.stringify(CH.E)); CH.sinGuardar = false; }
+    catch (e) { if (!CH.sinGuardar) { CH.sinGuardar = true; avisoGuardado(); } }
+  };
+  function avisoGuardado() {
+    if (document.querySelector('.aviso-guardado')) return;
+    const d = document.createElement('div'); d.className = 'aviso-guardado'; d.setAttribute('role', 'alert');
+    d.innerHTML = '<p><b>Tu avance no se está guardando en este aparato.</b> Pídele a un adulto que revise si el navegador está en modo privado o sin espacio.</p><button class="btn btn-borde btn-chico" type="button">Entendido</button>';
+    d.querySelector('button').addEventListener('click', () => d.remove());
+    document.body.appendChild(d);
+  }
   CH.borrarTodo = () => { CH.E = BASE(); CH.guardar(); aplicarAjustes(); };
 
   const pad = n => String(n).padStart(2, '0');
@@ -61,7 +73,10 @@
   CH.azar = arr => arr[Math.floor(Math.random() * arr.length)];
   CH.mezclar = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   CH.anunciar = t => { $anuncio.textContent = ''; setTimeout(() => { $anuncio.textContent = t; }, 40); };
-  CH.texto = l => (typeof l === 'string' ? l : (l && (CH.E.nivel === 'experto' && l.x ? l.x : l.t)) || '');
+  // Concordancia (2.11.0): «{inventor|inventora}» se lee según el avatar elegido.
+  CH.esInventora = () => /^Inventora/.test(((CH.AVATARES || []).find(a => a.id === CH.E.avatar) || {}).nombre || '');
+  CH.genero = t => typeof t === 'string' && t.indexOf('{') >= 0 ? t.replace(/\{([^{}|]*)\|([^{}|]*)\}/g, (m, a, b) => CH.esInventora() ? b : a) : t;
+  CH.texto = l => CH.genero((typeof l === 'string' ? l : (l && (CH.E.nivel === 'experto' && l.x ? l.x : l.t)) || ''));
   CH.nivel = (o, k) => (CH.E.nivel === 'experto' && o['x' + k] !== undefined) ? o['x' + k] : o[k];
   CH.zona = id => CH.ZONAS.find(z => z.id === id);
 
@@ -272,9 +287,11 @@
     completa: z => P.total(z) > 0 && P.cuantos(z) === P.total(z),
     rutasCompletas: () => CH.ZONAS.filter(z => z.id !== 'plaza' && P.completa(z.id)).length,
     algunEpisodio: () => Object.keys(CH.E.eps).length > 0,
-    abierta: z => z === 'casa' || (z === 'plaza' ? P.rutasCompletas() >= 4 : P.algunEpisodio()),
+    // 2.11.0: «Abrir todo (docentes)» en Adultos abre zonas, episodios y juegos, y quita el límite diario.
+    todoAbierto: () => !!(CH.E.aj && CH.E.aj.abrirTodo),
+    abierta: z => P.todoAbierto() || z === 'casa' || (z === 'plaza' ? P.rutasCompletas() >= 4 : P.algunEpisodio()),
     siguiente: z => (CH.RUTAS[z] || []).find(ep => !CH.E.eps[ep.id]) || null,
-    epAbierto: id => { const [z, n] = id.split(/-(?=\d+$)/); const r = CH.RUTAS[z] || []; const i = r.findIndex(e => e.id === id); return P.abierta(z) && i >= 0 && (i === 0 || !!CH.E.eps[r[i - 1].id]); },
+    epAbierto: id => { const [z, n] = id.split(/-(?=\d+$)/); const r = CH.RUTAS[z] || []; const i = r.findIndex(e => e.id === id); return P.abierta(z) && i >= 0 && (i === 0 || P.todoAbierto() || !!CH.E.eps[r[i - 1].id]); },
     estrellasEps: () => Object.values(CH.E.eps).reduce((a, e) => a + (e.estrellas || 0), 0),
     estrellasJuegos: () => Object.values(CH.E.juegos).reduce((a, j) => a + Object.values(j).reduce((b, x) => b + x, 0), 0),
     estrellas: () => P.estrellasEps() + P.estrellasJuegos(),

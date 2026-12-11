@@ -48,7 +48,7 @@ CH.cromos = () => {
     CH.SORPRESAS.filter(s => s.zona === z.id).forEach(s => L.push({ ...s, tipo: 'sorpresa', f: null }));
   });
   CH.RETO.forEach((t, i) => L.push({ id: 'reto-' + (i + 1), zona: 'reto', tipo: 'sello', t: 'Día ' + (i + 1), o: 'estrella', dato: t, f: null }));
-  return L;
+  return CH.genero ? L.map(c => ({ ...c, t: CH.genero(c.t), dato: CH.genero(c.dato) })) : L;
 };
 
 /* ---------- Casillero: accesorios que se abren con chispas (sin tienda ni monedas) ---------- */

@@ -110,6 +110,14 @@
 
     function crearCtx(p) {
       const lienzo = CH.$main.querySelector('[data-lienzo]'), hoja = CH.$main.querySelector('[data-hoja]');
+      // 2.11.0 (UX-01): si la hoja tiene más opciones abajo de las que caben, se marca con «desborda» y aparece una flecha.
+      if (hoja && !hoja._mas) {
+        hoja._mas = true;
+        const revisar = () => hoja.classList.toggle('desborda', hoja.scrollHeight - hoja.scrollTop - hoja.clientHeight > 12);
+        hoja.addEventListener('scroll', revisar, { passive: true });
+        if (window.ResizeObserver) new ResizeObserver(revisar).observe(hoja);
+        new MutationObserver(() => requestAnimationFrame(revisar)).observe(hoja, { childList: true, subtree: true });
+      }
       const ctx = {
         p, ep, zona, Z, lienzo, hoja, nivel,
         quien: p.quien || (Z.id === 'casa' ? 'cocuyo' : Z.quien),
@@ -121,7 +129,8 @@
         },
         decir(l, quien, exp, fin) { ctx.actor(l, quien, exp); CH.hablar(l, fin); },
         acierto(el) { seguidos = 0; CH.sonido('bien'); if (el) CH.chispas(el, 10); },
-        fallo() { errores++; seguidos++; CH.sonido('casi'); E.enCurso.errores = errores; CH.guardar(); return seguidos; },
+        // 2.11.0: adivinar en «¿Verdad o mito?» no baja estrellas (contar = false); equivocarse ahí es parte de aprender.
+        fallo(contar = true) { if (contar) errores++; seguidos++; CH.sonido('casi'); E.enCurso.errores = errores; CH.guardar(); return seguidos; },
         necesitaPista: () => seguidos >= 2,
         // Respuesta en la hoja, sin empujar el contenido.
         respuesta(bien, titulo, texto, extra = '') {
@@ -231,12 +240,13 @@
       const c = cosas[k];
       ctx.actor(null, ctx.quien, 'curioso');   // la instrucción va en la voz y en la bandeja: un solo mensaje en pantalla
       ctx.hoja.innerHTML = `<div class="arr-fila"><span class="chip-act">${k + 1} de ${cosas.length}</span></div>
-        <div class="bandeja"><div class="obj-t grande" id="obj-arr" tabindex="-1" style="touch-action:none" aria-label="${esc(c.n)}">${CH.ilus('objeto', c.o)}</div>
+        <div class="bandeja"><div class="obj-t grande" id="obj-arr" tabindex="-1" style="touch-action:none" role="img" aria-label="${esc(c.n)}">${CH.ilus('objeto', c.o)}</div>
           <div class="bandeja-txt"><span class="bandeja-et">${esc(p.etiqueta === 'Elige' ? 'Piensa en esto' : 'Clasifica esto')}</span><b>${esc(c.n)}</b><span class="t-nota">Arrástralo o toca donde va</span></div></div>
         <h2 class="hoja-titulo destinos-titulo">${esc(T(p.pregunta || '¿A dónde va?'))}</h2>
         <div class="destinos n${destinos.length}" role="group" aria-label="Opciones">${destinos.map(d => typeof d === 'string' ? caneca(d) : `<button class="destino" data-destino="${d.id}">${d.o ? CH.ilus('objeto', d.o) : ''}<b>${esc(d.n)}</b>${d.sub ? `<span>${esc(d.sub)}</span>` : ''}</button>`).join('')}</div>
         <div data-acciones class="acciones"></div>`;
       if (k === 0) CH.hablar(p.pide); else CH.hablar(c.n);
+      CH.anunciar(`${k + 1} de ${cosas.length}. ${p.etiqueta === 'Elige' ? 'Piensa en esto' : 'Clasifica esto'}: ${c.n}`);
       const elegir = d => {
         if (d.disabled) return;
         const id = d.dataset.destino;
@@ -305,7 +315,7 @@
         const ok = v === !!c.v;
         carta.classList.add(v ? 'sale-der' : 'sale-izq');
         ctx.hoja.querySelectorAll('[data-v]').forEach(b => { b.disabled = true; });
-        if (ok) ctx.acierto(ctx.hoja.querySelector(`[data-v="${v ? 1 : 0}"]`)); else ctx.fallo();
+        if (ok) ctx.acierto(ctx.hoja.querySelector(`[data-v="${v ? 1 : 0}"]`)); else ctx.fallo(false);
         const tit = (ok ? CH.azar(CH.FRASES.bien) + ' ' : 'Mmm, no. ') + (c.v ? 'Es verdad.' : 'Es un mito.');
         ctx.respuesta(ok, tit, T(c.e));
         ctx.seguir(() => { k++; if (k < cartas.length) una(); else ctx.terminar(); }, { voz: { t: tit + ' ' + T(c.e) } });

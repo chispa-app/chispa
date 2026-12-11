@@ -2,7 +2,7 @@
 'use strict';
 (() => {
   const CH = window.CH, esc = CH.esc, I = CH.I, P = CH.prog, S = CH.PANTALLAS;
-  const nivelNombre = () => CH.E.nivel === 'experto' ? 'Experto' : 'Explorador';
+  const nivelNombre = () => CH.E.nivel === 'experto' ? CH.genero('{Experto|Experta}') : CH.genero('{Explorador|Exploradora}');
 
   /* ---------- Navegación inferior ---------- */
   // Íconos a color de la barra inferior, en el mismo estilo de ilustración simple del álbum (2.7):
@@ -38,8 +38,10 @@
         <h1 class="ap-eslogan"><span>¿Y si lo</span> <span class="luz">inventas tú?</span></h1>
         <p class="ap-sub">Tu barrio está apagado. Con cada idea verde lo vamos a encender.</p>
         <div class="ap-vecinos" aria-hidden="true"><span class="caras">${vecinos.map(v => CH.cara(v, 'ap-cara')).join('')}</span><span>Tus vecinos te esperan</span></div>
-        <button class="btn btn-primario ap-btn" data-sig>Encender mi barrio</button></div>
+        <div class="ap-acciones"><button class="btn-redondo ap-voz" data-voz aria-label="Escuchar">${I.voz}</button><button class="btn btn-primario ap-btn" data-sig>Encender mi barrio</button></div></div>
     </div>`, { clase: 'modo-noche', voz: { t: '¡Hola! Soy Cocuyo, una luciérnaga. ¿Y si lo inventas tú? Tu barrio está apagado. Con cada idea verde lo vamos a encender.' } });
+    // 2.11.0: botón visible para escuchar (antes la voz solo sonaba sola, y muchos navegadores la bloquean sin un toque).
+    CH.on('[data-voz]', 'click', () => CH.hablar({ t: '¡Hola! Soy Cocuyo, una luciérnaga. ¿Y si lo inventas tú? Tu barrio está apagado. Con cada idea verde lo vamos a encender.' }));
     CH.on('[data-sig]', 'click', ev => { CH.sonido('enciende'); CH.chispas(ev.currentTarget, 18); setTimeout(eleccion, CH.menosMovimiento() ? 0 : 450); });
   };
   // Colores suaves para el fondo de cada inventor, como cromos.
@@ -154,7 +156,7 @@
       const hecho = CH.E.eps[ep.id], abierto = P.epAbierto(ep.id);
       const dentro = `<span class="num" aria-hidden="true">${hecho ? I.check : abierto ? i + 1 : I.candado}</span>
         <span class="crece"><b>${esc(ep.titulo)}</b>${hecho ? estrellasHTML(hecho.estrellas) : `<span class="t-nota">${abierto ? 'Listo para jugar' : 'Se abre al terminar el anterior'}</span>`}${ep.dorado ? '<span class="dorado-et">Cromo dorado</span>' : ''}</span>`;
-      return `<li>${abierto ? `<a class="ep-fila ${hecho ? 'hecho' : 'listo'}" href="#ep/${ep.id}" aria-label="${hecho ? 'Repetir' : 'Jugar'}: ${esc(ep.titulo)}${hecho ? ', ' + hecho.estrellas + ' de 3 chispas' : ''}">${dentro}<span class="btn ${hecho ? 'btn-borde' : 'btn-primario'} btn-chico" aria-hidden="true">${hecho ? 'Repetir' : 'Jugar'}</span></a>`
+      return `<li>${abierto ? `<a class="ep-fila ${hecho ? 'hecho' : 'listo'}" href="#ep/${ep.id}">${dentro}<span class="btn ${hecho ? 'btn-borde' : 'btn-primario'} btn-chico">${hecho ? 'Repetir' : 'Jugar'}</span></a>`
         : `<div class="ep-fila cerrado">${dentro}</div>`}</li>`;
     }).join('');
     const juego = J && CH.JUEGOS && CH.JUEGOS[J.id] ? (() => {
@@ -178,7 +180,7 @@
     const z = id.replace(/-\d+$/, ''), ep = (CH.RUTAS[z] || []).find(e => e.id === id);
     if (!ep || !P.epAbierto(id)) return CH.ir('#barrio');
     // Límite suave diario: después de N episodios nuevos, Cocuyo propone descansar (los repasos siguen abiertos).
-    if (!CH.E.eps[id] && CH.E.sesion.nuevos >= CH.E.aj.limite && !(CH.E.enCurso && CH.E.enCurso.ep === id)) return descanso(ep, z);
+    if (!CH.E.eps[id] && !P.todoAbierto() && CH.E.sesion.nuevos >= CH.E.aj.limite && !(CH.E.enCurso && CH.E.enCurso.ep === id)) return descanso(ep, z);
     CH.jugarEpisodio(ep, z);
   };
   function descanso(ep, z) {
@@ -259,13 +261,13 @@
     const n = CH.E.cromos.length, nuevos = CH.E.nuevos.length;
     CH.pintar(`<div class="pantalla album-portada">
       <h1 class="solo-lector">Mi álbum</h1>
-      <button class="libro" data-abrir aria-label="Abrir mi álbum. Tienes ${n} de ${todos.length} cromos.">
+      <button class="libro" data-abrir><span class="solo-lector">Mi barrio verde: abrir mi álbum. Tienes ${n} de ${todos.length} cromos.</span>
         <span class="libro-sombra" aria-hidden="true"></span>
         <span class="libro-paginas" aria-hidden="true"></span>
         <span class="libro-interior" aria-hidden="true">
           <span class="interior-sello">Mi álbum</span>
           <span class="interior-indice">${GRUPOS().map(g => `<i style="--c:${g.c}"></i>`).join('')}</span>
-          <span class="interior-firma">Este álbum es de un inventor del barrio</span>
+          <span class="interior-firma">Este álbum es de ${CH.genero('{un inventor|una inventora}')} del barrio</span>
         </span>
         <span class="libro-hoja h1" aria-hidden="true"></span><span class="libro-hoja h2" aria-hidden="true"></span>
         <span class="libro-tapa" aria-hidden="true">
@@ -304,9 +306,9 @@
       <ul class="secciones">${grupos.map(g => {
         const lista = todos.filter(c => c.zona === g.id), ok = lista.filter(c => tiene(c.id)).length, hay = lista.some(c => nuevos.includes(c.id));
         const arte = g.id === 'reto' ? `<span class="seccion-reto">${frascoSVG(Object.keys(CH.E.reto).length, true)}</span>` : CH.vista(g.id, 'seccion-fondo');
-        return `<li><a class="seccion ${ok === lista.length ? 'llena' : ''}" href="#album/${g.id}" style="--z:${g.c};--zt:${g.t}" aria-label="${esc(g.n)}: ${ok} de ${lista.length} cromos${hay ? ', con cromos nuevos' : ''}">
+        return `<li><a class="seccion ${ok === lista.length ? 'llena' : ''}" href="#album/${g.id}" style="--z:${g.c};--zt:${g.t}">
           <span class="seccion-arte" aria-hidden="true">${arte}</span>
-          <span class="seccion-pie" aria-hidden="true"><b>${esc(g.n)}</b><span>${ok}/${lista.length}</span></span>
+          <span class="seccion-pie"><b>${esc(g.n)}</b><span aria-hidden="true">${ok}/${lista.length}</span><span class="solo-lector">: ${ok} de ${lista.length} cromos${hay ? ', con cromos nuevos' : ''}</span></span>
           <span class="seccion-barra" aria-hidden="true"><i style="width:${Math.round(ok / lista.length * 100)}%"></i></span>
           ${hay ? '<span class="seccion-nuevo" aria-hidden="true">Nuevo</span>' : ''}</a></li>`;
       }).join('')}</ul>
@@ -540,12 +542,28 @@
   let puerta = false;
   S.adultos = () => {
     if (!puerta) {
-      const a = 11 + Math.floor(Math.random() * 8), b = 12 + Math.floor(Math.random() * 7);
+      // 2.11.0: puerta en dos pasos pensada para adultos: mantener presionado 3 segundos y escribir una palabra que aparece al revés.
+      const PALABRAS = ['FAMILIA', 'DOCENTE', 'AJUSTES', 'PRIVACIDAD', 'PROGRESO'];
+      const clave = PALABRAS[Math.floor(Math.random() * PALABRAS.length)], reves = clave.split('').reverse().join('');
       CH.pintar(`<div class="pantalla"><div class="barra"><a class="btn-redondo" href="#barrio" aria-label="Volver">${I.atras}</a></div>
-        <h1 class="t-titulo">Esta parte es para adultos</h1><p>Para entrar, resuelve: <b>${a} × ${b}</b></p>
-        <div class="campo"><label for="puerta">Resultado</label><input id="puerta" inputmode="numeric" autocomplete="off"></div><p class="t-nota" data-msg role="status"></p>
-        <div class="acciones"><button class="btn btn-primario" data-ok>Entrar</button></div></div>`);
-      const entrar = () => { if (+CH.$main.querySelector('#puerta').value === a * b) { puerta = true; S.adultos(); } else CH.$main.querySelector('[data-msg]').textContent = 'Ese no es el resultado. Pídele ayuda a un adulto.'; };
+        <h1 class="t-titulo">Esta parte es para adultos</h1>
+        <p>Si eres un adulto, mantén presionado el botón durante 3 segundos.</p>
+        <div class="acciones"><button class="btn btn-borde puerta-mantener" data-mantener><span class="puerta-barra" aria-hidden="true"></span><span data-mantener-t>Mantener presionado</span></button></div>
+        <div class="puerta-paso2" data-paso2 hidden><p>Ahora escribe esta palabra al derecho: <b class="puerta-reves">${reves}</b></p>
+          <div class="campo"><label for="puerta">Palabra</label><input id="puerta" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+          <div class="acciones"><button class="btn btn-primario" data-ok>Entrar</button></div></div>
+        <p class="t-nota" data-msg role="status"></p></div>`);
+      const msg = CH.$main.querySelector('[data-msg]'), bot = CH.$main.querySelector('[data-mantener]');
+      let reloj = null;
+      const soltar = () => { clearTimeout(reloj); reloj = null; bot.classList.remove('cargando'); };
+      const presionar = ev => { ev.preventDefault(); bot.classList.add('cargando'); reloj = setTimeout(() => {
+        bot.classList.remove('cargando'); bot.disabled = true; CH.$main.querySelector('[data-mantener-t]').textContent = 'Listo';
+        CH.$main.querySelector('[data-paso2]').hidden = false; CH.$main.querySelector('#puerta').focus(); }, 3000); };
+      bot.addEventListener('pointerdown', presionar); ['pointerup', 'pointerleave', 'pointercancel'].forEach(e => bot.addEventListener(e, soltar));
+      bot.addEventListener('keydown', ev => { if ((ev.key === 'Enter' || ev.key === ' ') && !ev.repeat && !reloj) presionar(ev); });
+      bot.addEventListener('keyup', ev => { if (ev.key === 'Enter' || ev.key === ' ') { soltar(); reloj = null; } });
+      bot.addEventListener('contextmenu', ev => ev.preventDefault());
+      const entrar = () => { if (CH.$main.querySelector('#puerta').value.trim().toUpperCase() === clave) { puerta = true; S.adultos(); } else msg.textContent = 'Esa no es la palabra. Si eres un niño o una niña, pídele ayuda a un adulto.'; };
       CH.on('[data-ok]', 'click', entrar);
       CH.$main.querySelector('#puerta').addEventListener('keydown', ev => { if (ev.key === 'Enter') entrar(); });
       return;
@@ -557,9 +575,10 @@
     CH.pintar(`<div class="pantalla adultos">
       <div class="barra"><a class="btn-redondo" href="#barrio" aria-label="Volver al barrio">${I.atras}</a><div class="crece"><h1 class="t-titulo">Para adultos</h1><span class="t-nota">Familias y docentes</span></div></div>
       <nav class="indice-chips" aria-label="Secciones">${[['progreso', 'Progreso'], ['ajustes', 'Ajustes'], ['familia', 'Familia'], ['aula', 'Modo aula'], ['aprende', 'Qué aprende'], ['privacidad', 'Privacidad'], ['fuentes', 'Fuentes']].map(([h, t]) => `<a class="chip" href="#adultos" data-ir="${h}">${t}</a>`).join('')}</nav>
+      ${CH.sinGuardar ? '<p class="aviso-claro aviso-error" role="alert"><span><b>El avance no se está guardando.</b> El navegador no deja guardar datos: puede estar en modo privado o sin espacio. Ábranla en una ventana normal o instálenla en la pantalla de inicio.</span></p>' : ''}
       <section id="s-progreso" class="tarjeta"><h2>Progreso</h2><div class="stats"><div><b>${P.zonasEncendidas()} de 8</b><span>zonas encendidas</span></div><div><b>${Object.keys(CH.E.eps).length} de 33</b><span>episodios</span></div><div><b>${CH.E.cromos.length}</b><span>cromos</span></div><div><b>${Object.keys(CH.E.reto).length} de 14</b><span>días del reto</span></div><div><b>${P.nivelesSuperados ? P.nivelesSuperados() : 0} de 56</b><span>niveles de minijuegos</span></div><div><b>${P.estrellas()}</b><span>chispas en total</span></div></div></section>
       <section id="s-ajustes"><h2>Ajustes</h2><div class="lista-ajustes">
-        ${sw('voz', 'Voz de Cocuyo y sonidos')}${sw('vozLenta', 'Voz más lenta')}${sw('letra', 'Letra más grande')}${sw('movimiento', 'Menos movimiento')}${sw('sinTiempo', 'Juegos sin tiempo', 'Los minijuegos esperan sin apurar.')}
+        ${sw('voz', 'Voz de Cocuyo y sonidos')}${sw('vozLenta', 'Voz más lenta')}${sw('letra', 'Letra más grande')}${sw('movimiento', 'Menos movimiento')}${sw('sinTiempo', 'Juegos sin tiempo', 'Los minijuegos esperan sin apurar.')}${sw('abrirTodo', 'Abrir todo (docentes)', 'Abre todas las zonas, episodios y juegos y quita el límite diario. Útil en clase o para mostrar la app.')}
         <div class="ajuste"><span><b id="aj-lim">Episodios nuevos por día</b><small>Después, Cocuyo propone descansar.</small></span><div class="paso-c"><button class="btn-redondo" data-lim="-1" aria-label="Menos">−</button><output aria-labelledby="aj-lim">${aj.limite}</output><button class="btn-redondo" data-lim="1" aria-label="Más">+</button></div></div>
         <div class="ajuste"><span><b>Nivel</b><small>${nivelNombre()} (${CH.E.nivel === 'experto' ? '11 a 12' : '8 a 10'} años)</small></span><button class="btn btn-borde btn-chico" data-nivel>Cambiar</button></div></div></section>
       <section id="s-familia" class="tarjeta crema"><h2>Rincón de la familia</h2>
@@ -587,7 +606,15 @@
     });
     CH.on('[data-lim]', 'click', ev => { aj.limite = Math.max(1, Math.min(10, aj.limite + +ev.currentTarget.dataset.lim)); CH.guardar(); ev.currentTarget.parentElement.querySelector('output').textContent = aj.limite; });
     CH.on('[data-nivel]', 'click', () => { CH.E.nivel = CH.E.nivel === 'experto' ? 'explorador' : 'experto'; CH.guardar(); CH.aplicarAjustes(); S.adultos(); });
-    CH.on('[data-borrar]', 'click', ev => { const b = ev.currentTarget; if (b.dataset.conf) { CH.borrarTodo(); puerta = false; CH.ir('#barrio'); return; } b.dataset.conf = '1'; b.textContent = 'Toca otra vez para confirmar: se borra todo'; });
+    CH.on('[data-borrar]', 'click', () => {
+      // 2.11.0: borrar pide escribir BORRAR, para que un toque accidental no se lleve todo el avance.
+      CH.dialogo(`<h2 class="t-sub">¿Borrar todo el avance?</h2><p>Se borran los episodios, los cromos, los dibujos y la bitácora de este aparato. No se puede deshacer.</p>
+        <div class="campo"><label for="conf-borrar">Escribe BORRAR para confirmar</label><input id="conf-borrar" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+        <div class="acciones"><button class="btn btn-borde" data-cancelar>Cancelar</button><button class="btn btn-primario" data-si-borrar>Borrar todo</button></div>`, 'Borrar todo el avance');
+      const d = document.querySelector('.dialogo') || document;
+      d.querySelector('[data-cancelar]').addEventListener('click', () => CH.cerrarDialogo());
+      d.querySelector('[data-si-borrar]').addEventListener('click', () => { if (d.querySelector('#conf-borrar').value.trim().toUpperCase() === 'BORRAR') { CH.cerrarDialogo(); CH.borrarTodo(); puerta = false; CH.ir('#barrio'); } else d.querySelector('#conf-borrar').focus(); });
+    });
   };
 
   /* ================= ACTIVIDADES ESPECIALES ================= */
@@ -613,8 +640,8 @@
       const c = p.casos[k], cero = Math.random() < 0.5;
       const izq = cero ? 0 : Math.floor(Math.min(c.a, c.b) * 0.9), der = cero ? Math.floor(Math.min(c.a, c.b) * 0.9) : 0;
       ctx.lienzo.innerHTML = `<div class="graficas"><p class="t-nota">${esc(c.titulo)}</p><div class="dos">
-        <button class="grafica-op" data-g="${izq === 0 ? 'cero' : 'cortada'}" aria-label="Gráfica A, el eje empieza en ${izq}">${barras(c.a, c.b, izq)}<b>A</b></button>
-        <button class="grafica-op" data-g="${der === 0 ? 'cero' : 'cortada'}" aria-label="Gráfica B, el eje empieza en ${der}">${barras(c.a, c.b, der)}<b>B</b></button></div></div>`;
+        <button class="grafica-op" data-g="${izq === 0 ? 'cero' : 'cortada'}" >${barras(c.a, c.b, izq)}<b>A</b><span class="solo-lector">: gráfica con el eje desde ${izq}</span></button>
+        <button class="grafica-op" data-g="${der === 0 ? 'cero' : 'cortada'}" >${barras(c.a, c.b, der)}<b>B</b><span class="solo-lector">: gráfica con el eje desde ${der}</span></button></div></div>`;
       ctx.hoja.innerHTML = `<h2 class="hoja-titulo">${esc(CH.texto(p.pide))}</h2><p class="t-nota">Mira dónde empieza el eje.</p><div data-acciones class="acciones"></div>`;
       CH.hablar(p.pide);
       CH.on('[data-g]', 'click', ev => {

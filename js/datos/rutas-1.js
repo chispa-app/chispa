@@ -9,7 +9,7 @@ CH.RUTAS.casa = [
     cromo: { t: 'La caneca de la cocina', o: 'bolsa', dato: 'En Colombia, de cada 10 kilos de basura solo 1 se aprovecha.', f: 'dane' },
     pasos: [
       { tipo: 'escena', quien: 'familia', lineas: [
-        { t: 'Mira, mijo: esta es toda la basura que sale de la cocina en un día.', quien: 'familia' },
+        { t: 'Mira, {mijo|mija}: esta es toda la basura que sale de la cocina en un día.', quien: 'familia' },
         { t: '¡Uy! Ahí hay cosas que pueden tener otra vida.', quien: 'cocuyo', exp: 'sorprendido' },
         { t: 'Vamos a buscarlas antes de que se pierdan.', quien: 'cocuyo', exp: 'senalando' }
       ] },
@@ -106,7 +106,7 @@ CH.RUTAS.casa = [
     cromo: { t: 'Mi casa separa', p: 'familia', dato: 'Separar en casa es el primer paso para que algo tenga otra vida.', f: 'dane' },
     pasos: [
       { tipo: 'charla', quien: 'familia', pide: '¿Qué le dices a la abuela?', nodos: [
-        { dice: { t: '¿Separar la basura? Uy, mijo, eso es mucho trabajo.' }, ops: [
+        { dice: { t: '¿Separar la basura? Uy, {mijo|mija}, eso es mucho trabajo.' }, ops: [
           { t: 'Son solo tres bolsas, abuela. Yo te ayudo.', ok: 1, r: { t: 'Bueno, si tú me ayudas… ¿y para qué sirve?' } },
           { t: 'Porque sí y ya.', r: { t: 'Así no me convences. Explícame mejor.' } }
         ] },
@@ -120,7 +120,7 @@ CH.RUTAS.casa = [
         ] }
       ],
         xnodos: [
-          { dice: { t: '¿Separar la basura? Uy, mijo, eso es mucho trabajo.' }, ops: [
+          { dice: { t: '¿Separar la basura? Uy, {mijo|mija}, eso es mucho trabajo.' }, ops: [
             { t: 'Son solo tres bolsas y en una semana ya es costumbre.', ok: 1, r: { t: 'Bueno… ¿y de verdad sirve?' } },
             { t: 'Porque sí y ya.', r: { t: 'Así no me convences. Explícame mejor.' } }
           ] },

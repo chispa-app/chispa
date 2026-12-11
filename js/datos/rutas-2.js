@@ -112,12 +112,12 @@ CH.RUTAS.cienaga = [
   },
   {
     id: 'cienaga-2', titulo: 'Raíces que protegen',
-    cromo: { t: 'Raíces que protegen', o: 'raices', dato: 'En el huracán Iota, las casas detrás del manglar sufrieron menos daño.', f: 'manglar' },
+    cromo: { t: 'Raíces que protegen', o: 'raices', dato: 'En Providencia, durante el huracán Iota, los manglares redujeron el daño en las casas.', f: 'iota' },
     pasos: [
       { tipo: 'ad', pide: { t: 'Mueve la cortina: una costa sin manglar y una con manglar.' },
         antes: { r: 'Sin manglar', img: 'ad-costa-antes', cielo: '#D7E9EC', esc: [{ o: 'ola', x: 6, y: 46, s: 34 }, { o: 'ola', x: 30, y: 52, s: 30 }, { o: 'casa', x: 64, y: 24, s: 28 }] },
         despues: { r: 'Con manglar', img: 'ad-costa-despues', cielo: '#DDEFE3', esc: [{ o: 'ola', x: 4, y: 56, s: 20 }, { o: 'mangle', x: 28, y: 22, s: 30 }, { o: 'mangle', x: 44, y: 30, s: 24 }, { o: 'casa', x: 70, y: 26, s: 24 }] },
-        pregunta: { t: '¿Qué hicieron los manglares cuando pasó el huracán Iota?', ops: ['Las casas detrás del manglar sufrieron menos daño', 'El manglar atrajo el huracán', 'No hicieron nada'], r: 0, e: 'Las raíces frenan el agua y protegen la costa.', fuente: 'manglar' } },
+        pregunta: { t: '¿Qué hicieron los manglares cuando pasó el huracán Iota?', ops: ['Las casas detrás del manglar sufrieron menos daño', 'El manglar atrajo el huracán', 'No hicieron nada'], r: 0, e: 'Las raíces frenan el agua y protegen la costa.', fuente: 'iota' } },
       { tipo: 'une', pide: { t: 'Une cada animal con su lugar en el manglar.' },
         pares: [
           { a: { o: 'cangrejo', n: 'Cangrejo' }, b: { o: 'barro', n: 'El barro entre raíces' }, e: 'Hace cuevas en el barro.' },
