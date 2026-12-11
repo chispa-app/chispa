@@ -1368,3 +1368,35 @@ html[data-movimiento="menos"] .ep-hoja.desborda::after { animation: none; }
 .aviso-guardado { position: fixed; left: var(--lado); right: var(--lado); bottom: calc(96px + env(safe-area-inset-bottom, 0px)); z-index: 60; display: flex; flex-direction: column; gap: var(--e2); padding: var(--e3) var(--e4); border-radius: var(--r-m); border: var(--borde); background: #FFF1B8; color: var(--carbon); box-shadow: var(--sombra-dura-s); font-size: var(--f-nota); }
 .aviso-guardado .btn { align-self: flex-end; }
 .aviso-error { background: #FFF1B8; color: var(--carbon); border: 2px solid var(--carbon); }
+
+/* ================= 2.12.0 · retoques rápidos de la auditoría ================= */
+/* VIS-03: la etiqueta del lugar pegado al borde derecho ya no se corta. */
+.mg-lugar.borde-der .mg-et { left: auto; right: 2px; transform: none; }
+/* UX-04: al recorrer con teclado, lo enfocado no queda debajo de la barra de abajo. */
+html:has(.nav) { scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+/* UX-03: estados vacíos con salida. */
+.vacio { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--e3); padding: var(--e4) var(--e3); border-radius: var(--r-l, 20px); border: 2px dashed #CDB894; background: var(--blanco); }
+.vacio .vacio-coc { width: 96px; height: auto; }
+.vacio p { margin: 0; max-width: 30ch; }
+/* UX-05: «Para adultos» al pie de la elección, con menos peso. */
+.pie-adultos { align-self: center; margin-top: var(--e1); font-size: var(--f-nota); color: var(--carbon-suave); }
+/* VIS-05: la cabecera del mapa nombra al inventor o inventora; el nivel va aparte, más pequeño. */
+.barra-mapa .barra-nombre { font-size: 17px; display: block; }
+.barra-mapa .barra-nivel { display: block; font-size: var(--f-mini); font-weight: 600; color: var(--carbon-suave); line-height: 1.2; }
+/* PED-04: caras para contar cómo les fue con la misión. */
+.caras-mision { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e2); }
+.caras-mision .btn { flex-direction: column; gap: 4px; min-height: 88px; padding: var(--e2) 4px; font-size: var(--f-mini); line-height: 1.15; }
+.caras-mision .cara-ico { width: 36px; height: 36px; }
+.nota-mision { display: block; margin-top: 4px; }
+/* COD-04: aviso de versión nueva. */
+.aviso-nuevo { position: fixed; left: var(--lado); right: var(--lado); top: calc(var(--e3) + env(safe-area-inset-top, 0px)); z-index: 60; display: flex; flex-direction: column; gap: var(--e2); padding: var(--e3) var(--e4); border-radius: var(--r-m); border: var(--borde); background: var(--blanco); color: var(--carbon); box-shadow: var(--sombra-dura-s); font-size: var(--f-nota); }
+.aviso-nuevo p { margin: 0; }
+.aviso-nuevo .fila { display: flex; align-items: center; justify-content: flex-end; gap: var(--e2); }
+/* REN-03 / ANI-01: en las páginas del álbum los cromos quedan quietos; solo se anima el nuevo, el que se toca o el que tiene el foco. */
+.album-hoja .cromo-t.mini:not(.es-nuevo):not(:hover):not(:focus-visible):not(:active),
+.album-hoja .cromo-t.mini:not(.es-nuevo):not(:hover):not(:focus-visible):not(:active) * ,
+.album-hoja .cromo-t.mini:not(.es-nuevo):not(:hover):not(:focus-visible):not(:active) *::before,
+.album-hoja .cromo-t.mini:not(.es-nuevo):not(:hover):not(:focus-visible):not(:active) *::after { animation-play-state: paused; }
+/* COD-09: la región de anuncios para lectores de pantalla ya no agrega 1 px de alto a la página. */
+#anuncio.solo-lector { position: fixed !important; top: 0; left: 0; }
+.aviso-nuevo b, .aviso-guardado b { color: var(--carbon); }

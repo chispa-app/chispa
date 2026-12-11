@@ -91,7 +91,7 @@
       let sel = null;
 
       api.tablero.innerHTML = `<div class="mg" role="group" aria-label="Corte del manglar: agua a la izquierda, tierra alta a la derecha">${escena}
-        ${activos.map(k => { const L = LUGARES[k]; return `<button class="mg-lugar ${L.arbol ? 'arbol' : 'animal'}" data-destino="${k}" style="left:${L.x}%;top:${L.y}%${L.w ? `;width:${L.w}%;height:${L.h}%` : ''}"><span class="mg-in"></span>${sinPistas ? '' : `<span class="mg-et" aria-hidden="true">${esc(L.c)}</span>`}</button>`; }).join('')}
+        ${activos.map(k => { const L = LUGARES[k]; return `<button class="mg-lugar ${L.arbol ? 'arbol' : 'animal'}${L.x > 80 ? ' borde-der' : ''}" data-destino="${k}" style="left:${L.x}%;top:${L.y}%${L.w ? `;width:${L.w}%;height:${L.h}%` : ''}"><span class="mg-in"></span>${sinPistas ? '' : `<span class="mg-et" aria-hidden="true">${esc(L.c)}</span>`}</button>`; }).join('')}
         ${basura.map((b, i) => `<button class="mg-basura" data-basura="${i}" style="left:${b.x}%;top:${b.y}%" aria-label="Basura: ${esc(b.n)}. Toca para sacarla">${CH.objeto(b.o)}</button>`).join('')}</div>`;
       const muchas = fichas.length > 6, conSub = !sinPistas && api.n <= 4;
       api.ctrl.innerHTML = `<div class="mg-fichas ${muchas ? 'muchas' : ''}" role="group" aria-label="Fichas">${fichas.map(f => `<button class="ficha mg-ficha" data-f="${f.k}" aria-pressed="false" style="touch-action:none">${CH.ilus('objeto', f.o)}<span>${esc(f.n)}${f.sub && conSub ? `<small>${esc(f.sub)}</small>` : ''}</span></button>`).join('')}</div>`;

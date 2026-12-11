@@ -31,7 +31,7 @@ CH.RUTAS.arroyo = [
   },
   {
     id: 'arroyo-2', titulo: 'La bolsa que tapa',
-    cromo: { t: 'El sumidero', o: 'sumidero', dato: 'Barranquilla ha canalizado unos 70 kilómetros de arroyos desde 2008.', f: 'arroyos70' },
+    cromo: { t: 'El sumidero', o: 'sumidero', dato: 'Según la Alcaldía, Barranquilla ha canalizado unos 70 kilómetros de arroyos desde 2008.', f: 'arroyos70' },
     pasos: [
       { tipo: 'ad', pide: { t: 'Mueve la cortina: un sumidero tapado y uno limpio.' },
         antes: { r: 'Tapado', img: 'ad-sumidero-antes', cielo: '#D9E6EF', esc: [{ o: 'sumidero', x: 34, y: 40, s: 32 }, { o: 'bolsa', x: 36, y: 30, s: 22 }, { o: 'botella', x: 60, y: 46, s: 16 }, { o: 'icopor', x: 14, y: 52, s: 16 }, { o: 'gota', x: 70, y: 18, s: 12 }] },
@@ -49,12 +49,12 @@ CH.RUTAS.arroyo = [
         cierre: { t: 'Si la basura no queda en la calle, el arroyo no la arrastra.' } },
       { tipo: 'estima', pide: { t: '¿Cuántos kilómetros de arroyos crees que ha canalizado Barranquilla desde 2008?' },
         min: 0, max: 150, paso: 5, inicio: 20, unidad: 'kilómetros', r: 70, tol: 0.08,
-        revela: { t: 'Unos 70 kilómetros. Aun así, la basura en la calle sigue tapando el camino del agua.' }, fuente: 'arroyos70' }
+        revela: { t: 'Unos 70 kilómetros, según la Alcaldía. Aun así, la basura en la calle sigue tapando el camino del agua.' }, fuente: 'arroyos70' }
     ]
   },
   {
     id: 'arroyo-3', titulo: 'La trampa del arroyo',
-    cromo: { t: 'La trampa', o: 'trampa', dato: 'La trampa del arroyo León sacó cerca de 4.000 toneladas de basura.', f: 'trampa' },
+    cromo: { t: 'La trampa', o: 'trampa', dato: 'Según la Alcaldía, la trampa del arroyo León sacó cerca de 4.000 toneladas de basura.', f: 'trampa' },
     pasos: [
       { tipo: 'escena', quien: 'lina', lineas: [
         { t: 'El arroyo León lleva la basura hasta la ciénaga de Mallorquín, donde viven manglares y aves.' },
@@ -64,7 +64,7 @@ CH.RUTAS.arroyo = [
       { tipo: 'juego', juego: 'arroyo', nivel: 1 },
       { tipo: 'dato', pide: { t: '¿Cuánta basura había sacado la trampa del arroyo León hasta 2024?' }, ops: ['40 toneladas', '400 toneladas', '4.000 toneladas'], r: 2,
         revela: { t: 'Cerca de 4.000 toneladas. Todo eso no llegó a la ciénaga.' },
-        picto: { o: 'bolsa', total: 8, on: 8, ley: 'Cada bolsa son 500 toneladas' }, fuente: 'trampa' }
+        picto: { o: 'bolsa', total: 8, on: 8, ley: 'Cada bolsa equivale a 500 toneladas' }, fuente: 'trampa' }
     ]
   },
   {
@@ -105,9 +105,9 @@ CH.RUTAS.cienaga = [
           { o: 'bolsa', n: 'Bolsa', x: 58, y: 20, si: 0, e: 'Basura que llegó con el agua.' }
         ],
         cierre: { t: 'El manglar es la casa de muchísimos animales.' } },
-      { tipo: 'estima', pide: { t: '¿Cuántas hectáreas de manglar crees que tiene Colombia? Una hectárea es como una cancha de fútbol.' },
+      { tipo: 'estima', pide: { t: '¿Cuántas hectáreas de manglar crees que tiene Colombia? Una hectárea es un poco más grande que una cancha de fútbol.' },
         min: 0, max: 500000, paso: 10000, inicio: 50000, unidad: 'hectáreas', r: 290000, tol: 0.1,
-        revela: { t: 'Unas 290.700 hectáreas. ¡Como 290.000 canchas de fútbol!' }, fuente: 'manglar' }
+        revela: { t: 'Unas 290.700 hectáreas. ¡Más de 400.000 canchas de fútbol!', x: 'Unas 290.700 hectáreas. Una hectárea es como 1,4 canchas de fútbol: más de 400.000 canchas.' }, fuente: 'manglar' }
     ]
   },
   {

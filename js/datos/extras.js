@@ -24,7 +24,7 @@ CH.RETO = [
 CH.JUEGOS_INFO = [
   { id: 'banda', nombre: 'Banda clasificadora', zona: 'casa', o: 'canecas' },
   { id: 'reciclador', nombre: 'Ruta del reciclador', zona: 'cuadra', o: 'reciclador' },
-  { id: 'arroyo', nombre: 'Atrapa en el arroyo', zona: 'arroyo', o: 'trampa' },
+  { id: 'arroyo', nombre: 'La trampa del arroyo', zona: 'arroyo', o: 'trampa' },
   { id: 'manglar', nombre: 'Manglar vivo', zona: 'cienaga', o: 'mangle' },
   { id: 'red', nombre: 'Red del barrio', zona: 'techos', o: 'panel' },
   { id: 'sombra', nombre: 'Sombra para todos', zona: 'parque', o: 'arbol' },

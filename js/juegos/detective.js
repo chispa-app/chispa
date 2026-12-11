@@ -34,7 +34,7 @@
       return `<div class="dt-fila"><span class="dt-et">${esc(d.et)}</span><span class="dt-ics">${ics}</span></div>`;
     }).join('');
     return `<figure class="dt-graf">${falta === 'titulo' ? '' : `<figcaption class="dt-tit">${esc(T.t)}</figcaption>`}<div class="dt-filas">${filas}</div>
-      <p class="dt-ley"><span class="dt-ley-ico">${CH.objeto(T.o)}</span> = ${unidad} ${falta === 'unidades' ? '' : esc(T.cosa)}</p>${falta === 'fuente' ? '' : '<p class="dt-fuente">Fuente: datos de ejemplo, inventados para practicar</p>'}</figure>`;
+      <p class="dt-ley"><span class="dt-ley-ico">${CH.objeto(T.o)}</span> = ${unidad} ${falta === 'unidades' ? '' : esc(unidad === 1 ? T.cosa.replace(/es$/, '').replace(/s$/, '') : T.cosa)}</p>${falta === 'fuente' ? '' : '<p class="dt-fuente">Fuente: datos de ejemplo, inventados para practicar</p>'}</figure>`;
   }
   // Gráfica de barras pequeña (dos barras), con números grandes y el inicio del eje resaltado.
   function barras(D, desde) {

@@ -189,7 +189,7 @@ CH.RUTAS.cuadra = [
       { tipo: 'estima', pide: { t: '¿Cuántos recicladores de oficio crees que hay registrados en Colombia?' },
         min: 0, max: 100000, paso: 1000, inicio: 30000, unidad: 'personas', r: 77000, tol: 0.12,
         revela: { t: 'Casi 77.000. Cada bolsa bien separada les facilita el trabajo.' },
-        picto: { o: 'persona', total: 8, on: 8, parcial: 0.7, ley: 'Cada figura son 10.000 recicladores' }, fuente: 'superservicios' }
+        picto: { o: 'persona', total: 8, on: 8, parcial: 0.7, ley: 'Cada figura equivale a 10.000 recicladores' }, fuente: 'superservicios' }
     ]
   },
   {

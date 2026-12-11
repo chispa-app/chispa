@@ -23,6 +23,13 @@
   CH.nav = nav;
   const estrellasHTML = (n, max = 3) => `<span class="estrellas" role="img" aria-label="${n} de ${max} chispas">${Array.from({ length: max }, (_, i) => i < n ? I.estrella : I.estrellaVacia).join('')}</span>`;
 
+  // 2.11.0 (UX-03): estado vacío con salida: Cocuyo, para qué sirve y un botón al episodio que lo llena.
+  const vacioHTML = (frase, eps, zona) => {
+    const ep = eps.find(id => P.epAbierto(id) && !CH.E.eps[id]) || eps.find(id => P.epAbierto(id));
+    const z = CH.zona(zona);
+    return `<div class="vacio">${CH.cocuyo('curioso', 'vacio-coc')}<p>${frase}</p>${ep ? `<a class="btn btn-primario" href="#ep/${ep}">Ir al episodio</a>` : `<p class="t-nota">Se abre más adelante, en la zona ${esc(z ? z.nombre : zona)}.</p>`}</div>`;
+  };
+
   /* ================= APERTURA ================= */
   S.apertura = () => {
     // 2.7: escena de bienvenida. El barrio de noche, luciérnagas que flotan, Cocuyo encendido
@@ -41,7 +48,7 @@
         <div class="ap-acciones"><button class="btn-redondo ap-voz" data-voz aria-label="Escuchar">${I.voz}</button><button class="btn btn-primario ap-btn" data-sig>Encender mi barrio</button></div></div>
     </div>`, { clase: 'modo-noche', voz: { t: '¡Hola! Soy Cocuyo, una luciérnaga. ¿Y si lo inventas tú? Tu barrio está apagado. Con cada idea verde lo vamos a encender.' } });
     // 2.11.0: botón visible para escuchar (antes la voz solo sonaba sola, y muchos navegadores la bloquean sin un toque).
-    CH.on('[data-voz]', 'click', () => CH.hablar({ t: '¡Hola! Soy Cocuyo, una luciérnaga. ¿Y si lo inventas tú? Tu barrio está apagado. Con cada idea verde lo vamos a encender.' }));
+    CH.on('[data-voz]', 'click', () => CH.hablar({ t: '¡Hola! Soy Cocuyo, una luciérnaga. ¿Y si lo inventas tú? Tu barrio está apagado. Con cada idea verde lo vamos a encender.' }, null, true));
     CH.on('[data-sig]', 'click', ev => { CH.sonido('enciende'); CH.chispas(ev.currentTarget, 18); setTimeout(eleccion, CH.menosMovimiento() ? 0 : 450); });
   };
   // Colores suaves para el fondo de cada inventor, como cromos.
@@ -50,7 +57,7 @@
     let av = CH.E.avatar, nv = CH.E.nivel;
     const cuerpo = id => CH.hayImagen('avatarCuerpo', id) ? CH.ilus('avatarCuerpo', id, { cls: 'esc-av' }) : CH.avatar(id, 'esc-av');
     CH.pintar(`<div class="pantalla apertura">
-      <div class="barra"><span class="logo crece">${window.ARTE.logo}</span><a class="btn btn-borde btn-chico" href="#adultos">Adultos</a></div>
+      <div class="barra"><span class="logo crece">${window.ARTE.logo}</span></div>
       <div class="escenario" aria-hidden="true">
         ${CH.hayImagen('fondo', 'plaza') ? CH.ilus('fondo', 'plaza', { cls: 'esc-fondo' }) : ''}<span class="esc-velo"></span>
         <span class="esc-coc">${CH.cocuyo('saludando')}</span><span class="esc-chispas"><i></i><i></i><i></i></span>
@@ -66,8 +73,9 @@
           <button role="radio" data-nv="experto" aria-checked="${nv === 'experto'}"><span class="nv-ico" aria-hidden="true"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="29.2" rx="12" ry="2" fill="#000" opacity=".14"/><path d="M14.4 28.4V20h3.2v8.4" fill="#8A5A3C" stroke="#2B211D" stroke-width="1.4" stroke-linejoin="round"/><path d="M16 22.4c-2.6 0-3.6-1.6-3.6-1.6M16 21.2c2.4 0 3.6-1.8 3.6-1.8" stroke="#2B211D" stroke-width="1.2" stroke-linecap="round" fill="none"/><path d="M16 2.6c3.6 0 6.2 2.4 6.6 5.4 2.6.8 4.2 3 4.2 5.6 0 3.6-2.8 6.4-6.4 6.4H11.6c-3.6 0-6.4-2.8-6.4-6.4 0-2.6 1.6-4.8 4.2-5.6.4-3 3-5.4 6.6-5.4z" fill="#4E9A68" stroke="#2B211D" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12.2" cy="8.8" r="2.4" fill="#7CC27A"/><circle cx="20.6" cy="13.2" r="1.3" fill="#FFD34D" stroke="#2B211D" stroke-width=".9"/><circle cx="11" cy="15.2" r="1.3" fill="#FFD34D" stroke="#2B211D" stroke-width=".9"/><circle cx="17.4" cy="7.4" r="1.1" fill="#FFD34D" stroke="#2B211D" stroke-width=".8"/></svg></span><b>Experto</b><span>11 a 12 años</span></button></div>
       </section>
       <div class="abajo fila"><button class="btn-redondo" data-voz aria-label="Escuchar">${I.voz}</button><button class="btn btn-primario crece" data-ok>¡Vamos a inventar!</button></div>
+      <a class="btn-texto pie-adultos" href="#adultos">Para adultos</a>
     </div>`, { voz: { t: '¿Quién va a inventar hoy? Elige tu inventor y tu edad.' } });
-    CH.on('[data-voz]', 'click', () => CH.hablar({ t: '¿Quién va a inventar hoy? Elige tu inventor y tu edad.' }));
+    CH.on('[data-voz]', 'click', () => CH.hablar({ t: '¿Quién va a inventar hoy? Elige tu inventor y tu edad.' }, null, true));
     CH.on('[data-av]', 'click', ev => { av = ev.currentTarget.dataset.av; CH.$main.querySelectorAll('[data-av]').forEach(b => b.setAttribute('aria-checked', b.dataset.av === av));
       const tu = CH.$main.querySelector('[data-esc-av]'); if (tu) { tu.innerHTML = cuerpo(av); tu.classList.remove('salta'); void tu.offsetWidth; tu.classList.add('salta'); }
       CH.sonido('toque'); });
@@ -119,7 +127,8 @@
     CH.pintar(`<div class="pantalla-mapa">
       <header class="barra-mapa">
         <a class="mi-inventor" href="#casillero" aria-label="Mi casillero">${CH.avatar(CH.E.avatar, 'av-mini')}</a>
-        <div class="crece"><b class="barra-nombre">${nivelNombre()}</b>
+        <div class="crece"><b class="barra-nombre">${esc((CH.AVATARES.find(a => a.id === CH.E.avatar) || {}).nombre || nivelNombre())}</b>
+          <span class="barra-nivel">${nivelNombre()}</span>
           <span class="barra-avance"><span class="segmentos" aria-hidden="true">${CH.ZONAS.map((z, k) => `<i class="${k < enc ? 'si' : ''}"></i>`).join('')}</span><span class="t-nota">${enc} de 8 zonas</span></span></div>
         <span class="pildora" role="img" aria-label="${est} chispas">${I.estrella}<b>${est}</b></span>
       </header>
@@ -482,18 +491,30 @@
       <section class="casillero-yo">${CH.avatar(CH.E.avatar, 'av-grande')}<div><b>${nivelNombre()}</b><span class="pildora">${I.estrella}<b>${est}</b> chispas</span><button class="btn btn-borde btn-chico" data-cambiar aria-label="Cambiar inventor o edad">Cambiar</button></div></section>
       <section><h2 class="t-sub">Accesorios</h2><p class="t-nota">Se abren con chispas. No hay tienda ni monedas.</p>
         <ul class="accesorios">${CH.ACCESORIOS.map(a => { const ok = est >= a.estrellas; return `<li><button class="acc ${ok ? '' : 'cerrado'}" ${ok ? '' : 'disabled'} data-acc="${a.id}" aria-pressed="${CH.E.accesorio === a.id}">${CH.hayImagen('accesorio', a.id) ? CH.ilus('accesorio', a.id) : CH.ilus('objeto', a.o)}<span>${esc(a.n)}</span><small>${ok ? (CH.E.accesorio === a.id ? 'Puesto' : 'Ponerlo') : a.estrellas + ' chispas'}</small></button></li>`; }).join('')}</ul></section>
-      <section><h2 class="t-sub">Misiones en casa</h2>${misiones.length ? `<ul class="lista-misiones">${misiones.map(id => { const ep = todosEps.find(e => e.id === id), m = ep && ep.pasos.find(p => p.tipo === 'mision'); const t = m ? (CH.E.nivel === 'experto' && m.x ? m.x : m.t) : ''; const ok = CH.E.misiones[id]; return `<li class="tarjeta"><p class="t-nota">${esc(ep ? ep.titulo : '')}</p><p>${esc(t)}</p><button class="btn ${ok ? 'btn-borde' : 'btn-oscuro'} btn-chico" data-mision="${id}" aria-pressed="${ok}">${ok ? '¡Hecha!' : 'La hicimos'}</button></li>`; }).join('')}</ul>` : '<p class="t-nota">Aparecen al terminar la última parte de cada ruta.</p>'}</section>
+      <section><h2 class="t-sub">Misiones en casa</h2>${misiones.length ? `<ul class="lista-misiones">${misiones.map(id => { const ep = todosEps.find(e => e.id === id), m = ep && ep.pasos.find(p => p.tipo === 'mision'); const t = m ? (CH.E.nivel === 'experto' && m.x ? m.x : m.t) : ''; const ok = CH.E.misiones[id]; return `<li class="tarjeta"><p class="t-nota">${esc(ep ? ep.titulo : '')}</p><p>${esc(t)}</p><button class="btn ${ok ? 'btn-borde' : 'btn-oscuro'} btn-chico" data-mision="${id}" aria-pressed="${ok}">${ok ? '¡Hecha!' : 'La hicimos'}</button>${ok && (CH.E.notasMision || {})[id] ? `<span class="t-nota nota-mision">${{ bien: 'Salió bien', regular: 'Más o menos', dificil: 'Fue difícil' }[CH.E.notasMision[id]]}</span>` : ''}</li>`; }).join('')}</ul>` : '<p class="t-nota">Aparecen al terminar la última parte de cada ruta.</p>'}</section>
       <section class="fila-enlaces"><a class="btn btn-borde" href="#manglar">${I.hoja}Mi manglar</a><a class="btn btn-borde" href="#bitacora">${I.reto}Bitácora</a><a class="btn btn-borde" href="#galeria">${I.lapiz}Galería</a></section>
     </div>${nav('casillero')}`);
-    CH.on('[data-cambiar]', 'click', () => { CH.E.visto = false; CH.guardar(); eleccion(); });
+    CH.on('[data-cambiar]', 'click', () => eleccion());   // 2.12.0 (COD-11): no se toca «visto» hasta confirmar la elección
     CH.on('[data-acc]', 'click', ev => { const id = ev.currentTarget.dataset.acc; CH.E.accesorio = CH.E.accesorio === id ? null : id; CH.guardar(); CH.sonido('toque'); S.casillero(); });
-    CH.on('[data-mision]', 'click', ev => { const id = ev.currentTarget.dataset.mision; CH.E.misiones[id] = !CH.E.misiones[id]; CH.guardar(); if (CH.E.misiones[id]) { CH.sonido('cromo'); CH.hablar({ t: CH.FRASES.misionHecha }); } S.casillero(); });
+    // 2.12.0 (PED-04): al marcar una misión, una pregunta corta de reflexión con tres caras.
+    const CARAS = [['bien', 'Salió bien', 'M8 14.5c1.1 1.6 2.4 2.4 4 2.4s2.9-.8 4-2.4'], ['regular', 'Más o menos', 'M8.5 15.5h7'], ['dificil', 'Fue difícil', 'M8 16.6c1.1-1.6 2.4-2.4 4-2.4s2.9.8 4 2.4']];
+    const cara = d => `<svg viewBox="0 0 24 24" aria-hidden="true" class="cara-ico"><circle cx="12" cy="12" r="10" fill="#FFE27A" stroke="#2B211D" stroke-width="1.6"/><circle cx="9" cy="10" r="1.2" fill="#2B211D"/><circle cx="15" cy="10" r="1.2" fill="#2B211D"/><path d="${d}" fill="none" stroke="#2B211D" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+    CH.on('[data-mision]', 'click', ev => {
+      const id = ev.currentTarget.dataset.mision; CH.E.misiones[id] = !CH.E.misiones[id]; CH.guardar();
+      if (!CH.E.misiones[id]) { S.casillero(); return; }
+      CH.sonido('cromo'); CH.hablar({ t: '¡Misión cumplida! ¿Cómo les fue?' });
+      CH.dialogo(`<h2 class="t-sub">¡Misión cumplida! ¿Cómo les fue?</h2><div class="caras-mision">${CARAS.map(([k, t, d]) => `<button class="btn btn-borde" data-cara="${k}">${cara(d)}<span>${t}</span></button>`).join('')}</div>
+        <p class="t-nota">Cuéntale a alguien lo que hicieron. Si quieres, dibújalo en la galería.</p><button class="btn-texto" data-cancelar>Ahora no</button>`, '¿Cómo les fue con la misión?');
+      const d = document.querySelector('.dialogo');
+      d.querySelectorAll('[data-cara]').forEach(b => b.addEventListener('click', () => { CH.E.notasMision = CH.E.notasMision || {}; CH.E.notasMision[id] = b.dataset.cara; CH.guardar(); CH.cerrarDialogo(); S.casillero(); }));
+      d.querySelector('[data-cancelar]').addEventListener('click', () => { CH.cerrarDialogo(); S.casillero(); });
+    });
   };
   S.bitacora = () => {
     const B = CH.E.bitacora.slice().reverse();
     CH.pintar(`<div class="pantalla"><div class="barra"><a class="btn-redondo" href="#casillero" aria-label="Volver">${I.atras}</a></div>
       <h1 class="t-titulo">Mi bitácora</h1><p class="t-nota">Se guarda solo en este aparato. La empiezas en el Colegio.</p>
-      ${B.length ? `<table class="tabla"><caption class="solo-lector">Registros por día</caption><thead><tr><th scope="col">Día</th><th scope="col">Bolsas</th><th scope="col">Botellas</th><th scope="col">Luces sin uso</th></tr></thead><tbody>${B.map(r => `<tr><th scope="row">${esc(r.fecha.slice(5).split('-').reverse().join('/'))}</th><td>${r.bolsas}</td><td>${r.botellas}</td><td>${r.luces}</td></tr>`).join('')}</tbody></table>` : '<p>Aún no hay registros.</p>'}
+      ${B.length ? `<table class="tabla"><caption class="solo-lector">Registros por día</caption><thead><tr><th scope="col">Día</th><th scope="col">Bolsas</th><th scope="col">Botellas</th><th scope="col">Luces sin uso</th></tr></thead><tbody>${B.map(r => `<tr><th scope="row">${esc(r.fecha.slice(5).split('-').reverse().join('/'))}</th><td>${r.bolsas}</td><td>${r.botellas}</td><td>${r.luces}</td></tr>`).join('')}</tbody></table>` : vacioHTML('Aquí anotarás cada día cuántas bolsas, botellas y luces sin uso hubo en tu casa. Con eso harás tu propia gráfica.', ['colegio-3'], 'colegio')}
       ${CH.RUTAS.colegio && CH.E.eps['colegio-3'] ? '<button class="btn btn-primario" data-hoy>Anotar lo de hoy</button>' : ''}
       ${B.length ? CH.infografiaHTML((CH.E.infografia || {}).color, (CH.E.infografia || {}).icono) : ''}
     </div>${nav('casillero')}`);
@@ -512,14 +533,14 @@
     CH.pintar(`<div class="pantalla"><div class="barra"><a class="btn-redondo" href="#casillero" aria-label="Volver">${I.atras}</a></div>
       <h1 class="t-titulo">Mi galería</h1><p class="t-nota">Tus dibujos e inventos. Se guardan solo en este aparato.</p>
       ${CH.E.problema ? `<div class="revela">${CH.cartelHTML()}</div>` : ''}
-      ${D.length ? `<ul class="galeria">${D.map((d, i) => `<li><figure><img src="${d.img}" alt="Dibujo: ${esc(d.tema)}"><figcaption>${esc(d.tema)}</figcaption></figure></li>`).join('')}</ul>` : '<p>Aún no hay dibujos.</p>'}
+      ${D.length ? `<ul class="galeria">${D.map((d, i) => `<li><figure><img src="${d.img}" alt="Dibujo: ${esc(d.tema)}"><figcaption>${esc(d.tema)}</figcaption></figure></li>`).join('')}</ul>` : vacioHTML('Aquí se guardan tus dibujos: un animal del manglar, el lugar más fresco de tu casa y el boceto de tu invento.', ['cienaga-4', 'parque-4', 'plaza-3'], 'cienaga')}
     </div>${nav('casillero')}`);
   };
 
   /* ================= CARTEL Y DIPLOMA ================= */
   CH.cartelHTML = () => {
     const pr = CH.E.problema, te = CH.E.tecno, pa = CH.E.para;
-    const boceto = CH.E.dibujos.slice().reverse().find(d => d.ep === 'plaza-3');
+    const boceto = CH.E.boceto || CH.E.dibujos.slice().reverse().find(d => d.ep === 'plaza-3');
     const nombre = te ? te.t.replace(/^(Una|Un|Unos|Unas) /, m => m.trim() === 'Una' || m.trim() === 'Unas' ? 'La ' : 'El ') : 'Mi invento';
     return `<article class="cartel"><span class="cartel-et">Feria del barrio · Invento</span><h2>${esc(nombre.charAt(0).toUpperCase() + nombre.slice(1))}</h2>${pr ? `<p class="cartel-sub">Para resolver: ${esc(pr.t.toLowerCase())}</p>` : ''}
       ${boceto ? `<img class="cartel-boceto" src="${boceto.img}" alt="Boceto del invento">` : `<div class="cartel-ico">${CH.ilus('objeto', (te && te.o) || 'lapiz')}</div>`}
@@ -527,6 +548,16 @@
       <p class="cartel-autor">${CH.avatar(CH.E.avatar, 'mini-cara')} ${/^Inventora/.test((CH.AVATARES.find(a => a.id === CH.E.avatar) || {}).nombre || '') ? 'Inventora' : 'Inventor'} del barrio · chispa</p></article>`;
   };
   S.diploma = () => {
+    // 2.12.0 (COD-11): antes de encender las 8 zonas, el diploma se muestra «en camino» y no se imprime.
+    const listo = CH.E.eps['plaza-5'] || Object.keys(CH.E.reto).length >= 14;
+    const faltan = CH.ZONAS.length - P.zonasEncendidas();
+    if (!listo && !P.todoAbierto()) {
+      CH.pintar(`<div class="pantalla"><div class="barra"><a class="btn-redondo" href="#barrio" aria-label="Volver">${I.atras}</a></div>
+        <div class="vacio diploma-camino">${CH.cocuyo('explicando', 'vacio-coc')}<h1 class="t-titulo">Tu diploma va en camino</h1>
+        <p>${faltan > 0 ? `Te ${faltan === 1 ? 'falta 1 zona' : `faltan ${faltan} zonas`} por encender. ` : ''}Cuando termines la feria de la Plaza, o llenes el frasco del reto, aquí estará tu diploma para imprimir.</p>
+        <a class="btn btn-primario" href="#barrio">Seguir encendiendo</a></div></div>`);
+      return;
+    }
     const fechaTxt = new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
     CH.pintar(`<div class="pantalla"><div class="barra no-imprimir"><a class="btn-redondo" href="#barrio" aria-label="Volver">${I.atras}</a><span class="crece"></span><button class="btn btn-borde btn-chico" data-imprimir>${I.imprimir}Imprimir</button></div>
       <article class="diploma"><span class="logo">${window.ARTE.logo}</span><p class="t-nota">Diploma de</p><h1 class="t-display">${/^Inventora/.test((CH.AVATARES.find(a => a.id === CH.E.avatar) || {}).nombre || '') ? 'Inventora' : 'Inventor'} del barrio</h1>
@@ -578,20 +609,20 @@
       ${CH.sinGuardar ? '<p class="aviso-claro aviso-error" role="alert"><span><b>El avance no se está guardando.</b> El navegador no deja guardar datos: puede estar en modo privado o sin espacio. Ábranla en una ventana normal o instálenla en la pantalla de inicio.</span></p>' : ''}
       <section id="s-progreso" class="tarjeta"><h2>Progreso</h2><div class="stats"><div><b>${P.zonasEncendidas()} de 8</b><span>zonas encendidas</span></div><div><b>${Object.keys(CH.E.eps).length} de 33</b><span>episodios</span></div><div><b>${CH.E.cromos.length}</b><span>cromos</span></div><div><b>${Object.keys(CH.E.reto).length} de 14</b><span>días del reto</span></div><div><b>${P.nivelesSuperados ? P.nivelesSuperados() : 0} de 56</b><span>niveles de minijuegos</span></div><div><b>${P.estrellas()}</b><span>chispas en total</span></div></div></section>
       <section id="s-ajustes"><h2>Ajustes</h2><div class="lista-ajustes">
-        ${sw('voz', 'Voz de Cocuyo y sonidos')}${sw('vozLenta', 'Voz más lenta')}${sw('letra', 'Letra más grande')}${sw('movimiento', 'Menos movimiento')}${sw('sinTiempo', 'Juegos sin tiempo', 'Los minijuegos esperan sin apurar.')}${sw('abrirTodo', 'Abrir todo (docentes)', 'Abre todas las zonas, episodios y juegos y quita el límite diario. Útil en clase o para mostrar la app.')}
+        ${sw('voz', 'Voz de Cocuyo y sonidos')}${sw('vozLenta', 'Voz más lenta')}${sw('letra', 'Letra más grande')}${sw('movimiento', 'Menos movimiento')}${sw('sinTiempo', 'Juegos sin tiempo', 'Los minijuegos esperan sin apurar.')}${sw('vozAlTocar', 'Voz solo al tocar (aula)', 'Cocuyo no habla solo: la voz suena al tocar el parlante. Así no se oyen 20 tabletas a la vez.')}${sw('abrirTodo', 'Abrir todo (docentes)', 'Abre todas las zonas, episodios y juegos y quita el límite diario. Útil en clase o para mostrar la app.')}
         <div class="ajuste"><span><b id="aj-lim">Episodios nuevos por día</b><small>Después, Cocuyo propone descansar.</small></span><div class="paso-c"><button class="btn-redondo" data-lim="-1" aria-label="Menos">−</button><output aria-labelledby="aj-lim">${aj.limite}</output><button class="btn-redondo" data-lim="1" aria-label="Más">+</button></div></div>
         <div class="ajuste"><span><b>Nivel</b><small>${nivelNombre()} (${CH.E.nivel === 'experto' ? '11 a 12' : '8 a 10'} años)</small></span><button class="btn btn-borde btn-chico" data-nivel>Cambiar</button></div></div></section>
       <section id="s-familia" class="tarjeta crema"><h2>Rincón de la familia</h2>
         ${recientes.length ? `<p><b>Lo último que aprendió:</b></p><ul>${recientes.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : '<p>Aún no ha terminado episodios.</p>'}
         <p><b>Tres preguntas para la mesa:</b></p><ol><li>¿Qué cosa de la casa podría tener otra vida?</li><li>¿Dónde se siente más fresco en la casa, y por qué?</li><li>¿Qué invento harías para el barrio?</li></ol>
         <p>Las misiones para hacer juntos están en «Casillero». Ninguna lleva a los niños a la calle ni cerca de un arroyo.</p></section>
-      <section id="s-aula"><h2>Modo aula</h2><p>Ocho sesiones de 45 minutos. En un computador o televisor horizontal, chispa muestra la escena grande y el panel al lado, para proyectar.</p>
+      <section id="s-aula"><h2>Modo aula</h2><p>Ocho sesiones de 45 minutos. En un computador o televisor horizontal, chispa muestra la escena grande y el panel al lado, para proyectar. Con varias tabletas, activen «Voz solo al tocar» en Ajustes para que no hablen todas a la vez.</p>
         <ol class="aula">${CH.AULA.map((s, i) => `<li><b>Sesión ${i + 1} · ${esc(CH.zona(s.z).nombre)}: ${esc(s.t)}</b><span>Juntos: un episodio de la ruta en voz alta, con el curso votando cada respuesta (20 min). En grupo: ${esc(s.g)} (20 min). Cierre: el dato con su fuente (5 min).</span></li>`).join('')}</ol>
         <p class="t-nota">Apoya el Proyecto Ambiental Escolar (PRAE, Ley 1549 de 2012).</p></section>
       <section id="s-aprende"><h2>Qué aprende</h2><p>Ocho rutas sobre tecnología verde en su barrio: separar en la fuente, el viaje de los residuos y el trabajo de los recicladores, agua de lluvia y arroyos, manglar y biodiversidad, energía solar y eólica, calor urbano y árboles, lectura honesta de datos e infografía, e invención. Cada dato muestra su fuente.</p></section>
-      <section id="s-privacidad"><h2>Privacidad</h2><p>chispa no tiene cuentas, no pide nombres ni datos personales, no usa ubicación, cámara ni micrófono, no muestra publicidad y no envía nada a internet (Ley 1581 de 2012). El avance, los dibujos y la bitácora se guardan solo en este aparato. No hay notificaciones ni rachas que se pierden.</p>
+      <section id="s-privacidad"><h2>Privacidad</h2><p>chispa no tiene cuentas, no pide nombres ni datos personales, no usa ubicación, cámara ni micrófono, no muestra publicidad y no envía tus datos a ningún lado (Ley 1581 de 2012). El avance, los dibujos y la bitácora se guardan solo en este aparato. No hay notificaciones ni rachas que se pierden.</p><p>Al abrirla, el celular descarga la app desde GitHub Pages, que, como cualquier servidor, registra la dirección de conexión. Después funciona sin internet.</p>
         <button class="btn btn-borde" data-borrar>Borrar todo el avance</button></section>
-      <section id="s-fuentes"><h2>Fuentes de los datos</h2><ul class="lista-fuentes">${[...usadas].filter(k => CH.F[k]).map(k => `<li><a href="${CH.F[k].url}" target="_blank" rel="noopener">${esc(CH.F[k].nombre)}</a></li>`).join('')}</ul></section>
+      <section id="s-fuentes"><h2>Fuentes de los datos</h2><p class="t-nota">Son sitios externos: algunos son periódicos con publicidad. Mejor abrirlos con un adulto.</p><ul class="lista-fuentes">${[...usadas].filter(k => CH.F[k]).map(k => `<li><a href="${CH.F[k].url}" target="_blank" rel="noopener">${esc(CH.F[k].nombre)}</a></li>`).join('')}</ul></section>
       <section><h2>Créditos</h2><p>Proyecto académico de Diseño Gráfico. Ilustración del barrio, sus vistas, los fondos de cada zona los personajes y los accesorios en 3D generados con IA en Adobe Firefly; demás ilustraciones generadas con la IA de Figma y editadas a mano; voces del sistema o de ElevenLabs; investigación, diseño y código con apoyo de Claude (IA). Tipografías Bricolage Grotesque y Lexend (licencia OFL).</p></section>
     </div>${nav('')}`);
     CH.on('[data-ir]', 'click', ev => { ev.preventDefault(); const s = document.getElementById('s-' + ev.currentTarget.dataset.ir); if (s) { s.scrollIntoView({ behavior: CH.menosMovimiento() ? 'auto' : 'smooth' }); const h = s.querySelector('h2'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } });

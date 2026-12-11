@@ -1,4 +1,4 @@
-/* Minijuego 3 · Atrapa en el arroyo (Arroyo).
+/* Minijuego 3 · La trampa del arroyo (Arroyo).
    La basura baja por el arroyo hacia la trampa. Se toca para sacarla; las hojas y semillas se dejan pasar.
    Sin tiempo límite: lo que no alcanzas queda atascado en la reja y lo puedes sacar después. El río se puede pausar,
    y se detiene solo si una cosa tiene el foco del teclado. Con «Juegos sin tiempo» todo queda quieto. */

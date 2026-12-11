@@ -506,7 +506,9 @@
     CH.on('[data-guardar]', 'click', () => {
       if (trazos.length) {
         const peq = document.createElement('canvas'); peq.width = 360; peq.height = 360; peq.getContext('2d').drawImage(cv, 0, 0, 360, 360);
-        CH.E.dibujos.push({ fecha: CH.hoy(), tema: T(p.pide), img: peq.toDataURL('image/jpeg', 0.72), ep: ctx.ep.id });
+        const dib = { fecha: CH.hoy(), tema: T(p.pide), img: peq.toDataURL('image/jpeg', 0.72), ep: ctx.ep.id };
+        CH.E.dibujos.push(dib);
+        if (ctx.ep.id === 'plaza-3') CH.E.boceto = dib;   // 2.12.0 (COD-10): el boceto del invento se guarda aparte, fuera del límite de 12
         while (CH.E.dibujos.length > 12) CH.E.dibujos.shift();
         CH.guardar(); CH.sonido('cromo');
       }
@@ -534,7 +536,7 @@
   ACT.mision = (p, ctx) => {
     const t = T(CH.E.nivel === 'experto' && p.x ? { t: p.x } : { t: p.t });
     ctx.lienzo.innerHTML = `<div class="mision-c"><span class="chip-act">Misión en casa · con un adulto</span><p class="mision-t">${esc(t)}</p></div>`;
-    ctx.hoja.innerHTML = `<p class="t-nota">La marcas como cumplida en «Casillero» cuando la hagan.</p><div data-acciones class="acciones"><button class="btn btn-primario" data-ok>¡Acepto la misión!</button></div>`;
+    ctx.hoja.innerHTML = `<p class="t-nota">Márquenla como cumplida en Casillero cuando la hagan.</p><div data-acciones class="acciones"><button class="btn btn-primario" data-ok>¡Acepto la misión!</button></div>`;
     CH.hablar({ t: 'Tu misión en casa: ' + t });
     CH.on('[data-ok]', 'click', () => { if (!(ctx.ep.id in CH.E.misiones)) CH.E.misiones[ctx.ep.id] = false; CH.guardar(); CH.sonido('estrella'); ctx.terminar(); }, ctx.hoja);
   };

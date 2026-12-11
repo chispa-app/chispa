@@ -19,7 +19,7 @@ CH.RUTAS.techos = [
         ],
         cierre: { t: 'La luz recorre un camino larguísimo hasta tu casa.' } },
       { tipo: 'dato', pide: { t: '¿De dónde sale la mayor parte de la electricidad que Colombia puede producir?' }, ops: ['Del agua de los ríos', 'Del viento', 'Del sol'], r: 0,
-        revela: { t: 'Del agua: 55 %. Le siguen las térmicas, que queman combustible, con 26 %, y el sol y el viento juntos, con 19 %.' },
+        revela: { t: 'Más de la mitad viene del agua. Le siguen las térmicas, que queman combustible, con 1 de cada 4 partes, y el sol y el viento juntos, con casi 1 de cada 5.', x: 'Del agua: 55 %. Le siguen las térmicas, que queman combustible, con 26 %, y el sol y el viento juntos, con 19 %.' },
         picto: { o: 'gota', comparar: [{ etiqueta: 'Agua', valor: 54.92 }, { etiqueta: 'Térmica', valor: 25.84 }, { etiqueta: 'Sol y viento', valor: 19.23 }], unidad: 10, ley: 'Cada ícono es 10 % de la capacidad (julio de 2026)' }, fuente: 'minenergia' },
       { tipo: 'vm', cartas: [
         { t: 'La energía del sol y del viento no se acaba.', v: true, e: 'Por eso se llaman renovables.' },
@@ -43,7 +43,7 @@ CH.RUTAS.techos = [
       { tipo: 'estima', pide: { t: 'En 2022, Colombia tenía unos 200 megavatios de energía solar y eólica. ¿Cuántos crees que tenía en 2026?' },
         min: 0, max: 6000, paso: 100, inicio: 600, unidad: 'megavatios', r: 4626, tol: 0.08,
         revela: { t: 'Más de 4.600. ¡En cuatro años se multiplicó más de veinte veces!' },
-        picto: { o: 'sol', comparar: [{ etiqueta: '2022', valor: 200 }, { etiqueta: '2026', valor: 4626 }], unidad: 500, ley: 'Cada sol son 500 megavatios' }, fuente: 'minenergia' }
+        picto: { o: 'sol', comparar: [{ etiqueta: '2022', valor: 200 }, { etiqueta: '2026', valor: 4626 }], unidad: 500, ley: 'Cada sol equivale a 500 megavatios' }, fuente: 'minenergia' }
     ]
   },
   {
@@ -130,7 +130,7 @@ CH.RUTAS.parque = [
   },
   {
     id: 'parque-3', titulo: 'Sombra para todos',
-    cromo: { t: 'Sembradores', o: 'arbol', dato: 'Barranquilla ha sembrado más de 200.000 árboles.', f: 'arboles' },
+    cromo: { t: 'Sembradores', o: 'arbol', dato: 'Según la Alcaldía, Barranquilla ha sembrado más de 200.000 árboles.', f: 'arboles' },
     pasos: [
       { tipo: 'escena', quien: 'don-abel', lineas: [
         { t: 'Sembrar un árbol es pensar en el futuro. Crece despacio, pero da sombra por muchos años.' },
@@ -139,15 +139,15 @@ CH.RUTAS.parque = [
       { tipo: 'juego', juego: 'sombra', nivel: 1 },
       { tipo: 'estima', pide: { t: '¿Cuántos árboles crees que ha sembrado Barranquilla en los últimos años?' },
         min: 0, max: 400000, paso: 10000, inicio: 20000, unidad: 'árboles', r: 200000, tol: 0.1,
-        revela: { t: 'Más de 200.000. ¡Cada uno será sombra para alguien!' }, fuente: 'arboles' }
+        revela: { t: 'Más de 200.000, según la Alcaldía. ¡Cada uno será sombra para alguien!' }, fuente: 'arboles' }
     ]
   },
   {
     id: 'parque-4', titulo: 'Refugios del calor', dorado: true,
-    cromo: { t: 'Refugio del calor', o: 'fuente', dato: 'La ciudad diseña refugios climáticos con agua, árboles y sombra.', f: 'arboles' },
+    cromo: { t: 'Refugio del calor', o: 'fuente', dato: 'La Alcaldía dice que está diseñando refugios climáticos con agua, árboles y sombra.', f: 'arboles' },
     pasos: [
       { tipo: 'charla', quien: 'don-abel', pide: '¿Qué le dices a Don Abel?', nodos: [
-        { dice: { t: 'La ciudad está armando refugios del calor. ¿Qué crees que tiene uno?' }, ops: [
+        { dice: { t: 'La Alcaldía dice que está armando refugios del calor. ¿Qué crees que tiene uno?' }, ops: [
           { t: 'Árboles, sombra y agua.', ok: 1, r: { t: '¡Eso! Con fuentes, árboles y sombra.' } },
           { t: 'Mucho cemento al sol.', r: { t: 'Uy, eso calienta más. Piensa en lo que refresca.' } }
         ] },

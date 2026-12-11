@@ -8,7 +8,7 @@
   const CLAVE = 'chispa-v2';
 
   /* ================= ESTADO ================= */
-  const AJ = { voz: true, vozLenta: false, subtitulos: true, letra: 'normal', movimiento: 'normal', sinTiempo: false, limite: 3, abrirTodo: false };
+  const AJ = { voz: true, vozLenta: false, subtitulos: true, letra: 'normal', movimiento: 'normal', sinTiempo: false, limite: 3, abrirTodo: false, vozAlTocar: false };
   const BASE = () => ({
     v: 2, visto: false, avatar: 'trenzas', nivel: 'explorador',
     eps: {},            // id de episodio → { estrellas, fecha }
@@ -41,6 +41,14 @@
   CH.guardar = () => {
     try { localStorage.setItem(CLAVE, JSON.stringify(CH.E)); CH.sinGuardar = false; }
     catch (e) { if (!CH.sinGuardar) { CH.sinGuardar = true; avisoGuardado(); } }
+  };
+  CH.avisoNuevo = () => {
+    if (document.querySelector('.aviso-nuevo')) return;
+    const d = document.createElement('div'); d.className = 'aviso-nuevo'; d.setAttribute('role', 'status');
+    d.innerHTML = '<p><b>Hay algo nuevo en chispa.</b> Toca para actualizar. Tu avance no se pierde.</p><div class="fila"><button class="btn btn-primario btn-chico" type="button" data-actualizar>Actualizar</button><button class="btn-texto" type="button" data-luego>Luego</button></div>';
+    d.querySelector('[data-actualizar]').addEventListener('click', () => location.reload());
+    d.querySelector('[data-luego]').addEventListener('click', () => d.remove());
+    document.body.appendChild(d);
   };
   function avisoGuardado() {
     if (document.querySelector('.aviso-guardado')) return;
@@ -97,11 +105,13 @@
     if ('speechSynthesis' in window) { try { speechSynthesis.cancel(); } catch (e) { /* nada */ } }
   };
   // l: texto o { t, x, v }. fin() solo se llama si la voz terminó de sonar.
-  CH.hablar = (l, fin) => {
+  // 2.12.0 (AUD-04): con «Voz solo al tocar» (modo aula), solo habla cuando se toca un parlante (porToque).
+  CH.hablar = (l, fin, porToque) => {
     CH.callar();
     const t = CH.texto(l); if (!t) return;
     ultima = l;
     if (!CH.E.aj.voz) return;
+    if (CH.E.aj.vozAlTocar && !porToque) return;
     const id = l && l.v;
     if (id && GRABADAS.has(id)) {
       try {
@@ -121,7 +131,7 @@
       speechSynthesis.speak(u);
     } catch (e) { /* sin voz: el texto sigue en pantalla */ }
   };
-  CH.repetir = () => { if (ultima) CH.hablar(ultima); };
+  CH.repetir = () => { if (ultima) CH.hablar(ultima, null, true); };
 
   /* ================= SONIDOS (sintetizados, sin archivos) ================= */
   let ctx = null;
@@ -312,6 +322,11 @@
   CH.arrancar = () => {
     aplicarAjustes();
     ruta();
-    if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      // 2.12.0 (COD-04): si llega una versión nueva mientras la app está abierta, se ofrece recargar (nunca a la fuerza).
+      const habiaVersion = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (habiaVersion) CH.avisoNuevo(); });
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
   };
 })();
