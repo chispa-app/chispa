@@ -10,7 +10,12 @@ CH.RUTAS.techos = [
         { t: '¡Hola! Soy Vale. Instalo paneles solares en los techos del barrio.' },
         { t: 'Cuando prendes un bombillo, la energía viene de lejos. Mira el camino.', o: 'bombillo' }
       ] },
-      { tipo: 'ordena', pide: { t: 'Ordena el camino de la energía hasta tu bombillo.' },
+      { tipo: 'ordena', xpasos: [
+        { o: 'represa', n: 'El agua del embalse cae y mueve una turbina', si: 'Así se hace la mayor parte de la energía en Colombia.' },
+        { o: 'cable', n: 'Las torres de alta tensión la llevan lejos', si: 'Viaja cientos de kilómetros.' },
+        { o: 'poste', n: 'Un transformador baja la tensión para las casas', si: 'Por eso hay aparatos en los postes.' },
+        { o: 'casa', n: 'El contador mide cuánta se usa', si: 'Y eso es lo que se paga en el recibo.' },
+        { o: 'bombillo', n: 'Se prende el bombillo', si: '¡Luz!' }], pide: { t: 'Ordena el camino de la energía hasta tu bombillo.' },
         pasos: [
           { o: 'represa', n: 'El agua de un río mueve una turbina', si: 'Así se hace mucha de la energía en Colombia.' },
           { o: 'cable', n: 'Los cables la llevan muy lejos', si: 'Viaja por torres y cables.' },
@@ -21,7 +26,11 @@ CH.RUTAS.techos = [
       { tipo: 'dato', pide: { t: '¿De dónde sale la mayor parte de la electricidad que Colombia puede producir?' }, ops: ['Del agua de los ríos', 'Del viento', 'Del sol'], r: 0,
         revela: { t: 'Más de la mitad viene del agua. Le siguen las térmicas, que queman combustible, con 1 de cada 4 partes, y el sol y el viento juntos, con casi 1 de cada 5.', x: 'Del agua: 55 %. Le siguen las térmicas, que queman combustible, con 26 %, y el sol y el viento juntos, con 19 %.' },
         picto: { o: 'gota', comparar: [{ etiqueta: 'Agua', valor: 54.92 }, { etiqueta: 'Térmica', valor: 25.84 }, { etiqueta: 'Sol y viento', valor: 19.23 }], unidad: 10, ley: 'Cada ícono es 10 % de la capacidad (julio de 2026)' }, fuente: 'minenergia' },
-      { tipo: 'vm', cartas: [
+      { tipo: 'vm', xcartas: [
+        { t: 'La energía del sol y del viento no se acaba.', v: true, e: 'Por eso se llaman renovables.' },
+        { t: 'En Colombia, la mayor parte de la electricidad viene del agua de los ríos.', v: true, e: 'Las hidroeléctricas producen la mayoría.' },
+        { t: 'En un día nublado, un panel solar no produce nada.', v: false, e: 'Produce menos, pero algo produce: la luz pasa entre las nubes.' },
+        { t: 'Las térmicas producen energía sin ensuciar el aire.', v: false, e: 'Queman combustibles, y eso ensucia el aire.' }], cartas: [
         { t: 'La energía del sol y del viento no se acaba.', v: true, e: 'Por eso se llaman renovables.' },
         { t: 'Las térmicas producen energía sin ensuciar el aire.', v: false, e: 'Queman combustibles, y eso ensucia el aire.' }
       ] }
@@ -146,7 +155,16 @@ CH.RUTAS.parque = [
     id: 'parque-4', titulo: 'Refugios del calor', dorado: true,
     cromo: { t: 'Refugio del calor', o: 'fuente', dato: 'La Alcaldía dice que está diseñando refugios climáticos con agua, árboles y sombra.', f: 'arboles' },
     pasos: [
-      { tipo: 'charla', quien: 'don-abel', pide: '¿Qué le dices a Don Abel?', nodos: [
+      { tipo: 'charla', xnodos: [
+        { dice: { t: 'La Alcaldía dice que está armando refugios del calor. ¿Qué crees que tiene uno?' }, ops: [
+          { t: 'Árboles, sombra y agua.', ok: 1, r: { t: '¡Eso! Con fuentes, árboles y sombra.' } },
+          { t: 'Mucho cemento al sol.', r: { t: 'Uy, eso calienta más. Piensa en lo que refresca.' } }] },
+        { dice: { t: '¿Por qué una calle con árboles es más fresca que una de puro cemento?' }, ops: [
+          { t: 'Los árboles dan sombra y sueltan agua por las hojas, y eso refresca el aire.', ok: 1, r: { t: '¡Muy bien! Son como aires acondicionados naturales.' } },
+          { t: 'Porque los árboles hacen llover todos los días.', r: { t: 'No es eso. Piensa en la sombra y en lo que hacen las hojas.' } }] },
+        { dice: { t: '¿A qué hora conviene no jugar al sol?' }, ops: [
+          { t: 'Al mediodía y al comienzo de la tarde, cuando el sol pega más fuerte.', ok: 1, r: { t: '¡Exacto! A esa hora, sombra y agua.' } },
+          { t: 'Temprano en la mañana.', r: { t: 'Temprano el sol todavía es suave. ¿Cuándo pega más fuerte?' } }] }], quien: 'don-abel', pide: '¿Qué le dices a Don Abel?', nodos: [
         { dice: { t: 'La Alcaldía dice que está armando refugios del calor. ¿Qué crees que tiene uno?' }, ops: [
           { t: 'Árboles, sombra y agua.', ok: 1, r: { t: '¡Eso! Con fuentes, árboles y sombra.' } },
           { t: 'Mucho cemento al sol.', r: { t: 'Uy, eso calienta más. Piensa en lo que refresca.' } }

@@ -11,7 +11,7 @@ CH.RUTAS.colegio = [
         { t: 'Un dato es un número que cuenta algo real. Por ejemplo: 82 estaciones de reciclaje en Barranquilla.' },
         { t: 'Y un buen dato siempre dice de dónde salió: su fuente.', exp: 'feliz' }
       ] },
-      { tipo: 'ordena', pide: { t: 'Ordena estos números del barrio, del más pequeño al más grande.' },
+      { tipo: 'ordena', pide: { t: 'Ordena estos números del barrio, del más pequeño al más grande.', x: 'Ordena estos números del más pequeño al más grande. Fíjate también en qué mide cada uno.' },
         pasos: [
           { o: 'eca', n: '82 estaciones de reciclaje', si: 'El más pequeño.' },
           { o: 'trampa', n: '4.000 toneladas en la trampa del arroyo', si: 'Miles.' },
@@ -19,7 +19,11 @@ CH.RUTAS.colegio = [
           { o: 'arbol', n: '200.000 árboles sembrados', si: '¡El más grande!' }
         ],
         cierre: { t: 'Ojo, detective: son números de cosas distintas. Estaciones, toneladas, personas y árboles no se comparan entre sí. Solo se comparan datos que miden lo mismo.' } },
-      { tipo: 'vm', cartas: [
+      { tipo: 'vm', xcartas: [
+        { t: 'Un pictograma usa dibujitos para mostrar cantidades.', v: true, e: 'Cada dibujito vale una cantidad que se dice en la leyenda.' },
+        { t: 'Una gráfica de barras que no empieza en cero puede hacer ver diferencias más grandes de lo que son.', v: true, e: 'Por eso hay que mirar dónde empieza el eje.' },
+        { t: 'Dos datos con unidades distintas se pueden comparar directamente.', v: false, e: 'Toneladas y personas no se comparan: solo datos que miden lo mismo.' },
+        { t: 'Si un dato no tiene fuente, igual podemos creerle.', v: false, e: 'Primero hay que saber de dónde salió.' }], cartas: [
         { t: 'Un pictograma usa dibujitos para mostrar cantidades.', v: true, e: 'Cada dibujito vale una cantidad que se dice en la leyenda.' },
         { t: 'Si un dato no tiene fuente, igual podemos creerle.', v: false, e: 'Primero hay que saber de dónde salió.' }
       ] }
@@ -96,7 +100,7 @@ CH.RUTAS.plaza = [
         { t: 'Los inventores no empiezan con una máquina. Empiezan con un problema.' },
         { t: 'Ya recorriste el barrio. ¿Qué problema quieres resolver?' }
       ] },
-      { tipo: 'elige', guarda: 'problema', pide: { t: 'Elige el problema de tu invento.' }, ops: [
+      { tipo: 'elige', guarda: 'problema', pide: { t: 'Elige el problema de tu invento.', x: 'Elige el problema de tu invento. Piensa en cuál ves más seguido en tu barrio.' }, ops: [
         { t: 'Basura que tapa los arroyos', o: 'sumidero', r: { t: '¡Buen problema! Así cuidamos la ciénaga.' } },
         { t: 'Mucho calor en la calle', o: 'termometro', r: { t: '¡Buen problema! La sombra es salud.' } },
         { t: 'Luz que se gasta sin uso', o: 'bombillo', r: { t: '¡Buen problema! Cada vatio cuenta.' } },
@@ -109,11 +113,11 @@ CH.RUTAS.plaza = [
     id: 'plaza-3', titulo: 'Boceto',
     cromo: { t: 'Mi boceto', o: 'lapiz', dato: 'Dibujar una idea ayuda a mejorarla.', f: null },
     pasos: [
-      { tipo: 'elige', guarda: 'tecno', pide: { t: '¿Con qué tecnología verde lo resuelves?' }, ops: [
+      { tipo: 'elige', guarda: 'tecno', pide: { t: '¿Con qué tecnología verde lo resuelves?', x: '¿Con qué tecnología verde lo resuelves? Escoge la que de verdad sirva para tu problema, no la más llamativa.' }, ops: [
         { t: 'Una trampa de basura', o: 'trampa' }, { t: 'Paneles solares', o: 'panel' }, { t: 'Una compostera', o: 'abono' },
         { t: 'Un molino de viento', o: 'molino' }, { t: 'Un sensor que avisa', o: 'sensor' }, { t: 'Plantas y árboles', o: 'arbol' }
       ] },
-      { tipo: 'elige', guarda: 'para', pide: { t: '¿Para quién es tu invento?' }, ops: [
+      { tipo: 'elige', guarda: 'para', pide: { t: '¿Para quién es tu invento?', x: '¿Para quién es tu invento? Piensa en quién lo va a usar todos los días.' }, ops: [
         { t: 'Mi familia', o: 'casa' }, { t: 'Mi salón', o: 'escuela' }, { t: 'Mi cuadra', o: 'reciclador' }, { t: 'Los animales del manglar', o: 'garza' }
       ] },
       { tipo: 'dibuja', pide: { t: 'Dibuja el boceto de tu invento.' } }
@@ -127,7 +131,19 @@ CH.RUTAS.plaza = [
         { t: 'Ningún invento sale perfecto a la primera. Yo tuve que arreglar mi molino tres veces.' },
         { t: 'Vamos a probar el tuyo con lluvia, con sol y de noche.' }
       ] },
-      { tipo: 'charla', quien: 'julian', pide: '¿Cómo lo mejoras?', nodos: [
+      { tipo: 'charla', xnodos: [
+        { dice: { t: '¡Llueve fuerte! ¿Qué le pasa a tu invento?' }, exp: 'sorprendido', ops: [
+          { t: 'Le pongo un techito y lo subo del piso para que el agua no lo alcance.', ok: 1, r: { t: '¡Buena mejora! Ni la lluvia ni el arroyo lo alcanzan.' } },
+          { t: 'Le pongo un techito y lo dejo en el piso de la calle.', r: { t: 'El techo sirve, pero el agua de la calle pasa por debajo.' } }] },
+        { dice: { t: 'Ahora hace un sol durísimo. ¿Aguanta?' }, ops: [
+          { t: 'Lo pinto de un color claro y uso materiales que aguanten el calor.', ok: 1, r: { t: '¡Muy bien pensado! Lo claro se calienta menos.' } },
+          { t: 'Lo pinto de negro para que se vea bonito.', r: { t: 'El negro se calienta mucho más al sol. ¿Qué color usarías?' } }] },
+        { dice: { t: 'Llegó la noche. ¿Funciona sin sol?' }, exp: 'dormido', ops: [
+          { t: 'Le pongo una batería que se carga de día.', ok: 1, r: { t: '¡Exacto! Como en los techos de Vale.' } },
+          { t: 'De noche lo apago y ya.', ok: 1, r: { t: 'También vale: no todo invento tiene que funcionar de noche.' } }] },
+        { dice: { t: 'Tus compañeros dicen que les sale muy caro. ¿Qué haces?' }, ops: [
+          { t: 'Lo hago con materiales reutilizados, como frascos y cajas.', ok: 1, r: { t: '¡Eso! Más barato y con menos basura.' } },
+          { t: 'Lo dejo así: el que lo quiera, que lo compre.', r: { t: 'Si cuesta mucho, pocos lo usan. ¿Cómo lo harías más barato?' } }] }], quien: 'julian', pide: '¿Cómo lo mejoras?', nodos: [
         { dice: { t: '¡Llueve fuerte! ¿Qué le pasa a tu invento?' }, exp: 'sorprendido', ops: [
           { t: 'Le pongo un techito para que no se moje.', ok: 1, r: { t: '¡Buena mejora! Resiste la lluvia.' } },
           { t: 'Lo pongo al lado del arroyo para probarlo.', r: { t: '¡No! Con lluvia, lejos del arroyo. Busca otra idea.' } }

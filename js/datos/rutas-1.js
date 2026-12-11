@@ -75,7 +75,11 @@ CH.RUTAS.casa = [
           { o: 'servigrasa', n: 'Servilleta con grasa', a: 'negra', si: 'Con grasa, el papel ya no se recicla.', casi: 'Tiene grasa. ¿Se podrá reciclar?' },
           { o: 'mango', n: 'Cáscara de mango', a: 'verde', si: 'Es orgánica.', casi: 'Es de una fruta. ¿Qué caneca le toca?' }
         ] },
-      { tipo: 'vm', cartas: [
+      { tipo: 'vm', xcartas: [
+        { t: 'El vidrio se puede reciclar muchas veces sin perder calidad.', v: true, e: 'Se recicla sin fin y vuelve como un frasco nuevo.', f: 'vidrio' },
+        { t: 'Una caja de pizza con grasa va a la bolsa blanca.', v: false, e: 'La grasa daña el cartón: va a la negra. Si una parte está limpia, esa sí va a la blanca.' },
+        { t: 'Un vaso de yogur debe ir enjuagado y seco a la bolsa blanca.', v: true, e: 'Sucio ensucia lo demás; limpio y seco se aprovecha.' },
+        { t: 'El código de tres colores rige en todo el país desde 2021.', v: true, e: 'Así es: blanca, negra y verde en toda Colombia.', f: 'res2184' }], cartas: [
         { t: 'El vidrio se puede reciclar muchas veces sin perder calidad.', v: true, e: 'Se recicla sin fin y vuelve como un frasco nuevo.', f: 'vidrio' },
         { t: 'La caneca verde es para el plástico.', v: false, e: 'La verde es para lo orgánico, como cáscaras y comida.' },
         { t: 'El código de tres colores rige en todo el país desde 2021.', v: true, e: 'Así es: blanca, negra y verde en toda Colombia.', f: 'res2184' }
@@ -176,7 +180,16 @@ CH.RUTAS.cuadra = [
         { t: 'Lo llevo a la estación, lo clasifico y lo vendo. Es mi trabajo.' },
         { t: 'Cuando las familias separan bien, mi trabajo rinde mucho más.' }
       ] },
-      { tipo: 'charla', quien: 'rosa', pide: '¿Qué le dices a Rosa?', nodos: [
+      { tipo: 'charla', xnodos: [
+        { dice: { t: '¿Sabes por qué el cartón mojado me sirve menos?' }, ops: [
+          { t: 'Porque se daña y ya no lo compran igual.', ok: 1, r: { t: '¡Exacto! Por eso la bolsa blanca va limpia y seca.' } },
+          { t: 'Porque pesa más y te pagan más.', r: { t: 'Pesa más, sí, pero mojado casi nadie lo compra.' } }] },
+        { dice: { t: 'A veces la gente no me saluda, como si no me viera.' }, ops: [
+          { t: 'Yo te saludo. Tu trabajo ayuda a todo el barrio.', ok: 1, r: { t: '¡Gracias! Eso me alegra el día.' } },
+          { t: 'Es que tu trabajo es con basura.', r: { t: 'Es material que vale. Y cuidar el barrio es un trabajo importante.' } }] },
+        { dice: { t: 'En Colombia, los recicladores de oficio prestamos un servicio público. ¿Sabes qué quiere decir?' }, ops: [
+          { t: 'Que recoger y aprovechar material es un servicio para toda la ciudad.', ok: 1, r: { t: '¡Eso! Como el agua o la luz: lo necesitamos todos.' } },
+          { t: 'Que pueden entrar a las casas a sacar la basura.', r: { t: 'Jaja, no. Quiere decir que mi trabajo sirve a toda la ciudad.' } }] }], quien: 'rosa', pide: '¿Qué le dices a Rosa?', nodos: [
         { dice: { t: '¿Sabes qué es lo que más me ayuda?' }, ops: [
           { t: '¿Que la bolsa blanca vaya limpia y seca?', ok: 1, r: { t: '¡Exacto! Así el cartón no se moja y lo puedo vender.' } },
           { t: '¿Que lo metamos todo en una sola bolsa?', r: { t: 'Uy, no. Revuelto se ensucia y se pierde.' } }
@@ -200,7 +213,13 @@ CH.RUTAS.cuadra = [
         { t: 'Esta es la estación de clasificación. Aquí separo por material.', o: 'eca' },
         { t: 'Cada material va a su saco. ¿Me ayudas?' }
       ] },
-      { tipo: 'arrastra', etiqueta: 'Clasifica', pide: { t: 'Ayuda a Rosa: cada cosa a su saco.' }, pregunta: '¿A qué saco va?',
+      { tipo: 'arrastra', xcosas: [
+        { o: 'botella', n: 'Botella de champú enjuagada', a: 'plastico', si: 'Al saco del plástico.', casi: 'No es de gaseosa, pero es plástico duro.' },
+        { o: 'tapa', n: 'Tapa de la botella', a: 'plastico', si: 'Al saco del plástico: también se aprovecha.', casi: 'Es pequeña, pero es plástico duro.' },
+        { o: 'cuaderno', n: 'Cuaderno viejo, sin el espiral', a: 'papel', si: 'Al saco del papel. El espiral va aparte.', casi: 'Ya le quitaron el metal. ¿Qué queda?' },
+        { o: 'frasco', n: 'Frasco de mermelada sin la tapa', a: 'vidrio', si: 'Al saco del vidrio.', casi: 'Es duro, transparente y no se dobla.' },
+        { o: 'lata', n: 'Lata de atún enjuagada', a: 'metal', si: 'Al saco del metal.', casi: 'Suena a metal cuando la golpeas.' },
+        { o: 'bolsa', n: 'Bolsa de leche enjuagada', a: 'plastico', si: 'Al saco del plástico, limpia y seca.', casi: 'Es blanda, pero es plástico.' }], etiqueta: 'Clasifica', pide: { t: 'Ayuda a Rosa: cada cosa a su saco.' }, pregunta: '¿A qué saco va?',
         destinos: [{ id: 'plastico', n: 'Plástico', o: 'botella' }, { id: 'papel', n: 'Papel y cartón', o: 'periodico' }, { id: 'vidrio', n: 'Vidrio', o: 'vidrio' }, { id: 'metal', n: 'Metal', o: 'lata' }],
         cosas: [
           { o: 'botella', n: 'Botella de gaseosa', a: 'plastico', si: 'Al saco del plástico.', casi: 'Es transparente, pero no es vidrio: se dobla.' },

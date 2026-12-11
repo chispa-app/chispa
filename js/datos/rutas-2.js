@@ -13,7 +13,11 @@ CH.RUTAS.arroyo = [
         { t: 'Los arroyos arrastran todo lo que encuentran. Son muy peligrosos.', exp: 'pensando' },
         { t: 'Mi regla de oro: con lluvia, lejos del arroyo y de la calle.' }
       ] },
-      { tipo: 'vm', cartas: [
+      { tipo: 'vm', xcartas: [
+        { t: 'Si el arroyo se ve bajito, se puede cruzar.', v: false, e: 'Nunca. Aunque se vea bajito, la fuerza del agua puede tumbar a una persona.' },
+        { t: 'Cuando para de llover, el arroyo deja de ser peligroso enseguida.', v: false, e: 'El agua sigue bajando con fuerza un rato. Se espera a que la calle quede seca.' },
+        { t: 'Un arroyo puede arrastrar hasta un carro.', v: true, e: 'Por eso nadie debe acercarse, ni a pie ni en carro.' },
+        { t: 'Cuando llueve fuerte, lo más seguro es quedarse en un lugar alto y techado.', v: true, e: 'Así es. Se espera hasta que pase el agua.' }], cartas: [
         { t: 'Si el arroyo se ve bajito, se puede cruzar.', v: false, e: 'Nunca. Aunque se vea bajito, la fuerza del agua puede tumbar a una persona.' },
         { t: 'Cuando llueve fuerte, lo más seguro es quedarse en un lugar alto y techado.', v: true, e: 'Así es. Se espera hasta que pase el agua.' },
         { t: 'Un arroyo puede arrastrar hasta un carro.', v: true, e: 'Por eso nadie debe acercarse, ni a pie ni en carro.' }
@@ -76,7 +80,11 @@ CH.RUTAS.arroyo = [
         { t: 'En Mallorquín se volvieron a ver medusas y mantarrayas.', o: 'medusa', exp: 'sorprendido' },
         { t: 'Cada bolsa que no llega a la calle ayuda a que pase.' }
       ] },
-      { tipo: 'vm', cartas: [
+      { tipo: 'vm', xcartas: [
+        { t: 'Lo que botamos en la calle puede terminar en la ciénaga.', v: true, e: 'El agua de lluvia lo arrastra por los arroyos.' },
+        { t: 'Un papelito pequeño no importa dónde se bote.', v: false, e: 'Miles de papelitos juntos tapan un sumidero.' },
+        { t: 'Un sumidero tapado hace que el agua se quede en la calle.', v: true, e: 'Si el agua no entra, corre por la calle y crece el arroyo.' },
+        { t: 'Con lluvia es buen momento para ir a ver el arroyo de cerca.', v: false, e: '¡Nunca! Con lluvia, lejos del arroyo y de la calle.' }], cartas: [
         { t: 'Lo que botamos en la calle puede terminar en la ciénaga.', v: true, e: 'El agua de lluvia lo arrastra por los arroyos.' },
         { t: 'Con lluvia es buen momento para ir a ver el arroyo de cerca.', v: false, e: '¡Nunca! Con lluvia, lejos del arroyo y de la calle.' }
       ] },
@@ -139,7 +147,11 @@ CH.RUTAS.cienaga = [
       { tipo: 'dato', pide: { t: 'Manglares, pastos marinos y marismas: ¿cuánto del carbono enterrado en el fondo del mar guardan?' }, ops: ['Casi nada', 'La mitad', 'Todo'], r: 1,
         revela: { t: 'La mitad, aunque ocupan muy poquito espacio. Por eso cuidarlos ayuda al clima.', x: 'La mitad, aunque ocupan muy poquito espacio. En proporción a su tamaño, son de los mejores guardianes de carbono del planeta.' },
         picto: { o: 'mangle', total: 2, on: 1, cols: 2, ley: 'Del carbono enterrado en el fondo del mar' }, fuente: 'manglar' },
-      { tipo: 'ordena', pide: { t: 'Ordena los mangles desde el agua hacia la tierra.' },
+      { tipo: 'ordena', xpasos: [
+        { o: 'mangleRojo', n: 'Mangle rojo, en la orilla', si: 'Sus raíces en zancos aguantan el agua salada.' },
+        { o: 'mangleNegro', n: 'Mangle negro, más adentro', si: 'Saca raíces del barro para respirar.' },
+        { o: 'mangleBlanco', n: 'Mangle blanco, donde ya casi no llega la marea', si: 'Prefiere suelo arenoso y menos salado.' },
+        { o: 'arbol', n: 'Botoncillo, ya en tierra firme', si: 'Es el mangle que vive más lejos del agua.' }], pide: { t: 'Ordena los mangles desde el agua hacia la tierra.' },
         pasos: [
           { o: 'mangle', n: 'Mangle rojo, en la orilla', si: 'Sus raíces aguantan el agua salada.' },
           { o: 'raices', n: 'Mangle negro, más adentro', si: 'Saca raíces del barro para respirar.' },
