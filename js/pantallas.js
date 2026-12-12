@@ -144,10 +144,10 @@
       return `<a class="zona-bloque ${e}" href="${e === 'cerrada' ? '#barrio' : '#zona/' + z.id}" ${e === 'cerrada' ? 'data-cerrada="' + z.id + '"' : ''} tabindex="-1" aria-hidden="true" style="left:${x0}%;top:${y0}%;width:${x1 - x0}%;height:${y1 - y0}%"></a>`; }).join('');
     const zs = sug && CH.zona(sug.zona);
     const tarjeta = sug ? (() => { const i = CH.RUTAS[sug.zona].indexOf(sug.ep) + 1; return `<a class="seguir-tarjeta" href="#ep/${sug.ep.id}" style="--z:${zs.color};--zt:${zs.tinta}">
-        <span class="seguir-cara" aria-hidden="true">${zs.quien === 'cocuyo' || zs.quien === 'familia' ? CH.cocuyo('feliz') : CH.cara(zs.quien)}</span>
+        <span class="seguir-cara" aria-hidden="true">${CH.cara(zs.quien === 'familia' ? 'cocuyo' : zs.quien)}</span>
         <span class="crece"><span class="seguir-zona">${esc(zs.nombre)} · ${i} de ${P.total(sug.zona)}</span><b>${esc(sug.ep.titulo)}</b></span>
         <span class="btn btn-primario btn-chico" aria-hidden="true">${P.algunEpisodio() ? 'Seguir' : 'Empezar'}${I.flecha}</span></a>`; })()
-      : `<a class="seguir-tarjeta" href="#album"><span class="seguir-cara" aria-hidden="true">${CH.cocuyo('celebrando')}</span><span class="crece"><span class="seguir-zona">¡Barrio completo!</span><b>Completa tu álbum</b></span><span class="btn btn-primario btn-chico" aria-hidden="true">Álbum${I.flecha}</span></a>`;
+      : `<a class="seguir-tarjeta" href="#album"><span class="seguir-cara" aria-hidden="true">${CH.cara('cocuyo')}</span><span class="crece"><span class="seguir-zona">¡Barrio completo!</span><b>Completa tu álbum</b></span><span class="btn btn-primario btn-chico" aria-hidden="true">Álbum${I.flecha}</span></a>`;
     // Cocuyo espera en la avenida, frente a la manzana de la zona sugerida (sin zona: junto a su estatua).
     const cy = zs ? (zs.bloque[1] + zs.bloque[3]) / 2 - 5 : 28, cx = zs ? (zs.mapa.x < 50 ? 45 : 55) : 50;
     const reac = reaccionCocuyo(sug, enc);
@@ -218,6 +218,7 @@
     if (!ep || !P.epAbierto(id)) return CH.ir('#barrio');
     // Límite suave diario: después de N episodios nuevos, Cocuyo propone descansar (los repasos siguen abiertos).
     if (!CH.E.eps[id] && !P.todoAbierto() && CH.E.sesion.nuevos >= CH.E.aj.limite && !(CH.E.enCurso && CH.E.enCurso.ep === id)) return descanso(ep, z);
+    CH.precargarEpisodio(ep);
     CH.jugarEpisodio(ep, z);
   };
   function descanso(ep, z) {
@@ -280,7 +281,7 @@
       : cromo ? `<div class="cierre-cromo"><button class="cromo-t ${cromo.tipo}" data-voltear aria-label="Cromo: ${esc(cromo.t)}. Toca para ver el dato.">${cromoHTML(cromo)}<span class="cromo-brillo" aria-hidden="true"></span></button></div>` : ''}
       ${!fin ? `<div class="cierre-avance"><span class="segmentos" aria-hidden="true">${CH.RUTAS[zona].map(e => `<i class="${CH.E.eps[e.id] ? 'si' : ''}"></i>`).join('')}</span><span>${esc(mayus(z.nombre))} · ${n} de ${t} · ${esc(avance)}</span></div>` : ''}
       ${sorpresa ? `<p class="aviso-claro">${CH.cara(sorpresa.p, 'mini-cara')}<span><b>¡Sorpresa!</b> ${esc(sorpresa.dato)} Búscalo en tu mapa.</span></p>` : ''}
-      ${plazaNueva ? `<p class="aviso-claro">${CH.cocuyo('senalando', 'mini-cara')}<span>¡Se abrió la Plaza: el taller de inventores!</span></p>` : ''}
+      ${plazaNueva ? `<p class="aviso-claro">${CH.cara('cocuyo', 'mini-cara')}<span>¡Se abrió la Plaza: el taller de inventores!</span></p>` : ''}
       <div class="abajo">${fin ? '<a class="btn btn-primario" href="#diploma">Ver mi diploma</a>' : cromo ? `<a class="btn btn-primario" href="#album/${zona}">${cromoNuevo ? 'Pegar en mi álbum' : 'Ver en mi álbum'}</a>` : `<a class="btn btn-primario" href="#zona/${zona}">Seguir</a>`}<a class="btn btn-claro" href="#barrio">Volver al barrio</a></div>
     </div>`, { clase: 'modo-noche', voz });
     if (!cromoNuevo) CH.sonido('cromo');
@@ -368,7 +369,7 @@
         </span>
         <span class="libro-cinta" aria-hidden="true"></span>
       </button>
-      ${nuevos ? `<p class="aviso-nuevo"><b>${nuevos}</b> cromo${nuevos > 1 ? 's' : ''} nuevo${nuevos > 1 ? 's' : ''} para pegar</p>` : ''}
+      ${nuevos ? `<p class="album-nuevos"><b>${nuevos}</b> cromo${nuevos > 1 ? 's' : ''} nuevo${nuevos > 1 ? 's' : ''} para pegar</p>` : ''}
       <button class="btn btn-primario" data-abrir>Abrir mi álbum</button>
     </div>${nav('album')}`, { voz: { t: `Tu álbum. Tienes ${n} de ${todos.length} cromos.` } });
     CH.on('[data-abrir]', 'click', () => {
@@ -695,7 +696,7 @@
       ${CH.avatar(CH.E.avatar, 'av-diploma')}
       <p>Por separar, cuidar el agua y el manglar, ahorrar energía, sembrar sombra, leer datos con lupa e inventar soluciones para su barrio.</p>
       <p class="t-nota">${P.zonasEncendidas()} zonas encendidas · ${CH.E.cromos.length} cromo${CH.E.cromos.length === 1 ? '' : 's'} · ${Object.keys(CH.E.reto).length} día${Object.keys(CH.E.reto).length === 1 ? '' : 's'} de reto</p>
-      <p class="firma">${CH.cocuyo('celebrando', 'mini-cara')}${CH.cara('julian', 'mini-cara')} Cocuyo y Julián · ${esc(fechaTxt)}</p></article>
+      <p class="firma">${CH.cara('cocuyo', 'mini-cara')}${CH.cara('julian', 'mini-cara')} Cocuyo y Julián · ${esc(fechaTxt)}</p></article>
     </div>`);
     CH.on('[data-imprimir]', 'click', () => window.print());
   };

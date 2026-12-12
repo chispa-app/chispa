@@ -73,7 +73,7 @@ CH.RUTAS.arroyo = [
   },
   {
     id: 'arroyo-4', titulo: 'El agua llega a la ciénaga', dorado: true,
-    cromo: { t: 'Agua que vuelve a vivir', o: 'medusa', dato: 'Con el agua más limpia, en Mallorquín volvieron medusas y mantarrayas.', f: 'medusas' },
+    cromo: { t: 'Agua que vuelve a vivir', o: 'mantarraya', dato: 'Con el agua más limpia, en Mallorquín volvieron medusas y mantarrayas.', f: 'medusas' },
     pasos: [
       { tipo: 'escena', quien: 'lina', lineas: [
         { t: 'Cuando el agua llega más limpia a la ciénaga, la vida vuelve.' },
@@ -151,11 +151,11 @@ CH.RUTAS.cienaga = [
         { o: 'mangleRojo', n: 'Mangle rojo, en la orilla', si: 'Sus raíces en zancos aguantan el agua salada.' },
         { o: 'mangleNegro', n: 'Mangle negro, más adentro', si: 'Saca raíces del barro para respirar.' },
         { o: 'mangleBlanco', n: 'Mangle blanco, donde ya casi no llega la marea', si: 'Prefiere suelo arenoso y menos salado.' },
-        { o: 'arbol', n: 'Botoncillo, ya en tierra firme', si: 'Es el mangle que vive más lejos del agua.' }], pide: { t: 'Ordena los mangles desde el agua hacia la tierra.' },
+        { o: 'botoncillo', n: 'Botoncillo, ya en tierra firme', si: 'Es el mangle que vive más lejos del agua.' }], pide: { t: 'Ordena los mangles desde el agua hacia la tierra.' },
         pasos: [
           { o: 'mangle', n: 'Mangle rojo, en la orilla', si: 'Sus raíces aguantan el agua salada.' },
-          { o: 'raices', n: 'Mangle negro, más adentro', si: 'Saca raíces del barro para respirar.' },
-          { o: 'arbol', n: 'Mangle blanco, en lo más alto', si: 'Prefiere suelo arenoso y menos salado.' }
+          { o: 'mangleNegro', n: 'Mangle negro, más adentro', si: 'Saca raíces del barro para respirar.' },
+          { o: 'mangleBlanco', n: 'Mangle blanco, en lo más alto', si: 'Prefiere suelo arenoso y menos salado.' }
         ],
         cierre: { t: 'Cada mangle tiene su lugar. Por eso se siembra en la franja correcta.' } }
     ]

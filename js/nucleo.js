@@ -126,6 +126,40 @@
   }));
   const idVoz = l => { if (!l || !l.v) return null; return /\{[^}]*\|[^}]*\}/.test(l.t || '') ? l.v + (CH.esInventora && CH.esInventora() ? '-f' : '-m') : l.v; };
   let audio = null, ultima = null, vozElegida = null;
+  // 2.16.0 (AUD-01 y AUD-02): las voces y los efectos se decodifican antes de sonar y se tocan con Web Audio, que arranca
+  // sin la espera de un reproductor <audio> nuevo. Si algo falla (sin Web Audio, sin toque previo, voz lenta), sigue el camino de antes.
+  const WA = { ctx: null, bufs: new Map(), cargando: new Map(), fuente: null, listo: false };
+  const ctxAudio = () => {
+    if (WA.ctx) return WA.ctx;
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* Safari viejo */ }
+    try { WA.ctx = new C(); } catch (e) { WA.ctx = null; }
+    return WA.ctx;
+  };
+  CH.precargar = urls => {
+    const c = ctxAudio(); if (!c) return;
+    urls.forEach(u => {
+      if (WA.bufs.has(u) || WA.cargando.has(u)) return;
+      WA.cargando.set(u, fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.arrayBuffer(); })
+        .then(ab => new Promise((ok, mal) => c.decodeAudioData(ab, ok, mal)))
+        .then(b => { WA.bufs.set(u, b); }).catch(() => { /* se intentará con <audio> */ }).then(() => WA.cargando.delete(u)));
+    });
+  };
+  const EF = () => (window.AUDIOS || []).filter(a => /^efecto-/.test(a)).map(a => 'audio/' + a + '.mp3');
+  // El navegador solo deja sonar el audio después de un toque: ahí se despierta el contexto y se preparan los efectos.
+  const despertar = () => {
+    const c = ctxAudio(); if (!c) return;
+    if (c.state === 'suspended') c.resume().catch(() => {});
+    if (!WA.listo) { WA.listo = true; CH.precargar(EF()); }
+  };
+  ['pointerdown', 'keydown', 'touchend'].forEach(t => addEventListener(t, despertar, { capture: true, passive: true }));
+  const tocarBuffer = (u, vol = 1, fin = null) => {
+    const c = WA.ctx, b = WA.bufs.get(u); if (!c || !b || c.state !== 'running') return null;
+    try {
+      const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = vol;
+      s.connect(g); g.connect(c.destination); if (fin) s.onended = fin; s.start(); return s;
+    } catch (e) { return null; }
+  };
   function elegirVoz() {
     if (!('speechSynthesis' in window)) return null;
     const vs = speechSynthesis.getVoices();
@@ -136,6 +170,8 @@
   if ('speechSynthesis' in window) { vozElegida = elegirVoz(); speechSynthesis.onvoiceschanged = () => { vozElegida = elegirVoz(); }; }
   CH.callar = () => {
     if (audio) { try { audio.pause(); } catch (e) { /* nada */ } audio = null; }
+    WA.turno = null;
+    if (WA.fuente) { const f = WA.fuente; WA.fuente = null; try { f.onended = null; f.stop(); } catch (e) { /* ya terminó */ } }
     if ('speechSynthesis' in window) { try { speechSynthesis.cancel(); } catch (e) { /* nada */ } }
   };
   // l: texto o { t, x, v }. fin() solo se llama si la voz terminó de sonar.
@@ -148,14 +184,33 @@
     if (CH.E.aj.vozAlTocar && !porToque) return;
     const id = idVoz(l);
     if (id && GRABADAS.has(id)) {
-      try {
-        const a = audio = new Audio('audio/' + id + '.mp3'); a.playbackRate = CH.E.aj.vozLenta ? 0.85 : 1;
-        if (fin) a.onended = fin;
-        // Si el archivo no carga (sin internet la primera vez), habla la voz del sistema.
-        const sintetica = () => { if (audio === a) { audio = null; sintetizar(t, fin); } };
-        a.onerror = sintetica;
-        const p = a.play(); if (p && p.catch) p.catch(e => { if (e && e.name !== 'NotAllowedError' && e.name !== 'AbortError') sintetica(); });
-      } catch (e) { sintetizar(t, fin); }
+      const u = 'audio/' + id + '.mp3';
+      const conAudio = () => {
+        try {
+          const a = audio = new Audio(u); a.playbackRate = CH.E.aj.vozLenta ? 0.85 : 1;
+          if (fin) a.onended = fin;
+          // Si el archivo no carga (sin internet la primera vez), habla la voz del sistema.
+          const sintetica = () => { if (audio === a) { audio = null; sintetizar(t, fin); } };
+          a.onerror = sintetica;
+          const p = a.play(); if (p && p.catch) p.catch(e => { if (e && e.name !== 'NotAllowedError' && e.name !== 'AbortError') sintetica(); });
+        } catch (e) { sintetizar(t, fin); }
+      };
+      const conBuffer = () => {
+        const f = tocarBuffer(u, 1, () => { if (WA.fuente === f) { WA.fuente = null; if (fin) fin(); } });
+        if (f) WA.fuente = f; return !!f;
+      };
+      // Voz lenta: <audio> conserva el tono al bajar la velocidad; Web Audio no.
+      if (CH.E.aj.vozLenta) { conAudio(); return; }
+      if (conBuffer()) return;
+      // Si la voz se está preparando (recién se entró al episodio), se espera un momento por ella en vez de cargarla dos veces.
+      const pend = WA.cargando.get(u);
+      if (pend && WA.ctx && WA.ctx.state === 'running') {
+        const turno = WA.turno = {};
+        Promise.race([pend, new Promise(ok => setTimeout(ok, 900))]).then(() => { if (WA.turno !== turno) return; WA.turno = null; if (!conBuffer()) conAudio(); });
+        return;
+      }
+      CH.precargar([u]);
+      conAudio();
       return;
     }
     sintetizar(t, fin);
@@ -172,6 +227,12 @@
     } catch (e) { /* sin voz: el texto sigue en pantalla */ }
   };
   CH.repetir = () => { if (ultima) CH.hablar(ultima, null, true); };
+  // Al entrar a un episodio se dejan listas todas sus voces, para que cada frase suene apenas aparece su globo.
+  CH.precargarEpisodio = ep => {
+    const urls = [];
+    ep.pasos.forEach(p => [].concat(p.lineas || [], p.xlineas || []).forEach(l => { const id = idVoz(typeof l === 'string' ? null : l); if (id && GRABADAS.has(id)) urls.push('audio/' + id + '.mp3'); }));
+    CH.precargar(urls);
+  };
 
   /* ================= SONIDOS (sintetizados, sin archivos) ================= */
   let ctx = null;
@@ -182,6 +243,7 @@
   CH.sonido = tipo => {
     if (!CH.E.aj.voz) return;
     if ((window.AUDIOS || []).includes('efecto-' + tipo)) {
+      if (tocarBuffer('audio/efecto-' + tipo + '.mp3', tipo === 'toque' ? 0.6 : 0.9)) return;
       try {
         const base = EFECTOS[tipo] || (EFECTOS[tipo] = new Audio('audio/efecto-' + tipo + '.mp3'));
         const a = base.paused ? base : base.cloneNode(); a.currentTime = 0; a.volume = tipo === 'toque' ? 0.6 : 0.9;
@@ -247,7 +309,7 @@
   CH.cocuyo = (exp, cls = '', alt = '') => CH.ilus('cocuyo', exp, { cls: 'cocuyo ' + cls, alt });
   CH.personaje = (id, cls = '', alt = '') => id === 'cocuyo' ? CH.cocuyo('saludando', cls, alt) : CH.ilus('personaje', id, { cls: 'personaje ' + cls, alt });
   // Cara del personaje (cabeza y hombros) para círculos y tarjetas pequeñas.
-  CH.cara = (id, cls = '', alt = '') => id !== 'cocuyo' && CH.hayImagen('cara', id) ? CH.ilus('cara', id, { cls: 'personaje ' + cls, alt }) : CH.personaje(id, cls, alt);
+  CH.cara = (id, cls = '', alt = '') => CH.hayImagen('cara', id) ? CH.ilus('cara', id, { cls: 'personaje ' + cls, alt }) : CH.personaje(id, cls, alt);
   CH.avatar = (id, cls = '', alt = '') => CH.ilus('avatar', id, { cls: 'avatar ' + cls, alt });
   CH.fondo = (id, cls = '') => CH.ilus('fondo', id, { cls });
   // Vista aérea de la zona, recortada de la ilustración del barrio; si falta, el fondo de la zona.
@@ -282,6 +344,7 @@
 
   /* ================= PINTAR Y RUTAS ================= */
   CH.$main = $main;
+  let turnoPintar = 0;
   CH.pintar = (html, o = {}) => {
     CH.callar(); cerrarDialogo(true);
     $main.className = o.clase || '';
@@ -289,7 +352,10 @@
     window.scrollTo(0, 0);
     const h = $main.querySelector('h1');
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
-    if (o.voz) setTimeout(() => CH.hablar(o.voz, o.alTerminarVoz), 320);
+    // 2.16.0 (AUD-04): la voz arranca apenas la pantalla se dibuja, igual que en las escenas (antes esperaba 320 ms fijos).
+    // Si en ese instante ya se cambió de pantalla, no habla.
+    const turno = ++turnoPintar;
+    if (o.voz) requestAnimationFrame(() => requestAnimationFrame(() => { if (turno === turnoPintar) CH.hablar(o.voz, o.alTerminarVoz); }));
   };
   CH.on = (sel, ev, fn, raiz = $main) => raiz.querySelectorAll(sel).forEach(el => el.addEventListener(ev, fn));
   CH.ir = h => { if (location.hash === h) ruta(); else location.hash = h; };

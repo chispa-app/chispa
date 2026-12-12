@@ -1,6 +1,6 @@
 /* chispa · service worker: guarda la app y sus ilustraciones para que abra sin internet. No envía nada a ningún lado. */
 'use strict';
-const VERSION = 'chispa-v2.15.1';
+const VERSION = 'chispa-v2.16.0';
 const VOZ = 'chispa-voz-1';
 importScripts('js/imagenes.js', 'js/audios.js');
 const NUCLEO = ['./', './index.html', './manifest.webmanifest', './css/chispa.min.css',
@@ -21,8 +21,8 @@ const guardarImagenes = () => caches.open(IMG).then(c => {
     return c.match(u, { ignoreSearch: true }).then(g => g || c.add(new Request(u, { cache: 'reload' }))).catch(() => {}).then(uno); };
   return Promise.all(Array.from({ length: 6 }, uno));
 });
-// 2.13.0: los efectos y la bienvenida se guardan al instalar (pesan poco); las voces de las escenas, la primera vez que suenan.
-const AUDIO_INICIAL = (self.AUDIOS || []).filter(a => /^efecto-|^bienvenida$|^eleccion$/.test(a)).map(a => './audio/' + a + '.mp3');
+// 2.16.0 (AUD-01): todas las voces se guardan al instalar (2,7 MB), así la primera vez que suena una frase ya está en el aparato.
+const AUDIO_INICIAL = (self.AUDIOS || []).map(a => './audio/' + a + '.mp3');
 const guardarAudio = () => caches.open(VOZ).then(c => Promise.all(AUDIO_INICIAL.map(u => c.match(u).then(g => g || c.add(u)).catch(() => {}))));
 self.addEventListener('install', ev => { ev.waitUntil(caches.open(VERSION).then(c => c.addAll(NUCLEO.map(u => new Request(u, { cache: 'reload' })))).then(guardarImagenes).then(guardarAudio).then(() => self.skipWaiting())); });
 self.addEventListener('activate', ev => { ev.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== VOZ && k !== IMG).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

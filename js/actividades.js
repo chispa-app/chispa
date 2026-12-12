@@ -302,7 +302,7 @@
     let k = 0;
     function una() {
       const c = cartas[k];
-      ctx.lienzo.innerHTML = `<div class="vm-zona"><div class="vm-carta" tabindex="0" role="group" aria-label="Afirmación ${k + 1} de ${cartas.length}"><span class="vm-n">${k + 1} / ${cartas.length}</span><p>${esc(T(c))}</p></div><p class="vm-guia" aria-hidden="true"><span>← Mito</span><span>Verdad →</span></p></div>`;
+      ctx.lienzo.innerHTML = `<div class="vm-zona"><div class="vm-carta" tabindex="0" role="group" aria-label="Afirmación ${k + 1} de ${cartas.length}">${cartas.length > 1 ? `<span class="vm-n">${k + 1} / ${cartas.length}</span>` : ''}<p>${esc(T(c))}</p></div><p class="vm-guia" aria-hidden="true"><span>← Mito</span><span>Verdad →</span></p></div>`;
       ctx.hoja.innerHTML = `<h2 class="hoja-titulo">¿Verdad o mito?</h2><div class="vm-botones"><button class="btn vm-mito" data-v="0">Mito</button><button class="btn vm-verdad" data-v="1">Verdad</button></div><div data-acciones class="acciones"></div>`;
       CH.hablar({ t: '¿Verdad o mito? ' + T(c) });
       const carta = ctx.lienzo.querySelector('.vm-carta');

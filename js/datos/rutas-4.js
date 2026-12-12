@@ -15,7 +15,7 @@ CH.RUTAS.colegio = [
         pasos: [
           { o: 'eca', n: '82 estaciones de reciclaje', si: 'El más pequeño.' },
           { o: 'trampa', n: '4.000 toneladas en la trampa del arroyo', si: 'Miles.' },
-          { o: 'persona', n: '77.000 recicladores en Colombia', si: 'Decenas de miles.' },
+          { o: 'recicladores', n: '77.000 recicladores en Colombia', si: 'Decenas de miles.' },
           { o: 'arbol', n: '200.000 árboles sembrados', si: '¡El más grande!' }
         ],
         cierre: { t: 'Ojo, detective: son números de cosas distintas. Estaciones, toneladas, personas y árboles no se comparan entre sí. Solo se comparan datos que miden lo mismo.' } },

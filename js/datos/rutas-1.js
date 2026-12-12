@@ -19,7 +19,7 @@ CH.RUTAS.casa = [
           { o: 'lata', n: 'Lata', x: 62, y: 14, si: 1, e: 'El metal se recicla una y otra vez.' },
           { o: 'frasco', n: 'Frasco de vidrio', x: 40, y: 48, si: 1, e: 'El vidrio limpio se recicla.' },
           { o: 'periodico', n: 'Periódico seco', x: 76, y: 56, si: 1, e: 'El papel seco se recicla.' },
-          { o: 'yogur', n: 'Vaso de yogur enjuagado', x: 18, y: 66, si: 1, e: 'Enjuagado y seco, sirve.' },
+          { o: 'yogurLimpio', n: 'Vaso de yogur enjuagado', x: 18, y: 66, si: 1, e: 'Enjuagado y seco, sirve.' },
           { o: 'banano', n: 'Cáscara de banano', x: 50, y: 78, si: 0, e: 'Es orgánica: va a la verde, no se recicla.' },
           { o: 'servilleta', n: 'Servilleta usada', x: 84, y: 30, si: 0, e: 'Sucia ya no se aprovecha.' }
         ],
@@ -28,7 +28,7 @@ CH.RUTAS.casa = [
           { o: 'lata', n: 'Lata', x: 62, y: 14, si: 1, e: 'El metal se recicla una y otra vez.' },
           { o: 'frasco', n: 'Frasco de vidrio', x: 40, y: 48, si: 1, e: 'El vidrio limpio se recicla.' },
           { o: 'periodico', n: 'Periódico seco', x: 76, y: 56, si: 1, e: 'El papel seco se recicla.' },
-          { o: 'yogur', n: 'Vaso de yogur enjuagado', x: 18, y: 66, si: 1, e: 'Enjuagado y seco, sirve.' },
+          { o: 'yogurLimpio', n: 'Vaso de yogur enjuagado', x: 18, y: 66, si: 1, e: 'Enjuagado y seco, sirve.' },
           { o: 'cuaderno', n: 'Cuaderno viejo', x: 86, y: 78, si: 1, e: 'El papel del cuaderno se recicla.' },
           { o: 'pizza', n: 'Caja de pizza con grasa', x: 50, y: 80, si: 0, e: 'La grasa daña el cartón: va a la negra.' },
           { o: 'paquete', n: 'Paquete de papas', x: 84, y: 30, si: 0, e: 'Los empaques metalizados no se aprovechan.' },
@@ -69,7 +69,7 @@ CH.RUTAS.casa = [
           { o: 'pizza', n: 'Caja de pizza con grasa', a: 'negra', si: 'La grasa daña el cartón.', casi: 'Mira bien la caja: ¿tiene comida pegada?' },
           { o: 'periodico', n: 'Periódico seco', a: 'blanca', si: 'El papel limpio y seco se recicla.', casi: 'Está limpio y seco. ¿Se puede usar otra vez?' },
           { o: 'paquete', n: 'Paquete de papas metalizado', a: 'negra', si: 'Los empaques metalizados van a la negra.', casi: 'Brilla como metal, pero es un empaque. ¿Se recicla?' },
-          { o: 'yogur', n: 'Vaso de yogur enjuagado', a: 'blanca', si: 'Enjuagado y seco, el plástico se aprovecha.', casi: 'Ya está limpio. ¿Qué pasa con el plástico limpio?' },
+          { o: 'yogurLimpio', n: 'Vaso de yogur enjuagado', a: 'blanca', si: 'Enjuagado y seco, el plástico se aprovecha.', casi: 'Ya está limpio. ¿Qué pasa con el plástico limpio?' },
           { o: 'hojas', n: 'Hojas secas del patio', a: 'verde', si: 'Las hojas son orgánicas.', casi: 'Viene de una planta. ¿Es orgánico?' },
           { o: 'pila', n: 'Pila usada', a: 'especial', si: 'Las pilas van a un punto de recolección, no a la basura.', casi: 'Las pilas son peligrosas en la basura común. ¿Van en alguna caneca?' },
           { o: 'servigrasa', n: 'Servilleta con grasa', a: 'negra', si: 'Con grasa, el papel ya no se recicla.', casi: 'Tiene grasa. ¿Se podrá reciclar?' },
@@ -88,7 +88,7 @@ CH.RUTAS.casa = [
   },
   {
     id: 'casa-3', titulo: 'Limpio y seco',
-    cromo: { t: 'Limpio y seco', o: 'yogur', dato: 'La bolsa blanca es para lo aprovechable, limpio y seco.', f: 'limpioseco' },
+    cromo: { t: 'Limpio y seco', o: 'yogurLimpio', dato: 'La bolsa blanca es para lo aprovechable, limpio y seco.', f: 'limpioseco' },
     pasos: [
       { tipo: 'escena', lineas: [
         { t: 'Este frasco tiene salsa. ¿Lo echo así a la blanca?', quien: 'familia' },
@@ -155,13 +155,13 @@ CH.RUTAS.cuadra = [
       { tipo: 'ordena', pide: { t: 'Ordena el viaje de una botella bien separada.' },
         pasos: [
           { o: 'casa', n: 'En casa va a la bolsa blanca', si: 'Todo empieza en tu casa.' },
-          { o: 'reciclador', n: 'Una recicladora la recoge', si: 'Rosa pasa por la cuadra.' },
+          { o: 'recicladora', n: 'Una recicladora la recoge', si: 'Rosa pasa por la cuadra.' },
           { o: 'eca', n: 'En la estación la clasifican', si: 'Allí se junta con otras botellas.' },
           { o: 'fabrica', n: 'La fábrica la vuelve algo nuevo', si: '¡Otra vida para la botella!' }
         ],
         xpasos: [
           { o: 'casa', n: 'En casa la enjuagan y va a la blanca', si: 'Limpia y seca.' },
-          { o: 'reciclador', n: 'Una recicladora la recoge', si: 'Rosa pasa por la cuadra.' },
+          { o: 'recicladora', n: 'Una recicladora la recoge', si: 'Rosa pasa por la cuadra.' },
           { o: 'eca', n: 'En la estación la separan y la pesan', si: 'Se clasifica por material.' },
           { o: 'saco', n: 'Se vende por kilos a quien la transforma', si: 'Así la recicladora gana su sustento.' },
           { o: 'fabrica', n: 'La fábrica la vuelve algo nuevo', si: '¡Otra vida!' }
@@ -214,12 +214,12 @@ CH.RUTAS.cuadra = [
         { t: 'Cada material va a su saco. ¿Me ayudas?' }
       ] },
       { tipo: 'arrastra', xcosas: [
-        { o: 'botella', n: 'Botella de champú enjuagada', a: 'plastico', si: 'Al saco del plástico.', casi: 'No es de gaseosa, pero es plástico duro.' },
+        { o: 'champu', n: 'Botella de champú enjuagada', a: 'plastico', si: 'Al saco del plástico.', casi: 'No es de gaseosa, pero es plástico duro.' },
         { o: 'tapa', n: 'Tapa de la botella', a: 'plastico', si: 'Al saco del plástico: también se aprovecha.', casi: 'Es pequeña, pero es plástico duro.' },
-        { o: 'cuaderno', n: 'Cuaderno viejo, sin el espiral', a: 'papel', si: 'Al saco del papel. El espiral va aparte.', casi: 'Ya le quitaron el metal. ¿Qué queda?' },
-        { o: 'frasco', n: 'Frasco de mermelada sin la tapa', a: 'vidrio', si: 'Al saco del vidrio.', casi: 'Es duro, transparente y no se dobla.' },
-        { o: 'lata', n: 'Lata de atún enjuagada', a: 'metal', si: 'Al saco del metal.', casi: 'Suena a metal cuando la golpeas.' },
-        { o: 'bolsa', n: 'Bolsa de leche enjuagada', a: 'plastico', si: 'Al saco del plástico, limpia y seca.', casi: 'Es blanda, pero es plástico.' }], etiqueta: 'Clasifica', pide: { t: 'Ayuda a Rosa: cada cosa a su saco.' }, pregunta: '¿A qué saco va?',
+        { o: 'cuadernoCosido', n: 'Cuaderno viejo, sin el espiral', a: 'papel', si: 'Al saco del papel. El espiral va aparte.', casi: 'Ya le quitaron el metal. ¿Qué queda?' },
+        { o: 'frascoAbierto', n: 'Frasco de mermelada sin la tapa', a: 'vidrio', si: 'Al saco del vidrio.', casi: 'Es duro, transparente y no se dobla.' },
+        { o: 'lataAtun', n: 'Lata de atún enjuagada', a: 'metal', si: 'Al saco del metal.', casi: 'Suena a metal cuando la golpeas.' },
+        { o: 'bolsaLeche', n: 'Bolsa de leche enjuagada', a: 'plastico', si: 'Al saco del plástico, limpia y seca.', casi: 'Es blanda, pero es plástico.' }], etiqueta: 'Clasifica', pide: { t: 'Ayuda a Rosa: cada cosa a su saco.' }, pregunta: '¿A qué saco va?',
         destinos: [{ id: 'plastico', n: 'Plástico', o: 'botella' }, { id: 'papel', n: 'Papel y cartón', o: 'periodico' }, { id: 'vidrio', n: 'Vidrio', o: 'vidrio' }, { id: 'metal', n: 'Metal', o: 'lata' }],
         cosas: [
           { o: 'botella', n: 'Botella de gaseosa', a: 'plastico', si: 'Al saco del plástico.', casi: 'Es transparente, pero no es vidrio: se dobla.' },
@@ -260,14 +260,14 @@ CH.RUTAS.cuadra = [
           { o: 'botella', n: 'Botella de agua que se bota después de usarla', a: 'reducir', si: 'Un termo se llena muchas veces y no se bota.', casi: '¿Y si no la compramos? ¿Qué usarías en vez de ella?' },
           { o: 'frasco', n: 'Frasco de salsa vacío y limpio', a: 'reutilizar', si: 'Sirve de portalápices o para guardar semillas.', casi: 'Está sano y limpio. ¿Para qué más podría servir?' },
           { o: 'camiseta', n: 'Camiseta con un huequito', a: 'reparar', si: 'Un parche y queda lista para muchos años más.', casi: 'Solo tiene un hueco. ¿Se puede arreglar?' },
-          { o: 'bolsa', n: 'Bolsa plástica para una sola compra', a: 'reducir', si: 'Una bolsa de tela sirve para cientos de compras.', casi: '¿Qué llevarías a la tienda para no pedir bolsa?' }
+          { o: 'bolsaCompra', n: 'Bolsa plástica para una sola compra', a: 'reducir', si: 'Una bolsa de tela sirve para cientos de compras.', casi: '¿Qué llevarías a la tienda para no pedir bolsa?' }
         ],
         xcosas: [
           { o: 'botella', n: 'Botella de agua que se bota después de usarla', a: 'reducir', si: 'Un termo se llena muchas veces y no se bota.', casi: '¿Y si no la compramos? ¿Qué usarías en vez de ella?' },
           { o: 'frasco', n: 'Frasco de salsa vacío y limpio', a: 'reutilizar', si: 'Sirve de portalápices o para guardar semillas.', casi: 'Está sano y limpio. ¿Para qué más podría servir?' },
           { o: 'camiseta', n: 'Camiseta con un huequito', a: 'reparar', si: 'Un parche y queda lista para muchos años más.', casi: 'Solo tiene un hueco. ¿Se puede arreglar?' },
           { o: 'icopor', n: 'Almuerzo en un plato de icopor todos los días', a: 'reducir', si: 'Una lonchera se lava y se usa todo el año.', casi: 'Se repite todos los días. ¿Cómo evitar ese icopor?' },
-          { o: 'herramientas', n: 'Silla con una pata floja', a: 'reparar', si: 'Con un tornillo vuelve a quedar firme.', casi: 'Está casi buena. ¿Qué necesita?' }
+          { o: 'silla', n: 'Silla con una pata floja', a: 'reparar', si: 'Con un tornillo vuelve a quedar firme.', casi: 'Está casi buena. ¿Qué necesita?' }
         ] },
       { tipo: 'mision', t: 'Con un adulto, entreguen lo que separaron a un reciclador de oficio o averigüen qué día pasa por su cuadra.', x: 'Con un adulto, averigüen qué día pasa el reciclaje por su cuadra y entreguen la bolsa blanca ese día, limpia y seca.' }
     ]

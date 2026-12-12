@@ -28,14 +28,14 @@
     { o: 'huevo', n: 'Cáscaras de huevo', a: 'verde', d: 2, si: 'También son orgánicas.', casi: 'Vienen de la cocina, de un alimento.' },
     { o: 'hojas', n: 'Hojas secas del patio', a: 'verde', d: 2, si: 'Las hojas son orgánicas.', casi: 'Vienen de una planta.' },
     { o: 'tapa', n: 'Tapa plástica', a: 'blanca', d: 2, si: 'Las tapas también se aprovechan.', casi: 'Es plástico limpio.' },
-    { o: 'yogur', n: 'Vaso de yogur enjuagado', a: 'blanca', d: 2, si: 'Enjuagado y seco, se aprovecha.', casi: 'Ya está limpio.' },
+    { o: 'yogurLimpio', n: 'Vaso de yogur enjuagado', a: 'blanca', d: 2, si: 'Enjuagado y seco, se aprovecha.', casi: 'Ya está limpio.' },
     { o: 'pizza', n: 'Caja de pizza con grasa', a: 'negra', d: 3, si: 'La grasa daña el cartón: ya no se recicla.', casi: 'Mira la grasa pegada. El cartón no se puede lavar.' },
     { o: 'servigrasa', n: 'Servilleta con grasa', a: 'negra', d: 3, si: 'Con grasa, el papel ya no se recicla.', casi: 'Tiene grasa.' },
     { o: 'paquete', n: 'Paquete de papas metalizado', a: 'negra', d: 3, si: 'Los empaques metalizados van a la negra.', casi: 'Brilla como metal, pero es un empaque.' },
     { o: 'frasco', n: 'Frasco con salsa', a: 'blanca', d: 3, sucio: true, limpio: 'Frasco enjuagado', si: 'Enjuagado, el vidrio se aprovecha.' },
-    { o: 'yogur', n: 'Vaso de yogur con restos', a: 'blanca', d: 3, sucio: true, limpio: 'Vaso de yogur enjuagado', si: 'Limpio y seco, va a la blanca.' },
+    { o: 'yogur', oLimpio: 'yogurLimpio', n: 'Vaso de yogur con restos', a: 'blanca', d: 3, sucio: true, limpio: 'Vaso de yogur enjuagado', si: 'Limpio y seco, va a la blanca.' },
     { o: 'botella', n: 'Botella con jugo', a: 'blanca', d: 3, sucio: true, limpio: 'Botella vacía y enjuagada', si: 'Vacía y enjuagada, se aprovecha.' },
-    { o: 'lata', n: 'Lata de atún', a: 'blanca', d: 3, sucio: true, limpio: 'Lata de atún enjuagada', si: 'Enjuagada, la lata se recicla.' },
+    { o: 'lataAtun', n: 'Lata de atún', a: 'blanca', d: 3, sucio: true, limpio: 'Lata de atún enjuagada', si: 'Enjuagada, la lata se recicla.' },
     { o: 'pila', n: 'Pila usada', a: 'especial', d: 4, si: 'Las pilas van a un punto de recolección, no a la basura.', casi: 'Las pilas son peligrosas en la basura común.' },
     { o: 'medicina', n: 'Pastillas vencidas', a: 'especial', d: 4, si: 'Un adulto las lleva a un punto de recolección; hay en algunas droguerías.', casi: 'Las medicinas vencidas no van a ninguna caneca.' },
     { o: 'ahorrador', n: 'Bombillo ahorrador dañado', a: 'especial', d: 4, si: 'Tiene materiales peligrosos: va a un punto de recolección.', casi: 'Este bombillo tiene materiales peligrosos.' },
@@ -91,7 +91,7 @@
       function tarjeta(c) {
         const nombre = c.sucio && c.lavado ? c.limpio : c.n;
         return `<div class="banda-obj ${c.sucio && !c.lavado ? 'es-sucio' : ''}" id="banda-obj" role="img" aria-label="${esc(nombre)}${c.sucio && !c.lavado ? ', sucio' : ''}" style="touch-action:none">
-          <span class="banda-ico">${CH.ilus('objeto', c.o)}${c.sucio && !c.lavado ? `<span class="mancha">${CH.objeto('sucio')}</span>` : ''}</span><span class="banda-n">${esc(nombre)}</span></div>`;
+          <span class="banda-ico">${CH.ilus('objeto', c.sucio && c.lavado && c.oLimpio ? c.oLimpio : c.o)}${c.sucio && !c.lavado ? `<span class="mancha">${CH.objeto('sucio')}</span>` : ''}</span><span class="banda-n">${esc(nombre)}</span></div>`;
       }
       function mostrar(entrada = true) {
         const c = cosas[k];

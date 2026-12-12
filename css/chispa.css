@@ -702,8 +702,9 @@ figcaption { font-size: var(--f-mini); color: var(--carbon-suave); }
 .libro.abierto .libro-hoja.h1 { transform: rotateY(-160deg); transition-delay: .14s; }
 .libro.abierto .libro-hoja.h2 { transform: rotateY(-150deg); transition-delay: .26s; }
 .album-portada > .btn { width: min(74vw, 290px); }
-.aviso-nuevo { align-items: center; min-height: 36px; font-weight: 500; }
-.aviso-nuevo b { color: var(--ambar); font-family: var(--titulo); font-size: 18px; }
+/* 2.16.0 (CRO-02): el aviso de cromos nuevos tenía el mismo nombre que el aviso de actualización y heredaba su tarjeta fija. Ahora es una pastilla pequeña bajo el libro. */
+.album-nuevos { display: inline-flex; align-items: center; gap: var(--e2); margin: -8px 0 0; min-height: 34px; padding: 4px var(--e4) 4px 4px; border-radius: var(--r-full); background: var(--blanco); border: var(--borde); box-shadow: var(--sombra-dura-s); color: var(--carbon); font-size: var(--f-nota); font-weight: 600; }
+.album-nuevos b { display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border-radius: var(--r-full); background: var(--ambar); border: 2px solid var(--carbon); font-family: var(--titulo); font-size: 15px; line-height: 1; }
 .secciones { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e3); }
 .seccion { position: relative; display: flex; flex-direction: column; height: 100%; border-radius: var(--r-m); border: var(--borde); background: var(--blanco); box-shadow: var(--sombra-dura-s); overflow: hidden; text-decoration: none; color: var(--carbon); transition: transform .1s ease, box-shadow .1s ease; }
 .seccion:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--carbon); }
@@ -1529,6 +1530,22 @@ html[data-movimiento="menos"] .sobre, html[data-movimiento="menos"] .cromo-t.sal
 @media (prefers-reduced-motion: reduce) { .coc-dice { animation: coc-dice-quieto 6s step-end both .5s; } }
 html[data-movimiento="menos"] .coc-dice { animation: coc-dice-quieto 6s step-end both .5s; }
 @keyframes coc-dice-quieto { 0%, 99% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
-.coc-dice.abajo { bottom: auto; top: 98%; }
-.coc-dice.abajo::after { top: auto; bottom: 100%; translate: -50% 50%; border: 0; border-left: var(--borde); border-top: var(--borde); }
+/* 2.16.0 (VIS-04): cuando Cocuyo está arriba del mapa, el globo ya no baja sobre las etiquetas de Casa y Cuadra: sale a su derecha. */
+.coc-dice.abajo { bottom: auto; top: 50%; left: 100%; translate: 4px -50%; max-width: min(140px, 36vw); text-align: left; }
+.coc-dice.abajo::after { top: 50%; left: 0; translate: -50% -50%; border: 0; border-left: var(--borde); border-bottom: var(--borde); }
 .coc-mapa-pos:has(.coc-dice) { z-index: 6; }
+/* 2.16.0 (VIS-01): en las escenas el globo y la etiqueta del nombre caían sobre la cara. Cada vecino se corre a la izquierda
+   lo justo para que su cara (ojos, nariz y boca) termine antes de donde empieza el globo. Se mide en % de su propio ancho. */
+.actor-cuerpo img.actor-fig[src*="personaje-lina."] { transform: translateX(-28%); }
+.actor-cuerpo img.actor-fig[src*="personaje-tomas."] { transform: translateX(-17%); }
+.actor-cuerpo img.actor-fig[src*="personaje-familia."], .actor-cuerpo img.actor-fig[src*="personaje-don-abel."] { transform: translateX(-13%); }
+.actor-cuerpo img.actor-fig[src*="personaje-rosa."] { transform: translateX(-8%); }
+.actor-cuerpo img.actor-fig[src*="personaje-julian."] { transform: translateX(-11%); }
+.actor-cuerpo img.actor-fig[src*="personaje-vale."], .actor-cuerpo img.actor-fig[src*="personaje-seno-ines."] { transform: translateX(-4%); }
+/* 2.16.0 (VIS-05): la flecha «hay más abajo» quedaba encima del texto de una opción. Ahora va sobre una franja que
+   desvanece la lista hacia el color de la hoja, así el texto se pierde suavemente debajo y nunca queda tapado a medias. */
+.ep-hoja::after { align-self: stretch; width: auto; flex-basis: 56px; height: 56px; margin-top: calc(-1 * var(--e3) - 56px); margin-left: calc(-1 * var(--lado)); margin-right: calc(-1 * var(--lado-d)); border: 0; border-radius: 0; box-shadow: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Ccircle cx='22' cy='22' r='19' fill='%23FFB627' stroke='%232B211D' stroke-width='2'/%3E%3Cpath d='M15 19l7 7 7-7' fill='none' stroke='%232B211D' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center 14px / 40px 40px no-repeat, linear-gradient(rgba(255,250,242,0), var(--papel) 55%); }
+/* 2.16.0 (CRO-05): en la hoja de stickers el nombre completo cabe en hasta 3 líneas; en papel no hay cómo ver el resto. */
+.hoja-stickers .cromo-t.mini .cromo-nombre { -webkit-line-clamp: 3; line-clamp: 3; }
+@media print { .hoja-stickers .cromo-t.mini .cromo-nombre { font-size: 9pt; line-height: 1.1; } }

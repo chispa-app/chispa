@@ -12,9 +12,9 @@ CH.RUTAS.techos = [
       ] },
       { tipo: 'ordena', xpasos: [
         { o: 'represa', n: 'El agua del embalse cae y mueve una turbina', si: 'Así se hace la mayor parte de la energía en Colombia.' },
-        { o: 'cable', n: 'Las torres de alta tensión la llevan lejos', si: 'Viaja cientos de kilómetros.' },
+        { o: 'torre', n: 'Las torres de alta tensión la llevan lejos', si: 'Viaja cientos de kilómetros.' },
         { o: 'poste', n: 'Un transformador baja la tensión para las casas', si: 'Por eso hay aparatos en los postes.' },
-        { o: 'casa', n: 'El contador mide cuánta se usa', si: 'Y eso es lo que se paga en el recibo.' },
+        { o: 'contador', n: 'El contador mide cuánta se usa', si: 'Y eso es lo que se paga en el recibo.' },
         { o: 'bombillo', n: 'Se prende el bombillo', si: '¡Luz!' }], pide: { t: 'Ordena el camino de la energía hasta tu bombillo.' },
         pasos: [
           { o: 'represa', n: 'El agua de un río mueve una turbina', si: 'Así se hace mucha de la energía en Colombia.' },
@@ -128,8 +128,8 @@ CH.RUTAS.parque = [
       { tipo: 'une', quien: 'don-abel', pide: { t: 'Une cada parte del árbol con lo que le da al barrio.', x: 'Une cada parte del árbol con lo que le da al barrio. Después piensa: ¿qué se pierde si cortan el árbol?' },
         pares: [
           { a: { o: 'arbol', n: 'La copa' }, b: { o: 'banca', n: 'Sombra fresca' }, e: 'La copa tapa el sol.' },
-          { a: { o: 'mangoFruta', n: 'Las ramas del mango' }, b: { o: 'mangoFruta', n: 'Fruta' }, e: '¡Mangos para el barrio!' },
-          { a: { o: 'nido', n: 'Las ramas' }, b: { o: 'pajaro', n: 'Casa para las aves' }, e: 'Allí hacen sus nidos.' },
+          { a: { o: 'mangoArbol', n: 'Las ramas del mango' }, b: { o: 'mangoFruta', n: 'Fruta' }, e: '¡Mangos para el barrio!' },
+          { a: { o: 'ramas', n: 'Las ramas' }, b: { o: 'pajaro', n: 'Casa para las aves' }, e: 'Allí hacen sus nidos.' },
           { a: { o: 'raices', n: 'Las raíces' }, b: { o: 'gota', n: 'Agua que entra al suelo' }, e: 'Ayudan a que la lluvia entre a la tierra.' }
         ] },
       { tipo: 'dato', pide: { t: '¿Qué parte de Barranquilla está cubierta por copas de árboles?' }, ops: ['2 %', '22 %', '72 %'], r: 1,
