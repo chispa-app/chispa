@@ -287,7 +287,7 @@
     if (!cromoNuevo) CH.sonido('cromo');
     if (completa && nuevo) momento(fin ? 'fin' : plazaNueva ? 'mitad' : 'zona', zona, titulo);
     if (!cromoNuevo) setTimeout(() => CH.chispas(CH.$main.querySelector('.cierre-cromo .cromo-t') || CH.$main.querySelector('.coc-cierre'), 24), CH.menosMovimiento() ? 0 : 1300);
-    CH.on('[data-voltear]', 'click', ev => { ev.currentTarget.classList.toggle('volteado'); if (cromo) CH.hablar({ t: cromo.dato }); });
+    CH.on('[data-voltear]', 'click', ev => { if (cromo) CH.verCromo(cromo, ev.currentTarget); });
     // Fase A (2.15.0): el cromo nuevo llega en un sobre del color de la zona. Se rasga, el cromo sale de espaldas y se voltea solo.
     CH.on('[data-sobre]', 'click', ev => {
       const sobre = ev.currentTarget, caja = sobre.parentNode, c = caja.querySelector('.cromo-t'), quieto = CH.menosMovimiento();
@@ -326,6 +326,99 @@
       <span class="cromo-dorso" style="--c:${color}"><span>${esc(c.dato)}</span>${c.f && CH.F[c.f] ? `<small>Fuente: ${esc(CH.F[c.f].nombre)}</small>` : ''}</span>`;
   }
   CH.cromoHTML = cromoHTML;
+
+  /* ================= VISOR DE CROMO (2.17.0) ================= */
+  // Al tocar un cromo sube al centro, grande, sobre un velo. Un toque o un deslizamiento de lado lo voltea
+  // (el dato se lee a 17 px y con voz); deslizarlo hacia arriba, el velo, Cerrar o Escape lo devuelven a su lugar.
+  // Un solo componente para el álbum, los sellos del reto y el cierre del episodio.
+  CH.verCromo = (c, origen, op = {}) => {
+    if (!c || document.querySelector('.visor-cromo')) return;
+    const quieto = CH.menosMovimiento(), antes = document.activeElement;
+    const v = document.createElement('div'); v.className = 'visor-cromo';
+    v.innerHTML = `<div class="visor-fondo" data-cerrar></div>
+      <div class="visor-caja" role="dialog" aria-modal="true" aria-label="Cromo: ${esc(c.t)}">
+        <button class="btn-redondo visor-cerrar" data-cerrar aria-label="Guardar el cromo y cerrar">${I.cerrar}</button>
+        <div class="visor-vuelo"><button class="cromo-t visor-carta ${c.tipo}">${cromoHTML(c)}</button></div>
+        <p class="visor-pista" aria-hidden="true">Toca para voltear · desliza hacia arriba para guardarlo</p>
+        <p class="solo-lector" aria-live="polite"></p>
+      </div>`;
+    const dorso = v.querySelector('.cromo-dorso');
+    if (dorso) dorso.insertAdjacentHTML('afterbegin', `<b class="dorso-t">${esc(c.t)}</b>`);
+    document.body.appendChild(v);
+    const vuelo = v.querySelector('.visor-vuelo'), carta = v.querySelector('.visor-carta'), vivo = v.querySelector('[aria-live]');
+    const etiqueta = () => carta.setAttribute('aria-label', carta.classList.contains('volteado')
+      ? `${c.t}. ${c.dato} Toca para ver el frente.` : `Cromo: ${c.t}. Toca para darle la vuelta y leer su dato.`);
+    etiqueta();
+    // Vuelo desde la casilla de origen (FLIP).
+    const desde = () => {
+      if (!origen || !document.body.contains(origen)) return null;
+      const a = origen.getBoundingClientRect(), b = vuelo.getBoundingClientRect();
+      if (!a.width || !b.width) return null;
+      return `translate(${a.left + a.width / 2 - (b.left + b.width / 2)}px, ${a.top + a.height / 2 - (b.top + b.height / 2)}px) scale(${a.width / b.width})`;
+    };
+    if (origen) origen.classList.add('en-visor');
+    if (!quieto) {
+      const t = desde();
+      if (t) { vuelo.style.transform = t; vuelo.getBoundingClientRect(); }
+      v.classList.add('entra'); vuelo.style.transition = 'transform .42s cubic-bezier(.2,1.1,.35,1)'; vuelo.style.transform = '';
+    }
+    CH.sonido('toque');
+    carta.focus({ preventScroll: true });
+    let dijo = false;
+    const voltear = () => {
+      carta.classList.toggle('volteado'); etiqueta(); CH.sonido('toque');
+      if (carta.classList.contains('volteado')) { vivo.textContent = c.dato; CH.hablar({ t: c.t + '. ' + c.dato }); dijo = true; }
+      else { vivo.textContent = ''; if (dijo) CH.callar(); }
+    };
+    let cerrando = false;
+    const cerrar = rapido => {
+      if (cerrando) return; cerrando = true; CH.callar();
+      window.removeEventListener('hashchange', alNavegar);
+      const fin = () => {
+        v.remove();
+        if (origen) {
+          origen.classList.remove('en-visor');
+          if (op.nuevo && !rapido) { origen.classList.remove('recien-pegado'); origen.getBoundingClientRect(); origen.classList.add('recien-pegado'); CH.sonido('cromo'); }
+          if (!rapido && document.body.contains(origen)) origen.focus({ preventScroll: true });
+        } else if (!rapido && antes && document.body.contains(antes)) antes.focus({ preventScroll: true });
+        if (op.alCerrar) op.alCerrar();
+      };
+      const t = !rapido && !quieto && desde();
+      if (!t) return fin();
+      v.classList.add('sale'); vuelo.style.transition = 'transform .38s cubic-bezier(.5,0,.3,1)'; vuelo.style.transform = t;
+      setTimeout(fin, 380);
+    };
+    const alNavegar = () => cerrar(true);
+    window.addEventListener('hashchange', alNavegar);
+    v.querySelectorAll('[data-cerrar]').forEach(b => b.addEventListener('click', () => cerrar()));
+    // Gestos: toque = voltear; de lado = voltear; hacia arriba = guardar.
+    let x0 = 0, y0 = 0, arrastra = false, movio = false, ignorar = false;
+    vuelo.addEventListener('pointerdown', ev => { if (cerrando) return; x0 = ev.clientX; y0 = ev.clientY; arrastra = true; movio = false; vuelo.style.transition = 'none'; try { vuelo.setPointerCapture(ev.pointerId); } catch (e) { } });
+    vuelo.addEventListener('pointermove', ev => {
+      if (!arrastra) return; const dx = ev.clientX - x0, dy = ev.clientY - y0;
+      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) movio = true;
+      if (!movio || quieto) return;
+      vuelo.style.transform = Math.abs(dy) > Math.abs(dx) ? `translateY(${Math.min(dy, 0) + Math.max(dy, 0) * .25}px)` : `translateX(${dx * .35}px) rotate(${dx * .03}deg)`;
+    });
+    const suelta = ev => {
+      if (!arrastra) return; arrastra = false; const dx = ev.clientX - x0, dy = ev.clientY - y0;
+      vuelo.style.transition = 'transform .25s ease'; vuelo.style.transform = '';
+      if (!movio) return;
+      ignorar = true; setTimeout(() => { ignorar = false; }, 400);
+      if (dy < -70 && Math.abs(dy) > Math.abs(dx)) cerrar();
+      else if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) voltear();
+    };
+    vuelo.addEventListener('pointerup', suelta);
+    vuelo.addEventListener('pointercancel', () => { arrastra = false; vuelo.style.transition = 'transform .25s ease'; vuelo.style.transform = ''; });
+    // El clic se escucha en el contenedor: con el puntero capturado, el navegador se lo entrega a él y no a la carta.
+    vuelo.addEventListener('click', () => { if (ignorar || cerrando) return; voltear(); });
+    v.addEventListener('keydown', ev => {
+      if (ev.key === 'Escape' || ev.key === 'ArrowUp') { ev.preventDefault(); cerrar(); }
+      else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') { ev.preventDefault(); voltear(); }
+      else if (ev.key === 'Tab') { const l = [v.querySelector('.visor-cerrar'), carta]; const i = l.indexOf(document.activeElement); ev.preventDefault(); l[(i + (ev.shiftKey ? l.length - 1 : 1)) % l.length].focus(); }
+    });
+    return v;
+  };
   // El álbum es un libro: portada → índice de 9 secciones → página de cada sección.
   const GRUPOS = () => [...CH.ZONAS.map(z => ({ id: z.id, n: z.nombre, tema: z.tema, c: z.color, t: z.tinta })), { id: 'reto', n: 'Reto', tema: 'Reto de 14 días', c: '#3A2E3F', t: '#FFFFFF' }];
   const tiene = id => CH.E.cromos.includes(id);
@@ -423,17 +516,17 @@
         <ul class="cromos">${lista.map(c => {
           const num = sellos ? 'Día ' + (lista.indexOf(c) + 1) : todos.indexOf(c) + 1;
           return tiene(c.id)
-            ? `<li><button class="cromo-t mini ${c.tipo} ${nuevos.includes(c.id) ? 'es-nuevo' : ''}" data-cromo="${c.id}" aria-label="Cromo ${num}: ${esc(c.t)}. Toca para ver el dato.">${cromoHTML(c)}</button></li>`
+            ? `<li><button class="cromo-t mini ${c.tipo} ${nuevos.includes(c.id) ? 'es-nuevo' : ''}" data-cromo="${c.id}" aria-haspopup="dialog" aria-label="Cromo ${num}: ${esc(c.t)}. Toca para verlo grande.">${cromoHTML(c)}</button></li>`
             : `<li><span class="cromo-vacio" role="img" aria-label="Cromo ${num}, sin ganar"><b>${num}</b></span></li>`;
         }).join('')}</ul>
       </div>
       <div class="album-progreso ${ok === lista.length ? 'completa' : ''}" aria-hidden="true"><span class="ap-barra"><i style="width:${Math.round(ok / lista.length * 100)}%"></i></span><b>${ok === lista.length ? '¡Página dorada!' : `${ok} de ${lista.length}`}</b></div>
-      <p class="t-nota centrado">${ok ? 'Toca un cromo para darle la vuelta y leer su dato.' : 'Juega los episodios para ganar estos cromos.'}</p>
+      <p class="t-nota centrado">${ok ? 'Toca un cromo para verlo grande y leer su dato.' : 'Juega los episodios para ganar estos cromos.'}</p>
       <nav class="album-pasar" aria-label="Otras secciones"><a class="btn btn-borde btn-chico" href="#album/${ant.id}">${I.atras}<span>${esc(ant.n)}</span></a><a class="btn btn-borde btn-chico" href="#album/${sig.id}"><span>${esc(sig.n)}</span>${I.flecha}</a></nav>
     </div>${nav('album')}`, { voz: { t: `${g.n}. ${ok} de ${lista.length} cromos.` } });
     // Los cromos nuevos de esta sección ya se vieron: se pegan con una animación.
     if (nuevos.length) { CH.E.nuevos = CH.E.nuevos.filter(id => !nuevos.includes(id)); CH.guardar(); CH.sonido('cromo'); }
-    CH.on('[data-cromo]', 'click', ev => { const c = todos.find(x => x.id === ev.currentTarget.dataset.cromo); ev.currentTarget.classList.toggle('volteado'); CH.hablar({ t: c.t + '. ' + c.dato }); });
+    CH.on('[data-cromo]', 'click', ev => { const el = ev.currentTarget; CH.verCromo(todos.find(x => x.id === el.dataset.cromo), el, { nuevo: el.classList.contains('es-nuevo') }); });
   }
 
   /* ================= RETO DE 14 DÍAS ================= */

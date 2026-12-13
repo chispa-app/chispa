@@ -124,7 +124,9 @@
     if (p.tipo !== 'escena' || !p.lineas) return;
     p.lineas.forEach((l, li) => { const o = typeof l === 'string' ? (p.lineas[li] = { t: l }) : l; if (!o.v) o.v = `esc-${e.id}-${pi}-${li}`; });
   }));
-  const idVoz = l => { if (!l || !l.v) return null; return /\{[^}]*\|[^}]*\}/.test(l.t || '') ? l.v + (CH.esInventora && CH.esInventora() ? '-f' : '-m') : l.v; };
+  // 2.17.0 (AUD-03): las frases sin id (charlas, minijuegos, cromos) buscan su grabación por el texto que se va a decir.
+  const vozPorTexto = l => { const m = CH.VOZ_TEXTO; return m ? m[String(CH.texto(l)).replace(/\s+/g, ' ').trim()] || null : null; };
+  const idVoz = l => { if (!l) return null; if (!l.v) return vozPorTexto(l); return /\{[^}]*\|[^}]*\}/.test(l.t || '') ? l.v + (CH.esInventora && CH.esInventora() ? '-f' : '-m') : l.v; };
   let audio = null, ultima = null, vozElegida = null;
   // 2.16.0 (AUD-01 y AUD-02): las voces y los efectos se decodifican antes de sonar y se tocan con Web Audio, que arranca
   // sin la espera de un reproductor <audio> nuevo. Si algo falla (sin Web Audio, sin toque previo, voz lenta), sigue el camino de antes.
@@ -231,6 +233,8 @@
   CH.precargarEpisodio = ep => {
     const urls = [];
     ep.pasos.forEach(p => [].concat(p.lineas || [], p.xlineas || []).forEach(l => { const id = idVoz(typeof l === 'string' ? null : l); if (id && GRABADAS.has(id)) urls.push('audio/' + id + '.mp3'); }));
+    // Charlas: lo que dice el personaje y sus respuestas.
+    ep.pasos.forEach(p => [].concat(p.nodos || [], p.xnodos || []).forEach(nd => [nd.dice].concat((nd.ops || []).map(o => o.r)).forEach(l => { const id = l && idVoz(l); if (id && GRABADAS.has(id)) urls.push('audio/' + id + '.mp3'); })));
     CH.precargar(urls);
   };
 

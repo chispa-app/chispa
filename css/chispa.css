@@ -1549,3 +1549,51 @@ html[data-movimiento="menos"] .coc-dice { animation: coc-dice-quieto 6s step-end
 /* 2.16.0 (CRO-05): en la hoja de stickers el nombre completo cabe en hasta 3 líneas; en papel no hay cómo ver el resto. */
 .hoja-stickers .cromo-t.mini .cromo-nombre { -webkit-line-clamp: 3; line-clamp: 3; }
 @media print { .hoja-stickers .cromo-t.mini .cromo-nombre { font-size: 9pt; line-height: 1.1; } }
+
+/* ===== 2.17.0 · Visor de cromo (CRO-01) ===== */
+.visor-cromo { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; overflow: hidden; }
+.visor-fondo { position: absolute; inset: 0; background: rgba(26,20,30,.82); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.visor-cromo.entra .visor-fondo { animation: visor-velo .3s ease both; }
+.visor-cromo.sale .visor-fondo { animation: visor-velo .38s ease reverse both; }
+.visor-cromo.sale .visor-pista, .visor-cromo.sale .visor-cerrar { opacity: 0; transition: opacity .2s; }
+@keyframes visor-velo { from { opacity: 0; } to { opacity: 1; } }
+.visor-caja { position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--e5); padding: var(--e5); pointer-events: none; }
+.visor-caja > * { pointer-events: auto; }
+.visor-cerrar { position: fixed; top: calc(var(--e4) + env(safe-area-inset-top, 0px)); right: var(--e4); z-index: 2; }
+.visor-vuelo { --w: min(76vw, 320px, calc((100dvh - 210px) * 5 / 7)); touch-action: none; -webkit-user-select: none; user-select: none; will-change: transform; }
+.visor-carta.cromo-t { display: block; width: var(--w); height: calc(var(--w) * 7 / 5); transform: none; cursor: pointer; }
+.visor-carta.cromo-t:focus-visible { outline: 4px solid var(--luz); outline-offset: 6px; border-radius: 22px; }
+.visor-carta .cromo-cara, .visor-carta .cromo-dorso { transition-duration: .55s; }
+.visor-carta .cromo-cara.cr { padding: 9px; border-radius: 24px; }
+.visor-carta .cr-in { border-radius: 16px; }
+.visor-carta .cr-pie { padding: 10px 14px 12px; }
+.visor-carta .cr-pie .cromo-nombre { font-size: clamp(18px, calc(var(--w) * .07), 22px); }
+.visor-carta .cr-zona { font-size: 13px; top: 9px; left: 9px; }
+.visor-carta .cr-num { width: 52px; height: 52px; top: 7px; right: 7px; }
+.visor-carta .cr-num b { font-size: 19px; }
+/* Dorso legible: título, dato a 17 px y fuente. */
+.visor-carta .cromo-dorso { border-radius: 24px; border: 3px solid var(--carbon); justify-content: flex-start; gap: var(--e3); padding: 22px 20px; overflow: auto; font-size: 17px; line-height: 1.42; font-weight: 500;
+  background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--c) 34%, var(--blanco)) 0%, color-mix(in srgb, var(--c) 14%, var(--papel)) 60%, var(--papel) 100%);
+  box-shadow: 0 6px 0 var(--carbon), 0 14px 26px rgba(0,0,0,.3); }
+.visor-carta .cromo-dorso .dorso-t { font: 800 20px/1.15 var(--titulo); padding-bottom: var(--e2); border-bottom: 2px dashed color-mix(in srgb, var(--c) 60%, var(--carbon)); }
+.visor-carta .cromo-dorso > span { position: relative; display: block; margin: auto 0; padding-top: 18px; font-size: clamp(17px, calc(var(--w) * .066), 20px); }
+.visor-carta:not(.sello) .cromo-dorso > span::before { content: "\201C"; position: absolute; top: -8px; left: -4px; font: 800 56px/1 var(--titulo); color: color-mix(in srgb, var(--c) 70%, var(--carbon)); opacity: .28; pointer-events: none; }
+.visor-carta .cromo-dorso small { font-size: 13px; line-height: 1.3; color: var(--carbon-suave); }
+html[data-letra="mas"] .visor-carta .cromo-dorso > span { font-size: clamp(19px, calc(var(--w) * .074), 22px); }
+html[data-letra="mas"] .visor-carta.sello .cromo-dorso { font-size: 19px !important; }
+html[data-letra="mas"] .visor-pista { font-size: 16px; }
+/* Sellos del reto: redondos también en grande. */
+.visor-carta.sello { height: var(--w); }
+.visor-carta.sello .cromo-cara, .visor-carta.sello .cromo-dorso { border-radius: 50%; }
+.visor-carta.sello .sello-cara b { font-size: 30px; }
+.visor-carta.sello .sello-cara .punto-luz { width: 40px; height: 40px; }
+.visor-carta.sello .cromo-dorso { justify-content: center; align-items: center; text-align: center; padding: 18% 16% !important; font-size: 17px !important; }
+.visor-carta.sello .cromo-dorso > span { margin: 0; padding-top: 0; }
+.visor-carta.sello .cromo-dorso .dorso-t { border: 0; padding: 0; }
+.visor-pista { margin: 0; max-width: 32ch; text-align: center; color: rgba(255,250,242,.88); font-size: var(--f-nota); line-height: 1.3; }
+.cromo-t.en-visor { visibility: hidden; }
+.cromo-t.recien-pegado { animation: pegar .6s cubic-bezier(.3,1.5,.5,1) both; }
+@media (prefers-reduced-motion: reduce) { .visor-carta .cromo-cara, .visor-carta .cromo-dorso { transition-duration: .01s; } .visor-cromo .visor-fondo { animation: none !important; } }
+html[data-movimiento="menos"] .visor-carta .cromo-cara, html[data-movimiento="menos"] .visor-carta .cromo-dorso { transition-duration: .01s; }
+html[data-movimiento="menos"] .visor-cromo .visor-fondo, html[data-movimiento="menos"] .cromo-t.recien-pegado { animation: none !important; }
+@media (max-height: 520px) { .visor-vuelo { --w: min(76vw, 320px, calc((100dvh - 64px) * 5 / 7)); } .visor-pista { display: none; } .visor-carta .cromo-dorso { padding: 14px; gap: var(--e2); } }
