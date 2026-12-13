@@ -685,6 +685,24 @@
     }
     return `<svg viewBox="0 0 400 260" role="img" aria-label="Tu manglar: ${esc(ETAPAS[etapa].n)}"><rect width="400" height="260" fill="#DDEFE3"/><path d="M0 200 h400 v60 h-400z" fill="#4BA3D3"/><path d="M0 200 c40 -8 80 8 120 0 s80 -8 120 0 s80 8 160 0" fill="none" stroke="#FFF" stroke-width="3" opacity=".6"/>${g}</svg>`;
   };
+  // 2.18.0 (VIS-03): la escena usa la ciénaga y los mangles 3D de la app. Cada etapa suma tamaño, árboles y su animal.
+  // [x %, tamaño % del ancho, objeto] por etapa; el primero es el manglar que sembró el niño.
+  const BOSQUE = [
+    [[50, 15, 'propagulo', 6]],
+    [[50, 26, 'mangleRojo', 6]],
+    [[50, 38, 'mangleRojo', 5]],
+    [[50, 50, 'mangleRojo', 4]],
+    [[48, 54, 'mangleRojo', 3], [80, 26, 'mangleRojo', 24]],
+    [[46, 56, 'mangleRojo', 3], [80, 30, 'mangleRojo', 22], [17, 28, 'mangle', 22]],
+    [[46, 58, 'mangleRojo', 2], [81, 32, 'mangleRojo', 20], [16, 30, 'mangle', 20], [64, 20, 'mangle', 34], [28, 18, 'mangleRojo', 36]]
+  ];
+  // Dónde se ve cada animal en la escena: [x %, abajo %, tamaño % del ancho].
+  const LUGAR = { cangrejo: [68, 6, 12], pez: [22, 4, 13], ostra: [58, 9, 9], garza: [86, 6, 17], pajaro: [80, 47, 11], medusa: [34, 1, 8] };
+  const manglar3D = etapa => {
+    const arboles = BOSQUE[etapa].map(([x, w, o, y], k) => `<span class="mg-arbol${k ? '' : ' mg-mio'}" style="left:${x}%;width:${w}%;bottom:${y}%;z-index:${k ? 1 : 2}">${CH.ilus('objeto', o)}</span>`).join('');
+    const bichos = ETAPAS.slice(1, etapa + 1).map(x => x.especie).filter(sp => LUGAR[sp]).map(sp => { const [x, y, w] = LUGAR[sp]; return `<span class="mg-bicho mg-${sp}" style="left:${x}%;bottom:${y}%;width:${w}%">${CH.ilus('objeto', sp)}</span>`; }).join('');
+    return `<div class="manglar-3d" role="img" aria-label="Tu manglar: ${esc(ETAPAS[etapa].n)}"><span class="mg-agua" aria-hidden="true"></span>${arboles}${bichos}</div>`;
+  };
   S.manglar = () => {
     const e = CH.etapaManglar();
     if (e < 0) {
@@ -695,7 +713,7 @@
     const especies = ETAPAS.slice(1, e + 1).map(x => x.especie);
     CH.pintar(`<div class="pantalla"><div class="barra"><a class="btn-redondo" href="#casillero" aria-label="Volver">${I.atras}</a></div>
       <h1 class="t-titulo">Mi manglar</h1><p class="t-nota">Etapa ${e + 1} de ${ETAPAS.length}: ${esc(ETAPAS[e].n)}</p>
-      <div class="manglar-escena">${manglarSVG(e)}</div>
+      <div class="manglar-escena">${CH.hayImagen('fondo', 'cienaga') && CH.hayImagen('objeto', 'mangleRojo') ? manglar3D(e) : manglarSVG(e)}</div>
       <p>Crece una etapa por cada día que abres chispa. Si no vienes, no se marchita: te espera.</p>
       <h2 class="t-sub">Quiénes llegaron</h2>
       <ul class="especies">${especies.length ? especies.map(s => `<li>${CH.ilus('objeto', s)}</li>`).join('') : '<li class="t-nota">Aún nadie. ¡Vuelve mañana!</li>'}</ul>

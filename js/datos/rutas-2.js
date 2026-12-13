@@ -26,7 +26,7 @@ CH.RUTAS.arroyo = [
         ranuras: [{ n: 'Recipiente', acepta: 'botella' }, { n: 'Escala', acepta: 'regla' }, { n: 'Lugar', acepta: 'patio' }],
         piezas: [
           { id: 'botella', o: 'botella', n: 'Botella cortada' },
-          { id: 'regla', o: 'regla', n: 'Regla pegada' },
+          { id: 'regla', o: 'reglaPegada', n: 'Regla pegada' },
           { id: 'patio', o: 'patio', n: 'Patio o ventana, a cielo abierto' },
           { id: 'arroyo', o: 'sumidero', n: 'Junto al arroyo', casi: '¡No! El medidor va en casa, nunca cerca del arroyo.' }
         ],
@@ -41,14 +41,14 @@ CH.RUTAS.arroyo = [
         antes: { r: 'Tapado', img: 'ad-sumidero-antes', cielo: '#D9E6EF', esc: [{ o: 'sumidero', x: 34, y: 40, s: 32 }, { o: 'bolsa', x: 36, y: 30, s: 22 }, { o: 'botella', x: 60, y: 46, s: 16 }, { o: 'icopor', x: 14, y: 52, s: 16 }, { o: 'gota', x: 70, y: 18, s: 12 }] },
         despues: { r: 'Limpio', img: 'ad-sumidero-despues', cielo: '#E6F1F7', esc: [{ o: 'sumidero', x: 34, y: 40, s: 32 }, { o: 'gota', x: 44, y: 22, s: 12 }, { o: 'gota', x: 56, y: 28, s: 10 }] },
         pregunta: { t: '¿Qué pasa cuando el sumidero está tapado?', ops: ['El agua se queda en la calle y el arroyo crece', 'El agua desaparece', 'No pasa nada'], r: 0, e: 'El agua no tiene por dónde irse. Una sola bolsa puede tapar la rejilla.' } },
-      { tipo: 'busca', pide: { t: 'Toca lo que el agua arrastraría al arroyo si queda en la calle.' },
+      { tipo: 'busca', ancla: 'fondo', pide: { t: 'Toca lo que el agua arrastraría al arroyo si queda en la calle.' },
         cosas: [
-          { o: 'bolsa', n: 'Bolsa plástica', x: 14, y: 24, si: 1, e: 'Las bolsas tapan los sumideros.' },
-          { o: 'botella', n: 'Botella', x: 70, y: 18, si: 1, e: 'Flota y viaja lejos.' },
-          { o: 'icopor', n: 'Icopor', x: 42, y: 50, si: 1, e: 'Se rompe en pedacitos.' },
-          { o: 'pitillo', n: 'Pitillo', x: 80, y: 62, si: 1, e: 'Pequeño, pero llega al mar.' },
-          { o: 'hoja', n: 'Hoja de árbol', x: 26, y: 70, si: 0, e: 'Las hojas son de la naturaleza.' },
-          { o: 'semilla', n: 'Semilla', x: 56, y: 80, si: 0, e: 'Es parte de la naturaleza.' }
+          { o: 'bolsa', n: 'Bolsa plástica', x: 14, y: 24, fx: 20, fy: 62, si: 1, e: 'Las bolsas tapan los sumideros.' },
+          { o: 'botella', n: 'Botella', x: 70, y: 18, fx: 78, fy: 70, si: 1, e: 'Flota y viaja lejos.' },
+          { o: 'icopor', n: 'Icopor', x: 42, y: 50, fx: 44, fy: 62, si: 1, e: 'Se rompe en pedacitos.' },
+          { o: 'pitillo', n: 'Pitillo', x: 80, y: 62, fx: 68, fy: 62, si: 1, e: 'Pequeño, pero llega al mar.' },
+          { o: 'hoja', n: 'Hoja de árbol', x: 26, y: 70, fx: 32, fy: 70, si: 0, e: 'Las hojas son de la naturaleza.' },
+          { o: 'semilla', n: 'Semilla', x: 56, y: 80, fx: 56, fy: 70, si: 0, e: 'Es parte de la naturaleza.' }
         ],
         cierre: { t: 'Si la basura no queda en la calle, el arroyo no la arrastra.' } },
       { tipo: 'estima', pide: { t: '¿Cuántos kilómetros de arroyos crees que ha canalizado Barranquilla desde 2008?' },
@@ -103,14 +103,14 @@ CH.RUTAS.cienaga = [
         { t: 'Esos árboles con raíces como patas son mangles. Viven con los pies en el agua.', o: 'mangle' },
         { t: 'Entre sus raíces nacen peces, cangrejos y muchas aves. Búscalos.', exp: 'feliz' }
       ] },
-      { tipo: 'busca', pide: { t: 'Toca los 4 animales que viven en el manglar.' },
+      { tipo: 'busca', ancla: 'fondo', pide: { t: 'Toca los 4 animales que viven en el manglar.' },
         cosas: [
-          { o: 'garza', n: 'Garza', x: 20, y: 18, si: 1, e: 'Pesca en la orilla.' },
-          { o: 'cangrejo', n: 'Cangrejo', x: 70, y: 62, si: 1, e: 'Vive en el barro, entre las raíces.' },
-          { o: 'pez', n: 'Pez', x: 44, y: 46, si: 1, e: 'Las raíces son su guardería.' },
-          { o: 'ostra', n: 'Ostra', x: 84, y: 30, si: 1, e: 'Se pega a las raíces.' },
-          { o: 'botella', n: 'Botella', x: 30, y: 72, si: 0, e: 'Esa no es un animal. Esa la trajo el arroyo.' },
-          { o: 'bolsa', n: 'Bolsa', x: 58, y: 20, si: 0, e: 'Basura que llegó con el agua.' }
+          { o: 'garza', n: 'Garza', x: 20, y: 18, fx: 32, fy: 48, si: 1, e: 'Pesca en la orilla.' },
+          { o: 'cangrejo', n: 'Cangrejo', x: 70, y: 62, fx: 62, fy: 64, si: 1, e: 'Vive en el barro, entre las raíces.' },
+          { o: 'pez', n: 'Pez', x: 44, y: 46, fx: 52, fy: 50, si: 1, e: 'Las raíces son su guardería.' },
+          { o: 'ostra', n: 'Ostra', x: 84, y: 30, fx: 20, fy: 42, si: 1, e: 'Se pega a las raíces.' },
+          { o: 'botella', n: 'Botella', x: 30, y: 72, fx: 72, fy: 46, si: 0, e: 'Esa no es un animal. Esa la trajo el arroyo.' },
+          { o: 'bolsa', n: 'Bolsa', x: 58, y: 20, fx: 44, fy: 41, si: 0, e: 'Basura que llegó con el agua.' }
         ],
         cierre: { t: 'El manglar es la casa de muchísimos animales.' } },
       { tipo: 'estima', pide: { t: '¿Cuántas hectáreas de manglar crees que tiene Colombia? Una hectárea es un poco más grande que una cancha de fútbol.' },
@@ -129,7 +129,7 @@ CH.RUTAS.cienaga = [
       { tipo: 'une', pide: { t: 'Une cada animal con su lugar en el manglar.', x: 'Une cada animal con su lugar en el manglar. Piensa en cómo come cada uno.' },
         pares: [
           { a: { o: 'cangrejo', n: 'Cangrejo' }, b: { o: 'barro', n: 'El barro entre raíces' }, e: 'Hace cuevas en el barro.' },
-          { a: { o: 'garza', n: 'Garza' }, b: { o: 'ola', n: 'La orilla, pescando' }, e: 'Camina despacio y pesca.' },
+          { a: { o: 'garza', n: 'Garza' }, b: { o: 'orilla', n: 'La orilla, pescando' }, e: 'Camina despacio y pesca.' },
           { a: { o: 'pez', n: 'Pez pequeño' }, b: { o: 'raices', n: 'El agua entre raíces' }, e: 'Se esconde de los peces grandes.' },
           { a: { o: 'ostra', n: 'Ostra' }, b: { o: 'mangle', n: 'Pegada a las raíces' }, e: 'Las raíces son su roca.' }
         ] }

@@ -168,7 +168,7 @@ CH.RUTAS.plaza = [
         { t: 'Este es el cartel de tu invento. Lo pusimos en la mejor mesa de la plaza.' }
       ] },
       { tipo: 'cartel', pide: { t: 'Tu cartel para la feria.' } },
-      { tipo: 'escena', quien: 'cocuyo', lineas: [
+      { tipo: 'escena', quien: 'cocuyo', publico: ['rosa', 'lina', 'tomas', 'vale', 'don-abel', 'seno-ines'], lineas: [
         { t: 'Rosa, Lina, Tomás, Vale, Don Abel y la seño Inés vinieron a verte.', exp: 'feliz' },
         { t: 'Eres {un inventor|una inventora} de verdad. ¡El barrio entero brilla gracias a ti!', exp: 'celebrando' }
       ], fin: '¡Encender el barrio!' }

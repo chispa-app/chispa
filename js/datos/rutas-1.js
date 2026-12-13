@@ -13,26 +13,26 @@ CH.RUTAS.casa = [
         { t: '¡Uy! Ahí hay cosas que pueden tener otra vida.', quien: 'cocuyo', exp: 'sorprendido' },
         { t: 'Vamos a buscarlas antes de que se pierdan.', quien: 'cocuyo', exp: 'senalando' }
       ] },
-      { tipo: 'busca', pide: { t: 'Toca las 5 cosas que se pueden aprovechar.', x: 'Toca las 6 cosas que se pueden aprovechar. Ojo con las trampas.' },
+      { tipo: 'busca', ancla: 'fondo', pide: { t: 'Toca las 5 cosas que se pueden aprovechar.', x: 'Toca las 6 cosas que se pueden aprovechar. Ojo con las trampas.' },
         cosas: [
-          { o: 'botella', n: 'Botella de plástico', x: 12, y: 22, si: 1, e: 'El plástico limpio se aprovecha.' },
-          { o: 'lata', n: 'Lata', x: 62, y: 14, si: 1, e: 'El metal se recicla una y otra vez.' },
-          { o: 'frasco', n: 'Frasco de vidrio', x: 40, y: 48, si: 1, e: 'El vidrio limpio se recicla.' },
-          { o: 'periodico', n: 'Periódico seco', x: 76, y: 56, si: 1, e: 'El papel seco se recicla.' },
-          { o: 'yogurLimpio', n: 'Vaso de yogur enjuagado', x: 18, y: 66, si: 1, e: 'Enjuagado y seco, sirve.' },
-          { o: 'banano', n: 'Cáscara de banano', x: 50, y: 78, si: 0, e: 'Es orgánica: va a la verde, no se recicla.' },
-          { o: 'servilleta', n: 'Servilleta usada', x: 84, y: 30, si: 0, e: 'Sucia ya no se aprovecha.' }
+          { o: 'botella', n: 'Botella de plástico', x: 12, y: 22, fx: 34, fy: 31, si: 1, e: 'El plástico limpio se aprovecha.' },
+          { o: 'lata', n: 'Lata', x: 62, y: 14, fx: 50, fy: 59, si: 1, e: 'El metal se recicla una y otra vez.' },
+          { o: 'frasco', n: 'Frasco de vidrio', x: 40, y: 48, fx: 42.5, fy: 43.5, si: 1, e: 'El vidrio limpio se recicla.' },
+          { o: 'periodico', n: 'Periódico seco', x: 76, y: 56, fx: 66.5, fy: 43.5, si: 1, e: 'El papel seco se recicla.' },
+          { o: 'yogurLimpio', n: 'Vaso de yogur enjuagado', x: 18, y: 66, fx: 24, fy: 60, si: 1, e: 'Enjuagado y seco, sirve.' },
+          { o: 'banano', n: 'Cáscara de banano', x: 50, y: 78, fx: 40, fy: 69, si: 0, e: 'Es orgánica: va a la verde, no se recicla.' },
+          { o: 'servilleta', n: 'Servilleta usada', x: 84, y: 30, fx: 74, fy: 61, si: 0, e: 'Sucia ya no se aprovecha.' }
         ],
         xcosas: [
-          { o: 'botella', n: 'Botella de plástico', x: 12, y: 22, si: 1, e: 'El plástico limpio se aprovecha.' },
-          { o: 'lata', n: 'Lata', x: 62, y: 14, si: 1, e: 'El metal se recicla una y otra vez.' },
-          { o: 'frasco', n: 'Frasco de vidrio', x: 40, y: 48, si: 1, e: 'El vidrio limpio se recicla.' },
-          { o: 'periodico', n: 'Periódico seco', x: 76, y: 56, si: 1, e: 'El papel seco se recicla.' },
-          { o: 'yogurLimpio', n: 'Vaso de yogur enjuagado', x: 18, y: 66, si: 1, e: 'Enjuagado y seco, sirve.' },
-          { o: 'cuaderno', n: 'Cuaderno viejo', x: 86, y: 78, si: 1, e: 'El papel del cuaderno se recicla.' },
-          { o: 'pizza', n: 'Caja de pizza con grasa', x: 50, y: 80, si: 0, e: 'La grasa daña el cartón: va a la negra.' },
-          { o: 'paquete', n: 'Paquete de papas', x: 84, y: 30, si: 0, e: 'Los empaques metalizados no se aprovechan.' },
-          { o: 'banano', n: 'Cáscara de banano', x: 30, y: 34, si: 0, e: 'Es orgánica: va a la verde.' }
+          { o: 'botella', n: 'Botella de plástico', x: 12, y: 22, fx: 34, fy: 31, si: 1, e: 'El plástico limpio se aprovecha.' },
+          { o: 'lata', n: 'Lata', x: 62, y: 14, fx: 46, fy: 57, si: 1, e: 'El metal se recicla una y otra vez.' },
+          { o: 'frasco', n: 'Frasco de vidrio', x: 40, y: 48, fx: 42.5, fy: 43.5, si: 1, e: 'El vidrio limpio se recicla.' },
+          { o: 'periodico', n: 'Periódico seco', x: 76, y: 56, fx: 66.5, fy: 43.5, si: 1, e: 'El papel seco se recicla.' },
+          { o: 'yogurLimpio', n: 'Vaso de yogur enjuagado', x: 18, y: 66, fx: 22, fy: 58, si: 1, e: 'Enjuagado y seco, sirve.' },
+          { o: 'cuaderno', n: 'Cuaderno viejo', x: 86, y: 78, fx: 77, fy: 66, si: 1, e: 'El papel del cuaderno se recicla.' },
+          { o: 'pizza', n: 'Caja de pizza con grasa', x: 50, y: 80, fx: 34, fy: 68, si: 0, e: 'La grasa daña el cartón: va a la negra.' },
+          { o: 'paquete', n: 'Paquete de papas', x: 84, y: 30, fx: 68, fy: 57, si: 0, e: 'Los empaques metalizados no se aprovechan.' },
+          { o: 'banano', n: 'Cáscara de banano', x: 30, y: 34, fx: 58, fy: 69, si: 0, e: 'Es orgánica: va a la verde.' }
         ],
         cierre: { t: '¡Las encontraste todas! Si se separan, pueden volver a usarse.' } },
       { tipo: 'estima', pide: { t: 'En Colombia, de cada 10 kilos de basura, ¿cuántos crees que se aprovechan?' },

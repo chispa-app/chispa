@@ -1597,3 +1597,26 @@ html[data-letra="mas"] .visor-pista { font-size: 16px; }
 html[data-movimiento="menos"] .visor-carta .cromo-cara, html[data-movimiento="menos"] .visor-carta .cromo-dorso { transition-duration: .01s; }
 html[data-movimiento="menos"] .visor-cromo .visor-fondo, html[data-movimiento="menos"] .cromo-t.recien-pegado { animation: none !important; }
 @media (max-height: 520px) { .visor-vuelo { --w: min(76vw, 320px, calc((100dvh - 64px) * 5 / 7)); } .visor-pista { display: none; } .visor-carta .cromo-dorso { padding: 14px; gap: var(--e2); } }
+
+/* ===== 2.18.0 · Mi manglar en 3D (VIS-03) ===== */
+.manglar-3d { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: url(../img/fondos/fondo-cienaga.webp) 50% 40% / 300% auto no-repeat, #BFE3E6; }
+.manglar-3d .mg-agua { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(180deg, rgba(120,200,210,0) 0%, rgba(90,175,195,.35) 100%); }
+.mg-arbol { position: absolute; transform: translateX(-50%); line-height: 0; }
+.mg-arbol img.obj3d, .mg-arbol svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 6px rgba(20,60,70,.28)); }
+.mg-arbol::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: -3%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.55), rgba(255,255,255,0)); }
+.mg-mio { z-index: 2; }
+.mg-bicho { position: absolute; z-index: 3; transform: translateX(-50%); line-height: 0; }
+.mg-bicho img.obj3d, .mg-bicho svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 3px 3px rgba(20,60,70,.3)); }
+.mg-pez, .mg-medusa { opacity: .92; }
+
+/* ===== 2.18.0 · Vecinos en la feria (VIS-06) ===== */
+.publico { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.publico > span { position: absolute; bottom: 40%; height: 27%; transform: translateX(-50%); animation: publico-llega .5s cubic-bezier(.2,1.2,.4,1) calc(.15s + var(--i) * .09s) both; }
+.publico > span:nth-child(even) { bottom: 44%; height: 24%; }
+.publico > span::after { content: ""; position: absolute; left: 10%; right: 10%; bottom: -3%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(43,33,29,.4), rgba(43,33,29,0)); z-index: -1; }
+.publico .pub-fig { height: 100%; width: auto; max-width: none; display: block; filter: drop-shadow(0 6px 8px rgba(43,33,29,.25)); }
+.publico.quieto > span { animation: none; }
+.publico ~ .actor { position: relative; z-index: 1; }
+@keyframes publico-llega { from { opacity: 0; transform: translate(-50%, 18px); } to { opacity: 1; transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .publico > span { animation: none; } }
+html[data-movimiento="menos"] .publico > span { animation: none; }

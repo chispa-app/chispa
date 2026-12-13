@@ -191,6 +191,8 @@
     function una() {
       const l = lineas[k], obj = typeof l === 'string' ? { t: l } : l;
       ctx.actor(obj, obj.quien || ctx.quien, obj.exp || 'feliz');
+      // 2.18.0 (VIS-06): los vecinos que vinieron a la feria se ven detrás del que habla.
+      if (p.publico) ctx.lienzo.insertAdjacentHTML('afterbegin', `<div class="publico${k ? ' quieto' : ''}" aria-hidden="true">${p.publico.filter(id => CH.hayImagen('personaje', id)).map((id, i, l) => `<span style="left:${Math.round(10 + i * 80 / Math.max(1, l.length - 1))}%;--i:${i}">${CH.personaje(id, 'pub-fig')}</span>`).join('')}</div>`);
       if (obj.img || p.img) {
         const im = obj.img || p.img;
         const pieza = CH.hayImagen('escena', im) ? CH.ilus('escena', im, { cls: 'escena-img' }) : (p.objs ? `<div class="escena-objs">${p.objs.map(o => CH.ilus('objeto', o)).join('')}</div>` : '');
@@ -212,6 +214,21 @@
       `<button class="busca-c" style="left:${c.x}%;top:${c.y}%" data-j="${j}" aria-label="${esc(c.n)}">${CH.ilus('objeto', c.o)}</button>`).join('')}</div>`;
     ctx.hoja.innerHTML = `<h2 class="hoja-titulo">${esc(T(p.pide))}</h2><p class="contador" aria-live="polite"><b data-n>0</b> de ${meta}</p><div data-acciones class="acciones"></div>`;
     CH.hablar(p.pide);
+    // 2.18.0 (VIS-02): con «ancla: 'fondo'», cada cosa se ubica en un punto de la ilustración (fx, fy en % de la imagen)
+    // y no del lienzo, así queda apoyada en el piso, el mesón o el agua en cualquier tamaño de pantalla.
+    if (p.ancla === 'fondo') {
+      const img = CH.$main.querySelector('.ep-fondo img'), caja = ctx.lienzo.querySelector('.busca');
+      const ubicar = () => {
+        if (!img || !caja || !document.body.contains(caja)) { window.removeEventListener('resize', ubicar); return; }
+        const iw = img.naturalWidth || 1024, ih = img.naturalHeight || 1526, f = img.getBoundingClientRect(), l = caja.getBoundingClientRect();
+        if (!f.width || !l.width) return;
+        const k = Math.max(f.width / iw, f.height / ih), x0 = f.left + (f.width - iw * k) / 2 - l.left, y0 = f.top - l.top;
+        caja.querySelectorAll('.busca-c').forEach(b => { const c = cosas[+b.dataset.j]; if (c.fx === undefined) return;
+          b.style.left = Math.min(l.width - 34, Math.max(34, x0 + c.fx / 100 * iw * k)) + 'px';
+          b.style.top = Math.min(l.height - 36, Math.max(34, y0 + c.fy / 100 * ih * k)) + 'px'; });
+      };
+      if (img) { ubicar(); if (!img.complete) img.addEventListener('load', ubicar, { once: true }); window.addEventListener('resize', ubicar); }
+    }
     CH.on('.busca-c', 'click', ev => {
       const b = ev.currentTarget, c = cosas[+b.dataset.j];
       if (b.classList.contains('hallado')) return;
