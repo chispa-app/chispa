@@ -89,7 +89,7 @@ CH.RUTAS.techos = [
         { t: 'Hay energía que se gasta sin que nadie la use: luces en cuartos vacíos, cargadores conectados sin nada.' },
         { t: 'Vamos a cazarla. ¡Mira bien!', exp: 'feliz' }
       ] },
-      { tipo: 'busca', fondo: 'techos-interior', pide: { t: 'Toca lo que gasta energía sin que nadie lo use.' },
+      { tipo: 'busca', pide: { t: 'Toca lo que gasta energía sin que nadie lo use.' },
         cosas: [
           { o: 'bombillo', n: 'Luz prendida en un cuarto vacío', x: 50, y: 9, si: 1, e: 'Se apaga al salir.' },
           { o: 'cargador', n: 'Cargador conectado sin celular', x: 50, y: 36, si: 1, e: 'Se desconecta con un adulto.' },
