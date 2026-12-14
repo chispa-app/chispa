@@ -215,6 +215,11 @@
       `<button class="busca-c${c.p && p.ancla === 'fondo' ? ' pintada' : ''}" style="left:${c.x}%;top:${c.y}%" data-j="${j}" aria-label="${esc(c.n)}">${c.p && p.ancla === 'fondo' ? '' : CH.ilus('objeto', c.o)}</button>`).join('')}</div>`;
     ctx.hoja.innerHTML = `<h2 class="hoja-titulo">${esc(T(p.pide))}</h2><p class="contador" aria-live="polite"><b data-n>0</b> de ${meta}</p><div data-acciones class="acciones"></div>`;
     CH.hablar(p.pide);
+    // 2.23.3: la hoja no crece con el mensaje de Cocuyo (el mensaje toma el lugar de la instrucción),
+    // así no tapa las cosas del piso que faltan por encontrar. Se suelta al terminar para que quepa «Seguir».
+    const fijar = () => { const h = ctx.hoja; if (!document.body.contains(h) || h.classList.contains('suelta')) return; h.style.height = h.offsetHeight + 'px'; h.classList.add('fija'); };
+    const soltar = () => { const h = ctx.hoja; h.classList.remove('fija'); h.classList.add('suelta'); h.style.height = ''; };
+    requestAnimationFrame(fijar);
     // 2.18.0 (VIS-02): con «ancla: 'fondo'», cada cosa se ubica en un punto de la ilustración (fx, fy en % de la imagen)
     // y no del lienzo, así queda apoyada en el piso, el mesón o el agua en cualquier tamaño de pantalla.
     if (p.ancla === 'fondo') {
@@ -240,7 +245,7 @@
         if (c.e) CH.hablar(c.e);
         if (halladas === meta) {
           ctx.lienzo.querySelectorAll('.busca-c:not(.hallado)').forEach(x => { x.disabled = true; });
-          setTimeout(() => { ctx.respuesta(true, CH.azar(CH.FRASES.bien), T(p.cierre)); ctx.seguir(ctx.terminar, { voz: p.cierre }); }, 700);
+          setTimeout(() => { soltar(); ctx.respuesta(true, CH.azar(CH.FRASES.bien), T(p.cierre)); ctx.seguir(ctx.terminar, { voz: p.cierre }); }, 700);
         }
       } else {
         b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 600);

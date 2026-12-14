@@ -15,18 +15,18 @@ CH.RUTAS.casa = [
       ] },
       { tipo: 'busca', fondo: 'casa-1-busca', ancla: 'fondo', pide: { t: 'Toca las 5 cosas que se pueden aprovechar.', x: 'Toca las 6 cosas que se pueden aprovechar. Ojo con las trampas.' },
         cosas: [
-          { o: 'botella', n: 'Botella de plástico', x: 12, y: 22, fx: 16, fy: 80, si: 1, e: 'El plástico limpio se aprovecha.' },
+          { o: 'botella', n: 'Botella de plástico', x: 12, y: 22, fx: 13, fy: 60, si: 1, e: 'El plástico limpio se aprovecha.' },
           { o: 'lata', n: 'Lata', x: 62, y: 14, fx: 27, fy: 66.5, p: 1, si: 1, e: 'El metal se recicla una y otra vez.' },
-          { o: 'frasco', n: 'Frasco de vidrio', x: 40, y: 48, fx: 40, fy: 78, si: 1, e: 'El vidrio limpio se recicla.' },
+          { o: 'frasco', n: 'Frasco de vidrio', x: 40, y: 48, fx: 88, fy: 58, si: 1, e: 'El vidrio limpio se recicla.' },
           { o: 'periodico', n: 'Periódico seco', x: 76, y: 56, fx: 33, fy: 42, p: 1, si: 1, e: 'El papel seco se recicla.' },
           { o: 'yogurLimpio', n: 'Vaso de yogur enjuagado', x: 18, y: 66, fx: 37, fy: 70, p: 1, si: 1, e: 'Enjuagado y seco, sirve.' },
           { o: 'banano', n: 'Cáscara de banano', x: 50, y: 78, fx: 77, fy: 67, p: 1, si: 0, e: 'Es orgánica: va a la verde, no se recicla.' },
           { o: 'servilleta', n: 'Servilleta usada', x: 84, y: 30, fx: 65, fy: 72, p: 1, si: 0, e: 'Sucia ya no se aprovecha.' }
         ],
         xcosas: [
-          { o: 'botella', n: 'Botella de plástico', x: 12, y: 22, fx: 16, fy: 80, si: 1, e: 'El plástico limpio se aprovecha.' },
+          { o: 'botella', n: 'Botella de plástico', x: 12, y: 22, fx: 13, fy: 60, si: 1, e: 'El plástico limpio se aprovecha.' },
           { o: 'lata', n: 'Lata', x: 62, y: 14, fx: 27, fy: 66.5, p: 1, si: 1, e: 'El metal se recicla una y otra vez.' },
-          { o: 'frasco', n: 'Frasco de vidrio', x: 40, y: 48, fx: 40, fy: 78, si: 1, e: 'El vidrio limpio se recicla.' },
+          { o: 'frasco', n: 'Frasco de vidrio', x: 40, y: 48, fx: 88, fy: 58, si: 1, e: 'El vidrio limpio se recicla.' },
           { o: 'periodico', n: 'Periódico seco', x: 76, y: 56, fx: 33, fy: 42, p: 1, si: 1, e: 'El papel seco se recicla.' },
           { o: 'yogurLimpio', n: 'Vaso de yogur enjuagado', x: 18, y: 66, fx: 37, fy: 70, p: 1, si: 1, e: 'Enjuagado y seco, sirve.' },
           { o: 'cuaderno', n: 'Cuaderno viejo', x: 86, y: 78, fx: 45, fy: 46, p: 1, si: 1, e: 'El papel del cuaderno se recicla.' },
