@@ -41,7 +41,7 @@ CH.RUTAS.arroyo = [
         antes: { r: 'Tapado', img: 'ad-sumidero-antes', cielo: '#D9E6EF', esc: [{ o: 'sumidero', x: 34, y: 40, s: 32 }, { o: 'bolsa', x: 36, y: 30, s: 22 }, { o: 'botella', x: 60, y: 46, s: 16 }, { o: 'icopor', x: 14, y: 52, s: 16 }, { o: 'gota', x: 70, y: 18, s: 12 }] },
         despues: { r: 'Limpio', img: 'ad-sumidero-despues', cielo: '#E6F1F7', esc: [{ o: 'sumidero', x: 34, y: 40, s: 32 }, { o: 'gota', x: 44, y: 22, s: 12 }, { o: 'gota', x: 56, y: 28, s: 10 }] },
         pregunta: { t: '¿Qué pasa cuando el sumidero está tapado?', ops: ['El agua se queda en la calle y el arroyo crece', 'El agua desaparece', 'No pasa nada'], r: 0, e: 'El agua no tiene por dónde irse. Una sola bolsa puede tapar la rejilla.' } },
-      { tipo: 'busca', ancla: 'fondo', pide: { t: 'Toca lo que el agua arrastraría al arroyo si queda en la calle.' },
+      { tipo: 'busca', pide: { t: 'Toca lo que el agua arrastraría al arroyo si queda en la calle.' },
         cosas: [
           { o: 'bolsa', n: 'Bolsa plástica', x: 14, y: 24, fx: 20, fy: 62, si: 1, e: 'Las bolsas tapan los sumideros.' },
           { o: 'botella', n: 'Botella', x: 70, y: 18, fx: 78, fy: 70, si: 1, e: 'Flota y viaja lejos.' },
@@ -103,7 +103,7 @@ CH.RUTAS.cienaga = [
         { t: 'Esos árboles con raíces como patas son mangles. Viven con los pies en el agua.', o: 'mangle' },
         { t: 'Entre sus raíces nacen peces, cangrejos y muchas aves. Búscalos.', exp: 'feliz' }
       ] },
-      { tipo: 'busca', ancla: 'fondo', pide: { t: 'Toca los 4 animales que viven en el manglar.' },
+      { tipo: 'busca', pide: { t: 'Toca los 4 animales que viven en el manglar.' },
         cosas: [
           { o: 'garza', n: 'Garza', x: 20, y: 18, fx: 32, fy: 48, si: 1, e: 'Pesca en la orilla.' },
           { o: 'cangrejo', n: 'Cangrejo', x: 70, y: 62, fx: 62, fy: 64, si: 1, e: 'Vive en el barro, entre las raíces.' },

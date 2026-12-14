@@ -85,7 +85,7 @@
     function marco() {
       const dots = pasos.map((p, k) => `<li class="${k < i ? 'hecho' : k === i ? 'actual' : ''}"><span class="solo-lector">${k < i ? 'hecha' : k === i ? 'actual' : 'pendiente'}</span></li>`).join('');
       return `<div class="ep" style="--z:${Z.color};--zt:${Z.tinta}">
-        <div class="ep-fondo" aria-hidden="true">${CH.fondo(zona)}</div>
+        <div class="ep-fondo" aria-hidden="true">${CH.fondo(CH.hayImagen('fondo', ep.id) ? ep.id : zona)}</div>
         <div class="ep-barra">
           <button class="btn-redondo" data-pausa aria-label="Pausa">${CH.I.pausa}</button>
           <ol class="ep-progreso" aria-label="Actividad ${i + 1} de ${pasos.length}">${dots}</ol>

@@ -13,7 +13,7 @@ CH.RUTAS.casa = [
         { t: '¡Uy! Ahí hay cosas que pueden tener otra vida.', quien: 'cocuyo', exp: 'sorprendido' },
         { t: 'Vamos a buscarlas antes de que se pierdan.', quien: 'cocuyo', exp: 'senalando' }
       ] },
-      { tipo: 'busca', ancla: 'fondo', pide: { t: 'Toca las 5 cosas que se pueden aprovechar.', x: 'Toca las 6 cosas que se pueden aprovechar. Ojo con las trampas.' },
+      { tipo: 'busca', pide: { t: 'Toca las 5 cosas que se pueden aprovechar.', x: 'Toca las 6 cosas que se pueden aprovechar. Ojo con las trampas.' },
         cosas: [
           { o: 'botella', n: 'Botella de plástico', x: 12, y: 22, fx: 34, fy: 31, si: 1, e: 'El plástico limpio se aprovecha.' },
           { o: 'lata', n: 'Lata', x: 62, y: 14, fx: 50, fy: 59, si: 1, e: 'El metal se recicla una y otra vez.' },

@@ -1599,7 +1599,7 @@ html[data-movimiento="menos"] .visor-cromo .visor-fondo, html[data-movimiento="m
 @media (max-height: 520px) { .visor-vuelo { --w: min(76vw, 320px, calc((100dvh - 64px) * 5 / 7)); } .visor-pista { display: none; } .visor-carta .cromo-dorso { padding: 14px; gap: var(--e2); } }
 
 /* ===== 2.18.0 · Mi manglar en 3D (VIS-03) ===== */
-.manglar-3d { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: url(../img/fondos/fondo-cienaga.webp) 50% 40% / 300% auto no-repeat, #BFE3E6; }
+.manglar-3d { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: url(../img/fondos/fondo-cienaga.webp) 66% 59% / 300% auto no-repeat, #BFE3E6; }
 .manglar-3d .mg-agua { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(180deg, rgba(120,200,210,0) 0%, rgba(90,175,195,.35) 100%); }
 .mg-arbol { position: absolute; transform: translateX(-50%); line-height: 0; }
 .mg-arbol img.obj3d, .mg-arbol svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 6px rgba(20,60,70,.28)); }
