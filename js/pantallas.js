@@ -803,7 +803,7 @@
     }
     const fechaTxt = new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
     CH.pintar(`<div class="pantalla"><div class="barra no-imprimir"><a class="btn-redondo" href="#barrio" aria-label="Volver">${I.atras}</a><span class="crece"></span><button class="btn btn-borde btn-chico" data-imprimir>${I.imprimir}Imprimir</button></div>
-      <article class="diploma"><span class="logo">${window.ARTE.logo}</span><p class="t-nota">Diploma de</p><h1 class="t-display">${/^Inventora/.test((CH.AVATARES.find(a => a.id === CH.E.avatar) || {}).nombre || '') ? 'Inventora' : 'Inventor'} del barrio</h1>
+      <article class="diploma${CH.hayImagen('diploma', 'marco') ? ' con-marco' : ''}"><span class="logo">${window.ARTE.logo}</span><p class="t-nota">Diploma de</p><h1 class="t-display">${/^Inventora/.test((CH.AVATARES.find(a => a.id === CH.E.avatar) || {}).nombre || '') ? 'Inventora' : 'Inventor'} del barrio</h1>
       ${CH.avatar(CH.E.avatar, 'av-diploma')}
       <p>Por separar, cuidar el agua y el manglar, ahorrar energía, sembrar sombra, leer datos con lupa e inventar soluciones para su barrio.</p>
       <p class="t-nota">${P.zonasEncendidas()} zonas encendidas · ${CH.E.cromos.length} cromo${CH.E.cromos.length === 1 ? '' : 's'} · ${Object.keys(CH.E.reto).length} día${Object.keys(CH.E.reto).length === 1 ? '' : 's'} de reto</p>

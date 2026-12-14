@@ -211,7 +211,8 @@
     // 2.13.0 (VIS-02): un paso puede traer su propio fondo (Techos 4 busca dentro de la casa, no en la azotea).
     if (p.fondo && CH.hayImagen('fondo', p.fondo)) { const f = CH.$main.querySelector('.ep-fondo'); if (f) f.innerHTML = CH.fondo(p.fondo); }
     ctx.lienzo.innerHTML = `<div class="busca" role="group" aria-label="${esc(T(p.pide))}">${cosas.map((c, j) =>
-      `<button class="busca-c" style="left:${c.x}%;top:${c.y}%" data-j="${j}" aria-label="${esc(c.n)}">${CH.ilus('objeto', c.o)}</button>`).join('')}</div>`;
+      // 2.23.0: con «p: 1» la cosa ya viene pintada en la ilustración; el botón es solo el punto que se toca.
+      `<button class="busca-c${c.p && p.ancla === 'fondo' ? ' pintada' : ''}" style="left:${c.x}%;top:${c.y}%" data-j="${j}" aria-label="${esc(c.n)}">${c.p && p.ancla === 'fondo' ? '' : CH.ilus('objeto', c.o)}</button>`).join('')}</div>`;
     ctx.hoja.innerHTML = `<h2 class="hoja-titulo">${esc(T(p.pide))}</h2><p class="contador" aria-live="polite"><b data-n>0</b> de ${meta}</p><div data-acciones class="acciones"></div>`;
     CH.hablar(p.pide);
     // 2.18.0 (VIS-02): con «ancla: 'fondo'», cada cosa se ubica en un punto de la ilustración (fx, fy en % de la imagen)
@@ -418,7 +419,10 @@
 
   /* 8. Antes y después: una cortina entre dos escenas. */
   const escenaRespaldo = s => `<div class="ad-respaldo" style="background:${s.cielo || '#FFF0D6'}">${(s.esc || []).map(e => `<span style="left:${e.x}%;top:${e.y}%;width:${e.s || 18}%">${CH.objeto(e.o)}</span>`).join('')}</div>`;
-  const escenaAD = s => CH.hayImagen('escena', s.img) ? CH.ilus('escena', s.img, { cls: 'ad-img' }) : escenaRespaldo(s);
+  // 2.23.0: una escena puede ser un plano del episodio («fondo») y traer su encuadre («pos»), porque la cortina es 4:3 y los planos son verticales.
+  const conPos = (h, s) => s.pos ? h.replace('<img ', `<img style="object-position:${s.pos}" `) : h;
+  const escenaAD = s => s.fondo && CH.hayImagen('fondo', s.fondo) ? conPos(CH.ilus('fondo', s.fondo, { cls: 'ad-img' }), s)
+    : CH.hayImagen('escena', s.img) ? conPos(CH.ilus('escena', s.img, { cls: 'ad-img' }), s) : escenaRespaldo(s);
   ACT.ad = (p, ctx) => {
     ctx.lienzo.innerHTML = `<div class="ad" style="--pos:50%">
       <div class="ad-capa ad-antes">${escenaAD(p.antes)}<span class="ad-rot">${esc(p.antes.r || 'Antes')}</span></div>

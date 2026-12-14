@@ -41,16 +41,20 @@
   /* =========================================================
      UN NIVEL
      ========================================================= */
+  // 2.23.0: cada minijuego tiene su escenario propio (Nano Banana 3) detrás del tablero. El arroyo y el manglar
+  // lo llevan dentro del tablero (ver sus archivos), así que aquí conservan el fondo de la zona.
+  const FONDO_JUEGO = ['banda', 'detective', 'red', 'reciclador', 'sombra'];
+  const fondoJuego = (def, Z) => FONDO_JUEGO.includes(def.id) && CH.hayImagen('juego', def.id) ? CH.ilus('juego', def.id, { cls: 'fondo-juego' }) : CH.fondo(Z.id);
   function jugarNivel(def, n, dentro) {
     detener();
     const Z = CH.zona(def.info.zona), quien = def.quien;
     let lienzo, hoja, marco;
     if (dentro) {
       lienzo = dentro.lienzo; hoja = dentro.hoja; marco = lienzo.closest('.ep');
-      if (marco) marco.classList.add('con-juego');
+      if (marco) { marco.classList.add('con-juego'); const f = marco.querySelector('.ep-fondo'); if (f && FONDO_JUEGO.includes(def.id) && CH.hayImagen('juego', def.id)) f.innerHTML = fondoJuego(def, Z); }
     } else {
       CH.pintar(`<div class="ep juego-ep con-juego" style="--z:${Z.color};--zt:${Z.tinta}">
-        <div class="ep-fondo" aria-hidden="true">${CH.fondo(Z.id)}</div>
+        <div class="ep-fondo" aria-hidden="true">${fondoJuego(def, Z)}</div>
         <div class="ep-barra">
           <button class="btn-redondo" data-pausa aria-label="Pausa">${I.pausa}</button>
           <div class="jg-titulo"><span>${esc(def.info.nombre)}</span><b>Nivel ${n} de ${NIVELES}</b></div>

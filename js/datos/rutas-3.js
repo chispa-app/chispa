@@ -89,13 +89,13 @@ CH.RUTAS.techos = [
         { t: 'Hay energía que se gasta sin que nadie la use: luces en cuartos vacíos, cargadores conectados sin nada.' },
         { t: 'Vamos a cazarla. ¡Mira bien!', exp: 'feliz' }
       ] },
-      { tipo: 'busca', pide: { t: 'Toca lo que gasta energía sin que nadie lo use.' },
+      { tipo: 'busca', ancla: 'fondo', pide: { t: 'Toca lo que gasta energía sin que nadie lo use.' },
         cosas: [
-          { o: 'bombillo', n: 'Luz prendida en un cuarto vacío', x: 50, y: 9, si: 1, e: 'Se apaga al salir.' },
-          { o: 'cargador', n: 'Cargador conectado sin celular', x: 50, y: 36, si: 1, e: 'Se desconecta con un adulto.' },
-          { o: 'tele', n: 'Televisor prendido sin nadie', x: 18, y: 43, si: 1, e: 'Si nadie lo ve, se apaga.' },
-          { o: 'ventilador', n: 'Ventilador en un cuarto vacío', x: 74, y: 72, si: 1, e: 'Solo cuando hay alguien.' },
-          { o: 'nevera', n: 'Nevera funcionando', x: 91, y: 58, si: 0, e: 'La nevera sí debe estar prendida, guarda la comida.' }
+          { o: 'bombillo', n: 'Luz prendida en un cuarto vacío', x: 50, y: 9, fx: 50, fy: 12, p: 1, si: 1, e: 'Se apaga al salir.' },
+          { o: 'cargador', n: 'Cargador conectado sin celular', x: 50, y: 36, fx: 66.5, fy: 37, p: 1, si: 1, e: 'Se desconecta con un adulto.' },
+          { o: 'tele', n: 'Televisor prendido sin nadie', x: 18, y: 43, fx: 27, fy: 42, p: 1, si: 1, e: 'Si nadie lo ve, se apaga.' },
+          { o: 'ventilador', n: 'Ventilador en un cuarto vacío', x: 74, y: 72, fx: 87, fy: 42, p: 1, si: 1, e: 'Solo cuando hay alguien.' },
+          { o: 'nevera', n: 'Nevera funcionando', x: 91, y: 58, fx: 89, fy: 30, p: 1, si: 0, e: 'La nevera sí debe estar prendida, guarda la comida.' }
         ],
         cierre: { t: '¡Eres {un cazador|una cazadora} de energía!' } },
       { tipo: 'mision', t: 'Con un adulto, recorran la casa una noche y anoten en la bitácora cuántas luces y aparatos estaban prendidos sin uso.', x: 'Con un adulto, cuenten los cargadores conectados sin nada, desconéctenlos y anótenlo en la bitácora tres días seguidos.' }
@@ -113,8 +113,8 @@ CH.RUTAS.parque = [
         { t: '¿Has sentido cómo quema el piso al mediodía? Pero debajo de un árbol se está fresquito.', o: 'termometro' }
       ] },
       { tipo: 'ad', pide: { t: 'Mueve la cortina: la misma calle sin árboles y con árboles.' },
-        antes: { r: 'Sin árboles', img: 'ad-calle-antes', cielo: '#FBE3C4', esc: [{ o: 'sol', x: 66, y: 6, s: 24 }, { o: 'termometro', x: 20, y: 30, s: 18 }, { o: 'banca', x: 44, y: 60, s: 26 }] },
-        despues: { r: 'Con árboles', img: 'ad-calle-despues', cielo: '#E3F0DA', esc: [{ o: 'arbol', x: 8, y: 10, s: 34 }, { o: 'arbol', x: 58, y: 8, s: 34 }, { o: 'banca', x: 40, y: 62, s: 26 }] },
+        antes: { r: 'Sin árboles', img: 'ad-calle-antes', fondo: 'parque-1', pos: '50% 52%', cielo: '#FBE3C4', esc: [{ o: 'sol', x: 66, y: 6, s: 24 }, { o: 'termometro', x: 20, y: 30, s: 18 }, { o: 'banca', x: 44, y: 60, s: 26 }] },
+        despues: { r: 'Con árboles', img: 'ad-calle-despues', pos: '50% 52%', cielo: '#E3F0DA', esc: [{ o: 'arbol', x: 8, y: 10, s: 34 }, { o: 'arbol', x: 58, y: 8, s: 34 }, { o: 'banca', x: 40, y: 62, s: 26 }] },
         pregunta: { t: '¿En cuál calle esperarías el bus?', ops: ['En la que no tiene árboles', 'En la que tiene árboles'], r: 1, e: 'La sombra de los árboles refresca el piso y el aire.' } },
       { tipo: 'estima', pide: { t: 'Al mediodía, ¿cuántos grados más fresca puede estar una superficie a la sombra que una al sol?' },
         min: 0, max: 40, paso: 1, inicio: 3, unidad: 'grados', r: 25, tol: 0.1,

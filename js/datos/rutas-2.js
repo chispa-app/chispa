@@ -38,17 +38,17 @@ CH.RUTAS.arroyo = [
     cromo: { t: 'El sumidero', o: 'sumidero', dato: 'Según la Alcaldía, Barranquilla ha canalizado unos 70 kilómetros de arroyos desde 2008.', f: 'arroyos70' },
     pasos: [
       { tipo: 'ad', pide: { t: 'Mueve la cortina: un sumidero tapado y uno limpio.' },
-        antes: { r: 'Tapado', img: 'ad-sumidero-antes', cielo: '#D9E6EF', esc: [{ o: 'sumidero', x: 34, y: 40, s: 32 }, { o: 'bolsa', x: 36, y: 30, s: 22 }, { o: 'botella', x: 60, y: 46, s: 16 }, { o: 'icopor', x: 14, y: 52, s: 16 }, { o: 'gota', x: 70, y: 18, s: 12 }] },
-        despues: { r: 'Limpio', img: 'ad-sumidero-despues', cielo: '#E6F1F7', esc: [{ o: 'sumidero', x: 34, y: 40, s: 32 }, { o: 'gota', x: 44, y: 22, s: 12 }, { o: 'gota', x: 56, y: 28, s: 10 }] },
+        antes: { r: 'Tapado', img: 'ad-sumidero-antes', fondo: 'arroyo-2-busca', pos: '30% 92%', cielo: '#D9E6EF', esc: [{ o: 'sumidero', x: 34, y: 40, s: 32 }, { o: 'bolsa', x: 36, y: 30, s: 22 }, { o: 'botella', x: 60, y: 46, s: 16 }, { o: 'icopor', x: 14, y: 52, s: 16 }, { o: 'gota', x: 70, y: 18, s: 12 }] },
+        despues: { r: 'Limpio', img: 'ad-sumidero-despues', fondo: 'arroyo-2', pos: '30% 92%', cielo: '#E6F1F7', esc: [{ o: 'sumidero', x: 34, y: 40, s: 32 }, { o: 'gota', x: 44, y: 22, s: 12 }, { o: 'gota', x: 56, y: 28, s: 10 }] },
         pregunta: { t: '¿Qué pasa cuando el sumidero está tapado?', ops: ['El agua se queda en la calle y el arroyo crece', 'El agua desaparece', 'No pasa nada'], r: 0, e: 'El agua no tiene por dónde irse. Una sola bolsa puede tapar la rejilla.' } },
-      { tipo: 'busca', pide: { t: 'Toca lo que el agua arrastraría al arroyo si queda en la calle.' },
+      { tipo: 'busca', fondo: 'arroyo-2-busca', ancla: 'fondo', pide: { t: 'Toca lo que el agua arrastraría al arroyo si queda en la calle.' },
         cosas: [
-          { o: 'bolsa', n: 'Bolsa plástica', x: 14, y: 24, fx: 20, fy: 62, si: 1, e: 'Las bolsas tapan los sumideros.' },
-          { o: 'botella', n: 'Botella', x: 70, y: 18, fx: 78, fy: 70, si: 1, e: 'Flota y viaja lejos.' },
-          { o: 'icopor', n: 'Icopor', x: 42, y: 50, fx: 44, fy: 62, si: 1, e: 'Se rompe en pedacitos.' },
-          { o: 'pitillo', n: 'Pitillo', x: 80, y: 62, fx: 68, fy: 62, si: 1, e: 'Pequeño, pero llega al mar.' },
-          { o: 'hoja', n: 'Hoja de árbol', x: 26, y: 70, fx: 32, fy: 70, si: 0, e: 'Las hojas son de la naturaleza.' },
-          { o: 'semilla', n: 'Semilla', x: 56, y: 80, fx: 56, fy: 70, si: 0, e: 'Es parte de la naturaleza.' }
+          { o: 'bolsa', n: 'Bolsa plástica', x: 14, y: 24, fx: 19, fy: 70.5, p: 1, si: 1, e: 'Las bolsas tapan los sumideros.' },
+          { o: 'botella', n: 'Botella', x: 70, y: 18, fx: 62, fy: 62.5, p: 1, si: 1, e: 'Flota y viaja lejos.' },
+          { o: 'icopor', n: 'Icopor', x: 42, y: 50, fx: 82, fy: 68, p: 1, si: 1, e: 'Se rompe en pedacitos.' },
+          { o: 'pitillo', n: 'Pitillo', x: 80, y: 62, fx: 72, fy: 75, p: 1, si: 1, e: 'Pequeño, pero llega al mar.' },
+          { o: 'hoja', n: 'Hoja de árbol', x: 26, y: 70, fx: 33, fy: 62, p: 1, si: 0, e: 'Las hojas son de la naturaleza.' },
+          { o: 'semilla', n: 'Semilla', x: 56, y: 80, fx: 50, fy: 67.5, p: 1, si: 0, e: 'Es parte de la naturaleza.' }
         ],
         cierre: { t: 'Si la basura no queda en la calle, el arroyo no la arrastra.' } },
       { tipo: 'estima', pide: { t: '¿Cuántos kilómetros de arroyos crees que ha canalizado Barranquilla desde 2008?' },
@@ -103,14 +103,14 @@ CH.RUTAS.cienaga = [
         { t: 'Esos árboles con raíces como patas son mangles. Viven con los pies en el agua.', o: 'mangle' },
         { t: 'Entre sus raíces nacen peces, cangrejos y muchas aves. Búscalos.', exp: 'feliz' }
       ] },
-      { tipo: 'busca', pide: { t: 'Toca los 4 animales que viven en el manglar.' },
+      { tipo: 'busca', fondo: 'cienaga-1-busca', ancla: 'fondo', pide: { t: 'Toca los 4 animales que viven en el manglar.' },
         cosas: [
-          { o: 'garza', n: 'Garza', x: 20, y: 18, fx: 32, fy: 48, si: 1, e: 'Pesca en la orilla.' },
-          { o: 'cangrejo', n: 'Cangrejo', x: 70, y: 62, fx: 62, fy: 64, si: 1, e: 'Vive en el barro, entre las raíces.' },
-          { o: 'pez', n: 'Pez', x: 44, y: 46, fx: 52, fy: 50, si: 1, e: 'Las raíces son su guardería.' },
-          { o: 'ostra', n: 'Ostra', x: 84, y: 30, fx: 20, fy: 42, si: 1, e: 'Se pega a las raíces.' },
-          { o: 'botella', n: 'Botella', x: 30, y: 72, fx: 72, fy: 46, si: 0, e: 'Esa no es un animal. Esa la trajo el arroyo.' },
-          { o: 'bolsa', n: 'Bolsa', x: 58, y: 20, fx: 44, fy: 41, si: 0, e: 'Basura que llegó con el agua.' }
+          { o: 'garza', n: 'Garza', x: 20, y: 18, fx: 25, fy: 52, p: 1, si: 1, e: 'Pesca en la orilla.' },
+          { o: 'cangrejo', n: 'Cangrejo', x: 70, y: 62, fx: 83, fy: 55, p: 1, si: 1, e: 'Vive en el barro, entre las raíces.' },
+          { o: 'pez', n: 'Pez', x: 44, y: 46, fx: 41, fy: 55, p: 1, si: 1, e: 'Las raíces son su guardería.' },
+          { o: 'ostra', n: 'Ostra', x: 84, y: 30, fx: 37, fy: 67.5, p: 1, si: 1, e: 'Se pega a las raíces.' },
+          { o: 'botella', n: 'Botella', x: 30, y: 72, fx: 63, fy: 58.5, p: 1, si: 0, e: 'Esa no es un animal. Esa la trajo el arroyo.' },
+          { o: 'bolsa', n: 'Bolsa', x: 58, y: 20, fx: 33, fy: 60.5, p: 1, si: 0, e: 'Basura que llegó con el agua.' }
         ],
         cierre: { t: 'El manglar es la casa de muchísimos animales.' } },
       { tipo: 'estima', pide: { t: '¿Cuántas hectáreas de manglar crees que tiene Colombia? Una hectárea es un poco más grande que una cancha de fútbol.' },
@@ -123,8 +123,8 @@ CH.RUTAS.cienaga = [
     cromo: { t: 'Raíces que protegen', o: 'raices', dato: 'En Providencia, durante el huracán Iota, los manglares redujeron el daño en las casas.', f: 'iota' },
     pasos: [
       { tipo: 'ad', pide: { t: 'Mueve la cortina: una costa sin manglar y una con manglar.' },
-        antes: { r: 'Sin manglar', img: 'ad-costa-antes', cielo: '#D7E9EC', esc: [{ o: 'ola', x: 6, y: 46, s: 34 }, { o: 'ola', x: 30, y: 52, s: 30 }, { o: 'casa', x: 64, y: 24, s: 28 }] },
-        despues: { r: 'Con manglar', img: 'ad-costa-despues', cielo: '#DDEFE3', esc: [{ o: 'ola', x: 4, y: 56, s: 20 }, { o: 'mangle', x: 28, y: 22, s: 30 }, { o: 'mangle', x: 44, y: 30, s: 24 }, { o: 'casa', x: 70, y: 26, s: 24 }] },
+        antes: { r: 'Sin manglar', img: 'ad-costa-antes', pos: '50% 55%', cielo: '#D7E9EC', esc: [{ o: 'ola', x: 6, y: 46, s: 34 }, { o: 'ola', x: 30, y: 52, s: 30 }, { o: 'casa', x: 64, y: 24, s: 28 }] },
+        despues: { r: 'Con manglar', img: 'ad-costa-despues', fondo: 'cienaga-2', pos: '50% 55%', cielo: '#DDEFE3', esc: [{ o: 'ola', x: 4, y: 56, s: 20 }, { o: 'mangle', x: 28, y: 22, s: 30 }, { o: 'mangle', x: 44, y: 30, s: 24 }, { o: 'casa', x: 70, y: 26, s: 24 }] },
         pregunta: { t: '¿Qué hicieron los manglares cuando pasó el huracán Iota?', ops: ['Las casas detrás del manglar sufrieron menos daño', 'El manglar atrajo el huracán', 'No hicieron nada'], r: 0, e: 'Las raíces frenan el agua y protegen la costa.', fuente: 'iota' } },
       { tipo: 'une', pide: { t: 'Une cada animal con su lugar en el manglar.', x: 'Une cada animal con su lugar en el manglar. Piensa en cómo come cada uno.' },
         pares: [

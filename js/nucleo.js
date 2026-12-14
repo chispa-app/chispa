@@ -282,7 +282,10 @@
     mapaNoche: () => 'img/fondos/barrio-noche.webp',
     avatarCuerpo: id => `img/avatares/avatar-${id}.webp`,
     zona: id => `img/zonas/${id}.webp`,
-    escena: id => `img/escenas/${id}.svg`,
+    // 2.23.0: las escenas nuevas vienen en WebP (Nano Banana 3); las viejas siguen en SVG.
+    escena: id => HAY.has(`img/escenas/${id}.webp`) ? `img/escenas/${id}.webp` : `img/escenas/${id}.svg`,
+    juego: id => `img/juegos/juego-${id}.webp`,
+    diploma: id => `img/juegos/diploma-${id}.webp`,
     // Objetos en 3D (WebP con transparencia) si existen; si no, el dibujo SVG de respaldo (CH.objeto).
     objeto: id => `img/objetos/${id}.webp`,
     accesorio: id => `img/accesorios/acc-${id}.webp`

@@ -253,7 +253,7 @@
         <div class="vacio diploma-camino">${a.cocuyo("explicando","vacio-coc")}<h1 class="t-titulo">Tu diploma va en camino</h1>
         <p>${o>0?`Te ${o===1?"falta 1 zona":`faltan ${o} zonas`} por encender. `:""}Cuando termines la feria de la Plaza, o llenes el frasco del reto, aquí estará tu diploma para imprimir.</p>
         <a class="btn btn-primario" href="#barrio">Seguir encendiendo</a></div></div>`);return}const n=new Date().toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"});a.pintar(`<div class="pantalla"><div class="barra no-imprimir"><a class="btn-redondo" href="#barrio" aria-label="Volver">${v.atras}</a><span class="crece"></span><button class="btn btn-borde btn-chico" data-imprimir>${v.imprimir}Imprimir</button></div>
-      <article class="diploma"><span class="logo">${window.ARTE.logo}</span><p class="t-nota">Diploma de</p><h1 class="t-display">${/^Inventora/.test((a.AVATARES.find(t=>t.id===a.E.avatar)||{}).nombre||"")?"Inventora":"Inventor"} del barrio</h1>
+      <article class="diploma${a.hayImagen("diploma","marco")?" con-marco":""}"><span class="logo">${window.ARTE.logo}</span><p class="t-nota">Diploma de</p><h1 class="t-display">${/^Inventora/.test((a.AVATARES.find(t=>t.id===a.E.avatar)||{}).nombre||"")?"Inventora":"Inventor"} del barrio</h1>
       ${a.avatar(a.E.avatar,"av-diploma")}
       <p>Por separar, cuidar el agua y el manglar, ahorrar energía, sembrar sombra, leer datos con lupa e inventar soluciones para su barrio.</p>
       <p class="t-nota">${$.zonasEncendidas()} zonas encendidas · ${a.E.cromos.length} cromo${a.E.cromos.length===1?"":"s"} · ${Object.keys(a.E.reto).length} día${Object.keys(a.E.reto).length===1?"":"s"} de reto</p>

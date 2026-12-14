@@ -25,19 +25,20 @@
     medusa: { o: 'medusa', n: 'Medusa', va: ['agua'], e: 'Volvieron a la ciénaga de Mallorquín cuando se recuperó (El Heraldo, 2023).', casi: 'Flota en el agua abierta.' }
   };
   // Lugares en el corte (porcentajes del dibujo de 400 × 440). dep: árbol que debe estar sembrado.
+  // 2.23.0: posiciones sobre el corte nuevo (Nano Banana 3): agua a la izquierda, barro en el medio, pasto a la derecha.
   const LUGARES = {
-    orilla: { x: 44, y: 47.5, w: 26, h: 32, n: 'La orilla, en el agua', c: 'Orilla', arbol: true },
-    adentro: { x: 69, y: 45.5, w: 20, h: 30, n: 'Más adentro, en el barro', c: 'Más adentro', arbol: true },
-    alto: { x: 89, y: 35, w: 20, h: 30, n: 'Lo más alto y seco', c: 'Lo más alto', arbol: true },
-    raiz1: { x: 32, y: 76, n: 'Entre raíces, bajo el agua', c: 'Raíces', dep: 'orilla' },
-    raiz2: { x: 46, y: 72, n: 'Entre raíces, bajo el agua', c: 'Raíces', dep: 'orilla' },
-    barro: { x: 66, y: 71, n: 'El barro', c: 'Barro', dep: 'adentro' },
-    bajito: { x: 21, y: 58, n: 'Agua bajita de la orilla', c: 'Agua bajita' },
-    rama1: { x: 33, y: 26, n: 'Las ramas', c: 'Ramas', dep: 'orilla' },
-    rama2: { x: 89, y: 12, n: 'Las ramas', c: 'Ramas', dep: 'alto' },
-    agua: { x: 10, y: 83, n: 'Agua abierta', c: 'Agua abierta' }
+    orilla: { x: 37, y: 45, w: 24, h: 32, n: 'La orilla, en el agua', c: 'Orilla', arbol: true },
+    adentro: { x: 62, y: 43, w: 20, h: 30, n: 'Más adentro, en el barro', c: 'Más adentro', arbol: true },
+    alto: { x: 87, y: 37, w: 20, h: 30, n: 'Lo más alto y seco', c: 'Lo más alto', arbol: true },
+    raiz1: { x: 28, y: 76, n: 'Entre raíces, bajo el agua', c: 'Raíces', dep: 'orilla' },
+    raiz2: { x: 44, y: 73, n: 'Entre raíces, bajo el agua', c: 'Raíces', dep: 'orilla' },
+    barro: { x: 64, y: 66, n: 'El barro', c: 'Barro', dep: 'adentro' },
+    bajito: { x: 16, y: 57, n: 'Agua bajita de la orilla', c: 'Agua bajita' },
+    rama1: { x: 37, y: 20, n: 'Las ramas', c: 'Ramas', dep: 'orilla' },
+    rama2: { x: 87, y: 13, n: 'Las ramas', c: 'Ramas', dep: 'alto' },
+    agua: { x: 10, y: 86, n: 'Agua abierta', c: 'Agua abierta' }
   };
-  const BASURA = [{ o: 'bolsa', n: 'Bolsa', x: 7, y: 66 }, { o: 'botella', n: 'Botella', x: 60, y: 89 }, { o: 'lata', n: 'Lata', x: 88, y: 70 }, { o: 'icopor', n: 'Icopor', x: 82, y: 91 }];
+  const BASURA = [{ o: 'bolsa', n: 'Bolsa', x: 7, y: 68 }, { o: 'botella', n: 'Botella', x: 22, y: 88 }, { o: 'lata', n: 'Lata', x: 76, y: 60 }, { o: 'icopor', n: 'Icopor', x: 6, y: 47 }];
   const NV = [
     { p: ['rojo', 'negro', 'blanco'], b: 0 },
     { p: ['rojo', 'negro', 'blanco', 'ostra', 'garza'], b: 0 },
@@ -59,7 +60,8 @@
     ['¡Reto final, sin pistas!', 'Los lugares ya no tienen nombre. Recuerda dónde vive cada uno.']
   ];
 
-  const escena = `<svg class="mg-escena" viewBox="0 0 400 440" aria-hidden="true" preserveAspectRatio="none">
+  // 2.23.0: el corte del manglar es una ilustración; si faltara, queda el dibujo plano de antes.
+  const escenaSVG = `<svg class="mg-escena" viewBox="0 0 400 440" aria-hidden="true" preserveAspectRatio="none">
     <rect width="400" height="440" fill="#DDEFE3"/><circle cx="318" cy="52" r="28" fill="#FFE58A"/>
     <path d="M150 440 L185 345 Q230 300 270 270 Q310 240 350 220 L400 205 V440 Z" fill="#B88A5A" stroke="${K}" stroke-width="3"/>
     <path d="M185 348 Q230 312 270 284 L278 312 Q238 340 204 372 Z" fill="#7B5A3C" opacity=".5"/>
@@ -67,6 +69,7 @@
     <path d="M0 232 H262" stroke="#FFF" stroke-width="4" stroke-dasharray="18 12" opacity=".7"/>
     <path d="M18 300c14-6 28 6 42 0M60 370c14-6 28 6 42 0M10 420c14-6 28 6 42 0" fill="none" stroke="#FFF" stroke-width="3" opacity=".35" stroke-linecap="round"/>
   </svg>`;
+  const escena = () => CH.hayImagen('juego', 'manglar') ? CH.ilus('juego', 'manglar', { cls: 'mg-escena' }) : escenaSVG;
 
   CH.registrarJuego({
     id: 'manglar', quien: 'tomas',
@@ -90,7 +93,7 @@
       const basura = BASURA.slice(0, cfg.b).map(b => ({ ...b, fuera: false }));
       let sel = null;
 
-      api.tablero.innerHTML = `<div class="mg" role="group" aria-label="Corte del manglar: agua a la izquierda, tierra alta a la derecha">${escena}
+      api.tablero.innerHTML = `<div class="mg" role="group" aria-label="Corte del manglar: agua a la izquierda, tierra alta a la derecha">${escena()}
         ${activos.map(k => { const L = LUGARES[k]; return `<button class="mg-lugar ${L.arbol ? 'arbol' : 'animal'}${L.x > 80 ? ' borde-der' : ''}" data-destino="${k}" style="left:${L.x}%;top:${L.y}%${L.w ? `;width:${L.w}%;height:${L.h}%` : ''}"><span class="mg-in"></span>${sinPistas ? '' : `<span class="mg-et" aria-hidden="true">${esc(L.c)}</span>`}</button>`; }).join('')}
         ${basura.map((b, i) => `<button class="mg-basura" data-basura="${i}" style="left:${b.x}%;top:${b.y}%" aria-label="Basura: ${esc(b.n)}. Toca para sacarla">${CH.objeto(b.o)}</button>`).join('')}</div>`;
       const muchas = fichas.length > 6, conSub = !sinPistas && api.n <= 4;

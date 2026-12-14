@@ -38,7 +38,7 @@
       let atrapadas = 0, idSig = 0, desde = 99, datoK = 0;
       const vivas = [];   // { el, c, x, y, fase, estado: 'baja'|'atascada'|'pasa' }
 
-      api.tablero.innerHTML = `<div class="arr ${api.quieto ? 'quieto' : ''}" data-arr>
+      api.tablero.innerHTML = `<div class="arr ${api.quieto ? 'quieto' : ''}${CH.hayImagen('juego', 'arroyo') ? ' pintado' : ''}" data-arr>
         <div class="arr-orilla izq" aria-hidden="true"></div><div class="arr-orilla der" aria-hidden="true"></div>
         <div class="arr-agua" aria-hidden="true"></div>
         <div class="arr-reja" aria-hidden="true"><span>Trampa</span></div>

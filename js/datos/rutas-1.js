@@ -13,26 +13,26 @@ CH.RUTAS.casa = [
         { t: '¡Uy! Ahí hay cosas que pueden tener otra vida.', quien: 'cocuyo', exp: 'sorprendido' },
         { t: 'Vamos a buscarlas antes de que se pierdan.', quien: 'cocuyo', exp: 'senalando' }
       ] },
-      { tipo: 'busca', pide: { t: 'Toca las 5 cosas que se pueden aprovechar.', x: 'Toca las 6 cosas que se pueden aprovechar. Ojo con las trampas.' },
+      { tipo: 'busca', fondo: 'casa-1-busca', ancla: 'fondo', pide: { t: 'Toca las 5 cosas que se pueden aprovechar.', x: 'Toca las 6 cosas que se pueden aprovechar. Ojo con las trampas.' },
         cosas: [
-          { o: 'botella', n: 'Botella de plástico', x: 12, y: 22, fx: 34, fy: 31, si: 1, e: 'El plástico limpio se aprovecha.' },
-          { o: 'lata', n: 'Lata', x: 62, y: 14, fx: 50, fy: 59, si: 1, e: 'El metal se recicla una y otra vez.' },
-          { o: 'frasco', n: 'Frasco de vidrio', x: 40, y: 48, fx: 42.5, fy: 43.5, si: 1, e: 'El vidrio limpio se recicla.' },
-          { o: 'periodico', n: 'Periódico seco', x: 76, y: 56, fx: 66.5, fy: 43.5, si: 1, e: 'El papel seco se recicla.' },
-          { o: 'yogurLimpio', n: 'Vaso de yogur enjuagado', x: 18, y: 66, fx: 24, fy: 60, si: 1, e: 'Enjuagado y seco, sirve.' },
-          { o: 'banano', n: 'Cáscara de banano', x: 50, y: 78, fx: 40, fy: 69, si: 0, e: 'Es orgánica: va a la verde, no se recicla.' },
-          { o: 'servilleta', n: 'Servilleta usada', x: 84, y: 30, fx: 74, fy: 61, si: 0, e: 'Sucia ya no se aprovecha.' }
+          { o: 'botella', n: 'Botella de plástico', x: 12, y: 22, fx: 16, fy: 80, si: 1, e: 'El plástico limpio se aprovecha.' },
+          { o: 'lata', n: 'Lata', x: 62, y: 14, fx: 27, fy: 66.5, p: 1, si: 1, e: 'El metal se recicla una y otra vez.' },
+          { o: 'frasco', n: 'Frasco de vidrio', x: 40, y: 48, fx: 40, fy: 78, si: 1, e: 'El vidrio limpio se recicla.' },
+          { o: 'periodico', n: 'Periódico seco', x: 76, y: 56, fx: 33, fy: 42, p: 1, si: 1, e: 'El papel seco se recicla.' },
+          { o: 'yogurLimpio', n: 'Vaso de yogur enjuagado', x: 18, y: 66, fx: 37, fy: 70, p: 1, si: 1, e: 'Enjuagado y seco, sirve.' },
+          { o: 'banano', n: 'Cáscara de banano', x: 50, y: 78, fx: 77, fy: 67, p: 1, si: 0, e: 'Es orgánica: va a la verde, no se recicla.' },
+          { o: 'servilleta', n: 'Servilleta usada', x: 84, y: 30, fx: 65, fy: 72, p: 1, si: 0, e: 'Sucia ya no se aprovecha.' }
         ],
         xcosas: [
-          { o: 'botella', n: 'Botella de plástico', x: 12, y: 22, fx: 34, fy: 31, si: 1, e: 'El plástico limpio se aprovecha.' },
-          { o: 'lata', n: 'Lata', x: 62, y: 14, fx: 46, fy: 57, si: 1, e: 'El metal se recicla una y otra vez.' },
-          { o: 'frasco', n: 'Frasco de vidrio', x: 40, y: 48, fx: 42.5, fy: 43.5, si: 1, e: 'El vidrio limpio se recicla.' },
-          { o: 'periodico', n: 'Periódico seco', x: 76, y: 56, fx: 66.5, fy: 43.5, si: 1, e: 'El papel seco se recicla.' },
-          { o: 'yogurLimpio', n: 'Vaso de yogur enjuagado', x: 18, y: 66, fx: 22, fy: 58, si: 1, e: 'Enjuagado y seco, sirve.' },
-          { o: 'cuaderno', n: 'Cuaderno viejo', x: 86, y: 78, fx: 77, fy: 66, si: 1, e: 'El papel del cuaderno se recicla.' },
-          { o: 'pizza', n: 'Caja de pizza con grasa', x: 50, y: 80, fx: 34, fy: 68, si: 0, e: 'La grasa daña el cartón: va a la negra.' },
-          { o: 'paquete', n: 'Paquete de papas', x: 84, y: 30, fx: 68, fy: 57, si: 0, e: 'Los empaques metalizados no se aprovechan.' },
-          { o: 'banano', n: 'Cáscara de banano', x: 30, y: 34, fx: 58, fy: 69, si: 0, e: 'Es orgánica: va a la verde.' }
+          { o: 'botella', n: 'Botella de plástico', x: 12, y: 22, fx: 16, fy: 80, si: 1, e: 'El plástico limpio se aprovecha.' },
+          { o: 'lata', n: 'Lata', x: 62, y: 14, fx: 27, fy: 66.5, p: 1, si: 1, e: 'El metal se recicla una y otra vez.' },
+          { o: 'frasco', n: 'Frasco de vidrio', x: 40, y: 48, fx: 40, fy: 78, si: 1, e: 'El vidrio limpio se recicla.' },
+          { o: 'periodico', n: 'Periódico seco', x: 76, y: 56, fx: 33, fy: 42, p: 1, si: 1, e: 'El papel seco se recicla.' },
+          { o: 'yogurLimpio', n: 'Vaso de yogur enjuagado', x: 18, y: 66, fx: 37, fy: 70, p: 1, si: 1, e: 'Enjuagado y seco, sirve.' },
+          { o: 'cuaderno', n: 'Cuaderno viejo', x: 86, y: 78, fx: 45, fy: 46, p: 1, si: 1, e: 'El papel del cuaderno se recicla.' },
+          { o: 'pizza', n: 'Caja de pizza con grasa', x: 50, y: 80, fx: 52, fy: 65.5, p: 1, si: 0, e: 'La grasa daña el cartón: va a la negra.' },
+          { o: 'paquete', n: 'Paquete de papas', x: 84, y: 30, fx: 68, fy: 63, p: 1, si: 0, e: 'Los empaques metalizados no se aprovechan.' },
+          { o: 'banano', n: 'Cáscara de banano', x: 30, y: 34, fx: 77, fy: 67, p: 1, si: 0, e: 'Es orgánica: va a la verde.' }
         ],
         cierre: { t: '¡Las encontraste todas! Si se separan, pueden volver a usarse.' } },
       { tipo: 'estima', pide: { t: 'En Colombia, de cada 10 kilos de basura, ¿cuántos crees que se aprovechan?' },
@@ -96,8 +96,8 @@ CH.RUTAS.casa = [
         { t: 'Se enjuaga con poquita agua, se deja secar y listo.', quien: 'cocuyo', exp: 'feliz' }
       ] },
       { tipo: 'ad', pide: { t: 'Mueve la cortina y compara las dos bolsas blancas.' },
-        antes: { r: 'Revuelta y sucia', img: 'ad-bolsa-antes', cielo: '#F3E1D3', esc: [{ o: 'bolsa', x: 30, y: 35, s: 40 }, { o: 'pizza', x: 12, y: 20, s: 22 }, { o: 'servigrasa', x: 62, y: 18, s: 20 }, { o: 'arroz', x: 64, y: 60, s: 20 }] },
-        despues: { r: 'Limpia y seca', img: 'ad-bolsa-despues', cielo: '#E8F3EA', esc: [{ o: 'bolsa', x: 30, y: 35, s: 40 }, { o: 'botella', x: 12, y: 20, s: 20 }, { o: 'periodico', x: 64, y: 18, s: 22 }, { o: 'lata', x: 66, y: 60, s: 18 }] },
+        antes: { r: 'Revuelta y sucia', img: 'ad-bolsa-antes', pos: '50% 80%', cielo: '#F3E1D3', esc: [{ o: 'bolsa', x: 30, y: 35, s: 40 }, { o: 'pizza', x: 12, y: 20, s: 22 }, { o: 'servigrasa', x: 62, y: 18, s: 20 }, { o: 'arroz', x: 64, y: 60, s: 20 }] },
+        despues: { r: 'Limpia y seca', img: 'ad-bolsa-despues', pos: '50% 80%', cielo: '#E8F3EA', esc: [{ o: 'bolsa', x: 30, y: 35, s: 40 }, { o: 'botella', x: 12, y: 20, s: 20 }, { o: 'periodico', x: 64, y: 18, s: 22 }, { o: 'lata', x: 66, y: 60, s: 18 }] },
         pregunta: { t: '¿Cuál bolsa le sirve a quien recicla?', ops: ['La revuelta y sucia', 'La limpia y seca'], r: 1, e: 'Lo aprovechable va limpio y seco. Así se puede vender y volver a usar.', fuente: 'limpioseco', casi: 'Fíjate en la comida pegada.' } },
       { tipo: 'juego', juego: 'banda', nivel: 1 },
       { tipo: 'vm', solo: 'experto', cartas: [
