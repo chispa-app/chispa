@@ -244,9 +244,9 @@ img.ilus-objeto { object-fit: contain; }
 .mi-inventor .respaldo-persona { width: 100%; border: 0; }
 /* El mapa ocupa todo el ancho y todo el alto libre entre la cabecera y la navegación; la tarjeta «Seguir» flota encima de su borde de abajo (árboles y casas de relleno). */
 .pantalla-mapa { container-type: inline-size; }
-.mapa-marco { flex: 1 0 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-height: calc(138cqw + 128px); max-height: calc(100cqw * 6450 / 3392); overflow: clip; background: #7FAE5A; }
+.mapa-marco { flex: 1 0 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-height: calc(138cqw + 128px); max-height: calc(100cqw * 2576 / 1449); overflow: clip; background: #7FAE5A; }
 .mapa-marco > .mapa, .mapa-marco > .flota-abajo { grid-area: 1 / 1; }
-.mapa { position: relative; align-self: start; width: 100%; aspect-ratio: 3392 / 6450; container-type: inline-size; }
+.mapa { position: relative; align-self: start; width: 100%; aspect-ratio: 1449 / 2576; container-type: inline-size; }
 .mapa-img { position: absolute; inset: 0; }
 .mapa-img img, .mapa-img svg { width: 100%; height: 100%; display: block; object-fit: cover; }
 .coc-mapa-pos { position: absolute; left: 50%; width: 17%; transform: translateX(-50%); z-index: 3; pointer-events: none; }
@@ -1423,7 +1423,7 @@ html:has(.nav) { scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom,
 .momento.sale { animation: m-sale .35s ease both; }
 @keyframes m-entra { from { opacity: 0; } }
 @keyframes m-sale { to { opacity: 0; } }
-.momento-mapa { position: absolute; left: 50%; top: 40%; width: min(130vw, 640px); aspect-ratio: 1400 / 2662; transform: translate(-50%, calc(-1 * var(--y))); }
+.momento-mapa { position: absolute; left: 50%; top: 40%; width: min(130vw, 640px); aspect-ratio: 1449 / 2576; transform: translate(-50%, calc(-1 * var(--y))); }
 .m-fin .momento-mapa { top: 50%; width: auto; height: 118vh; transform: translate(-50%, -50%); }
 .momento-mapa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .m-dia { --m-r: 0%; -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), #000 var(--m-r), transparent calc(var(--m-r) + 10%)); mask-image: radial-gradient(circle at var(--x) var(--y), #000 var(--m-r), transparent calc(var(--m-r) + 10%)); animation: m-abre 2.4s .6s cubic-bezier(.3,.7,.3,1) forwards; }
