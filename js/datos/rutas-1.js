@@ -225,7 +225,7 @@ CH.RUTAS.cuadra = [
           { o: 'botella', n: 'Botella de gaseosa', a: 'plastico', si: 'Al saco del plástico.', casi: 'Es transparente, pero no es vidrio: se dobla.' },
           { o: 'cuaderno', n: 'Cuaderno viejo', a: 'papel', si: 'Al saco del papel.', casi: 'Es de hojas. ¿Qué material es?' },
           { o: 'frasco', n: 'Frasco de mermelada', a: 'vidrio', si: 'Al saco del vidrio.', casi: 'Es duro y no se dobla. ¿De qué es?' },
-          { o: 'lata', n: 'Lata de atún', a: 'metal', si: 'Al saco del metal.', casi: 'Suena a metal cuando la golpeas.' },
+          { o: 'lataAtun', n: 'Lata de atún', a: 'metal', si: 'Al saco del metal.', casi: 'Suena a metal cuando la golpeas.' },
           { o: 'yogur', n: 'Vaso de yogur', a: 'plastico', si: 'Al saco del plástico.', casi: 'Es liviano y se dobla.' }
         ] },
       { tipo: 'juego', juego: 'reciclador', nivel: 1 },
@@ -240,8 +240,8 @@ CH.RUTAS.cuadra = [
       { tipo: 'une', pide: { t: 'Une cada material con lo que puede volver a ser.', x: 'Une cada material con lo que puede volver a ser. Ojo: uno no se recicla, se transforma de otra manera.' },
         pares: [
           { a: { o: 'vidrio', n: 'Botella de vidrio' }, b: { o: 'frasco', n: 'Un frasco nuevo' }, e: 'El vidrio se recicla sin fin.' },
-          { a: { o: 'periodico', n: 'Papel y cartón' }, b: { o: 'cuaderno', n: 'Papel reciclado' }, e: 'El papel vuelve a ser papel.' },
-          { a: { o: 'lata', n: 'Lata' }, b: { o: 'lata', n: 'Una lata nueva' }, e: 'El metal se funde y se vuelve a usar.' },
+          { a: { o: 'periodico', n: 'Papel y cartón' }, b: { o: 'papelReciclado', n: 'Papel reciclado' }, e: 'El papel vuelve a ser papel.' },
+          { a: { o: 'lata', n: 'Lata' }, b: { o: 'lataNueva', n: 'Una lata nueva' }, e: 'El metal se funde y se vuelve a usar.' },
           { a: { o: 'banano', n: 'Cáscaras' }, b: { o: 'abono', n: 'Abono para plantas' }, e: 'Lo orgánico se vuelve abono.' }
         ] },
       { tipo: 'vm', cartas: [

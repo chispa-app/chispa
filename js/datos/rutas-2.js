@@ -25,7 +25,7 @@ CH.RUTAS.arroyo = [
       { tipo: 'construye', pide: { t: 'Arma el medidor de lluvia de Lina.' }, modo: 'medidor',
         ranuras: [{ n: 'Recipiente', acepta: 'botella' }, { n: 'Escala', acepta: 'regla' }, { n: 'Lugar', acepta: 'patio' }],
         piezas: [
-          { id: 'botella', o: 'botella', n: 'Botella cortada' },
+          { id: 'botella', o: 'botellaCortada', n: 'Botella cortada' },
           { id: 'regla', o: 'reglaPegada', n: 'Regla pegada' },
           { id: 'patio', o: 'patio', n: 'Patio o ventana, a cielo abierto' },
           { id: 'arroyo', o: 'sumidero', n: 'Junto al arroyo', casi: '¡No! El medidor va en casa, nunca cerca del arroyo.' }

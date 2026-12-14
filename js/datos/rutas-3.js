@@ -129,7 +129,7 @@ CH.RUTAS.parque = [
         pares: [
           { a: { o: 'arbol', n: 'La copa' }, b: { o: 'banca', n: 'Sombra fresca' }, e: 'La copa tapa el sol.' },
           { a: { o: 'mangoArbol', n: 'Las ramas del mango' }, b: { o: 'mangoFruta', n: 'Fruta' }, e: '¡Mangos para el barrio!' },
-          { a: { o: 'ramas', n: 'Las ramas' }, b: { o: 'pajaro', n: 'Casa para las aves' }, e: 'Allí hacen sus nidos.' },
+          { a: { o: 'ramas', n: 'Las ramas' }, b: { o: 'casaAves', n: 'Casa para las aves' }, e: 'Allí hacen sus nidos.' },
           { a: { o: 'raices', n: 'Las raíces' }, b: { o: 'gota', n: 'Agua que entra al suelo' }, e: 'Ayudan a que la lluvia entre a la tierra.' }
         ] },
       { tipo: 'dato', pide: { t: '¿Qué parte de Barranquilla está cubierta por copas de árboles?' }, ops: ['2 %', '22 %', '72 %'], r: 1,
