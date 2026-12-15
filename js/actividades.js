@@ -187,11 +187,14 @@
     let i = (E.enCurso && E.enCurso.ep === ep.id) ? Math.min(E.enCurso.paso, pasos.length - 1) : 0;
     let errores = (E.enCurso && E.enCurso.ep === ep.id && E.enCurso.errores) || 0;
     let seguidos = 0, temporizador = null;
+    const fondoBase = CH.hayImagen('fondo', ep.id) ? ep.id : zona;
+    // 2.23.19: se cargan de una vez las poses de Cocuyo y la figura del vecino, para que al cambiar de paso no aparezcan en blanco.
+    if (!CH._precargado) { CH._precargado = (window.IMAGENES || []).filter(u => /^img\/(cocuyo\/.*\.webp|personajes\/personaje-[a-z-]+\.webp)$/.test(u)).map(u => { const im = new Image(); im.decoding = 'async'; im.src = u; return im; }); }
 
     function marco() {
       const dots = pasos.map((p, k) => `<li class="${k < i ? 'hecho' : k === i ? 'actual' : ''}"><span class="solo-lector">${k < i ? 'hecha' : k === i ? 'actual' : 'pendiente'}</span></li>`).join('');
-      return `<div class="ep" style="--z:${Z.color};--zt:${Z.tinta}">
-        <div class="ep-fondo" aria-hidden="true">${CH.fondo(CH.hayImagen('fondo', ep.id) ? ep.id : zona)}</div>
+      return `<div class="ep" data-ep="${ep.id}" style="--z:${Z.color};--zt:${Z.tinta}">
+        <div class="ep-fondo" aria-hidden="true" data-f="${fondoBase}">${CH.fondo(fondoBase)}</div>
         <div class="ep-barra">
           <button class="btn-redondo" data-pausa aria-label="Pausa">${CH.I.pausa}</button>
           <ol class="ep-progreso" aria-label="Actividad ${i + 1} de ${pasos.length}">${dots}</ol>
@@ -207,10 +210,25 @@
       clearTimeout(temporizador);
       E.enCurso = { ep: ep.id, paso: i, errores }; CH.guardar();
       const p = pasos[i];
-      CH.pintar(marco(), { clase: 'modo-ep' });
+      // 2.23.19: entre pasos del mismo episodio no se redibuja todo (el fondo grande se volvía a decodificar y la pantalla
+      // «se tildaba»). Se dejan quietos el fondo y la barra, y solo se cambian los puntos, el lienzo y la hoja.
+      const prev = CH.$main.querySelector('.ep[data-ep]');
+      if (prev && prev.dataset.ep === ep.id && !prev.classList.contains('con-juego') && CH.$main.className === 'modo-ep' && !document.querySelector('dialog,.dialogo')) {
+        CH.callar();
+        const nuevo = document.createElement('div'); nuevo.innerHTML = marco();
+        const n = nuevo.firstElementChild;
+        prev.querySelector('.ep-progreso').replaceWith(n.querySelector('.ep-progreso'));
+        prev.querySelector('h1').replaceWith(n.querySelector('h1'));
+        prev.querySelector('[data-lienzo]').replaceWith(n.querySelector('[data-lienzo]'));
+        prev.querySelector('[data-hoja]').replaceWith(n.querySelector('[data-hoja]'));
+        const f = prev.querySelector('.ep-fondo'); if (f && f.dataset.f !== fondoBase) { f.innerHTML = CH.fondo(fondoBase); f.dataset.f = fondoBase; }
+        const h = prev.querySelector('h1'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+      } else {
+        CH.pintar(marco(), { clase: 'modo-ep' });
+        CH.on('[data-pausa]', 'click', pausa);
+        CH.on('[data-voz]', 'click', () => CH.repetir());
+      }
       const ctx = crearCtx(p);
-      CH.on('[data-pausa]', 'click', pausa);
-      CH.on('[data-voz]', 'click', () => CH.repetir());
       (ACT[p.tipo] || ACT.desconocido)(p, ctx);
     }
 
@@ -231,7 +249,18 @@
         actor(l, quien = ctx.quien, exp = 'feliz') {
           const fig = quien === 'cocuyo' ? CH.cocuyo(exp, 'actor-fig') : CH.personaje(quien, 'actor-fig');
           const nombre = quien === 'cocuyo' ? 'Cocuyo' : (CH.PERSONAJES[quien] || {}).nombre || '';
-          lienzo.innerHTML = `<div class="actor"><div class="actor-cuerpo">${fig}</div>${l ? `<div class="globo-actor"><span class="quien" style="--c:${Z.color};--t:${Z.tinta}">${esc(nombre)}</span><p class="globo">${esc(T(l))}</p></div>` : ''}</div>`;
+          // 2.23.19: si el mismo personaje ya está en pantalla, solo se cambia la pose (cuando la imagen nueva ya está lista) y el texto del globo.
+          const ya = lienzo.querySelector(':scope > .actor'), viejo = ya && ya.querySelector('.actor-fig'), g = ya && ya.querySelector('.globo');
+          if (ya && viejo && viejo.tagName === 'IMG' && g && l && ya.dataset.quien === quien) {
+            const tmp = document.createElement('div'); tmp.innerHTML = fig; const nueva = tmp.firstElementChild;
+            if (nueva && nueva.tagName === 'IMG') {
+              g.textContent = T(l);
+              lienzo.querySelectorAll(':scope > :not(.actor)').forEach(x => x.remove());
+              if (nueva.getAttribute('src') !== viejo.getAttribute('src')) { const pre = new Image(); pre.src = nueva.getAttribute('src'); const poner = () => { if (viejo.isConnected) { viejo.src = pre.src; if (nueva.alt != null) viejo.alt = nueva.alt; } }; (pre.decode ? pre.decode() : Promise.resolve()).then(poner, poner); }
+              return;
+            }
+          }
+          lienzo.innerHTML = `<div class="actor" data-quien="${quien}"><div class="actor-cuerpo">${fig}</div>${l ? `<div class="globo-actor"><span class="quien" style="--c:${Z.color};--t:${Z.tinta}">${esc(nombre)}</span><p class="globo">${esc(T(l))}</p></div>` : ''}</div>`;
         },
         decir(l, quien, exp, fin) { ctx.actor(l, quien, exp); CH.hablar(l, fin); },
         acierto(el) { seguidos = 0; CH.sonido('bien'); if (el) CH.chispas(el, 10); },
@@ -315,7 +344,7 @@
     const cosas = CH.nivel(p, 'cosas'), meta = cosas.filter(c => c.si).length;
     let halladas = 0;
     // 2.13.0 (VIS-02): un paso puede traer su propio fondo (Techos 4 busca dentro de la casa, no en la azotea).
-    if (p.fondo && CH.hayImagen('fondo', p.fondo)) { const f = CH.$main.querySelector('.ep-fondo'); if (f) f.innerHTML = CH.fondo(p.fondo); }
+    if (p.fondo && CH.hayImagen('fondo', p.fondo)) { const f = CH.$main.querySelector('.ep-fondo'); if (f) { f.innerHTML = CH.fondo(p.fondo); f.dataset.f = p.fondo; } }
     ctx.lienzo.innerHTML = `<div class="busca" role="group" aria-label="${esc(T(p.pide))}">${cosas.map((c, j) =>
       // 2.23.0: con «p: 1» la cosa ya viene pintada en la ilustración; el botón es solo el punto que se toca.
       `<button class="busca-c${c.p && p.ancla === 'fondo' ? ' pintada' : ''}" style="left:${c.x}%;top:${c.y}%" data-j="${j}" aria-label="${esc(c.n)}">${c.p && p.ancla === 'fondo' ? '' : CH.ilus('objeto', c.o)}</button>`).join('')}</div>`;
