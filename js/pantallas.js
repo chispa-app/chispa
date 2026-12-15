@@ -118,7 +118,7 @@
     const zonas = CH.ZONAS.map(z => {
       const n = P.cuantos(z.id), t = P.total(z.id), e = estadoZona(z.id), abierta = e !== 'cerrada';
       const estado = e === 'completa' ? `<span class="badge" aria-hidden="true">${I.check}</span>` : e === 'cerrada' ? `<span class="badge cerrado" aria-hidden="true">${I.candado}</span>` : n ? `<span class="badge num" aria-hidden="true">${n}/${t}</span>` : '';
-      const desc = `${z.nombre}: ${e === 'completa' ? 'completa' : e === 'cerrada' ? (z.id === 'plaza' ? 'se abre al completar cuatro rutas' : 'se abre después del primer episodio') : n ? n + ' de ' + t + ' episodios' : 'sin empezar'}`;
+      const desc = `${z.nombre}: ${e === 'completa' ? 'completa' : e === 'cerrada' ? (z.id === 'plaza' ? 'se abre al completar las otras siete zonas' : 'se abre después del primer episodio') : n ? n + ' de ' + t + ' episodios' : 'sin empezar'}`;
       const persona = e === 'completa' && z.quien !== 'cocuyo' ? `<button class="vecino" data-vecino="${z.id}" aria-label="Hablar con ${esc(CH.PERSONAJES[z.quien].nombre)}">${CH.personaje(z.quien, 'vecino-img')}</button>` : '';
       return `<div class="zona-pin ${e} ${z.mapa.x < 50 ? 'izq' : 'der'}" data-pin="${z.id}" style="left:${z.mapa.x}%;top:${z.mapa.y}%;--z:${z.color};--zt:${z.tinta}">
         ${persona}
@@ -176,8 +176,19 @@
     CH.on('[data-cerrada]', 'click', ev => {
       ev.preventDefault();
       const z = ev.currentTarget.dataset.cerrada;
-      CH.hablar(z === 'plaza' ? { t: 'La plaza se abre cuando completes cuatro rutas.' } : { t: 'Primero termina tu primer episodio en la casa.' });
-      CH.anunciar(z === 'plaza' ? 'La plaza se abre cuando completes cuatro rutas.' : 'Primero termina tu primer episodio en la casa.');
+      if (z === 'plaza') {
+        const faltan = P.otrasZonas().filter(x => !P.completa(x.id)), n = faltan.length;
+        const t = `La Plaza se abre cuando completes las otras ${P.otrasZonas().length} zonas. Te ${n === 1 ? 'falta 1' : 'faltan ' + n}.`;
+        CH.dialogo(`<div class="plaza-cerrada"><span class="plaza-candado" aria-hidden="true">${I.candado}</span><h2 class="t-sub">La Plaza está cerrada</h2>
+          <p>Primero completa las otras ${P.otrasZonas().length} zonas del barrio. Allí te espera la feria de inventores y tu diploma.</p>
+          <p class="t-nota">Te ${n === 1 ? 'falta' : 'faltan'}: ${faltan.map(x => `<b>${esc(x.nombre)}</b>`).join(', ')}.</p>
+          <button class="btn btn-primario" data-cancelar>Entendido</button></div>`, 'La Plaza está cerrada');
+        document.querySelector('.dialogo [data-cancelar]').addEventListener('click', () => CH.cerrarDialogo());
+        CH.hablar({ t });
+        return;
+      }
+      CH.hablar({ t: 'Primero termina tu primer episodio en la casa.' });
+      CH.anunciar('Primero termina tu primer episodio en la casa.');
     });
     CH.on('[data-vecino]', 'click', ev => {
       const z = CH.zona(ev.currentTarget.dataset.vecino), s = CH.SORPRESAS.find(x => x.zona === z.id);

@@ -424,7 +424,9 @@
     algunEpisodio: () => Object.keys(CH.E.eps).length > 0,
     // 2.11.0: «Abrir todo (docentes)» en Adultos abre zonas, episodios y juegos, y quita el límite diario.
     todoAbierto: () => !!(CH.E.aj && CH.E.aj.abrirTodo),
-    abierta: z => P.todoAbierto() || z === 'casa' || (z === 'plaza' ? P.rutasCompletas() >= 4 : P.algunEpisodio()),
+    // 2.23.12: la Plaza (feria y diploma) se abre solo al completar las otras siete zonas.
+    otrasZonas: () => CH.ZONAS.filter(z => z.id !== 'plaza'),
+    abierta: z => P.todoAbierto() || z === 'casa' || (z === 'plaza' ? P.rutasCompletas() >= P.otrasZonas().length : P.algunEpisodio()),
     siguiente: z => (CH.RUTAS[z] || []).find(ep => !CH.E.eps[ep.id]) || null,
     epAbierto: id => { const [z, n] = id.split(/-(?=\d+$)/); const r = CH.RUTAS[z] || []; const i = r.findIndex(e => e.id === id); return P.abierta(z) && i >= 0 && (i === 0 || P.todoAbierto() || !!CH.E.eps[r[i - 1].id]); },
     estrellasEps: () => Object.values(CH.E.eps).reduce((a, e) => a + (e.estrellas || 0), 0),

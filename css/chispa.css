@@ -1846,3 +1846,8 @@ html[data-movimiento="menos"] .mg-pintura .mg-capa { transition: opacity .3s; tr
 /* 2.23.11 · Mi manglar: una ilustración por etapa. */
 .manglar-escena img.manglar-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .revela.manglar-escena:has(.manglar-img) { padding-bottom: 0; align-self: center; }
+/* 2.23.12 · Aviso de la Plaza cerrada. */
+.plaza-cerrada { text-align: center; }
+.plaza-candado { display: inline-grid; place-items: center; width: 64px; height: 64px; margin: 0 auto var(--e2); border-radius: 50%; background: var(--crema); border: var(--borde); }
+.plaza-candado svg { width: 30px; height: 30px; }
+.plaza-cerrada .btn { margin-top: var(--e3); width: 100%; }
