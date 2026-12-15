@@ -706,6 +706,9 @@
     const bichos = ETAPAS.slice(1, etapa + 1).map(x => x.especie).filter(sp => LUGAR[sp]).map(sp => { const [x, y, w] = LUGAR[sp]; return `<span class="mg-bicho mg-${sp}" style="left:${x}%;bottom:${y}%;width:${w}%">${CH.ilus('objeto', sp)}</span>`; }).join('');
     return `<div class="manglar-3d" role="img" aria-label="Tu manglar: ${esc(ETAPAS[etapa].n)}"><span class="mg-agua" aria-hidden="true"></span>${arboles}${bichos}</div>`;
   };
+  // 2.23.11: cada etapa es una ilustración propia (Gemini): el mangle crece y los animales llegan integrados en la escena.
+  const manglarArte = e => CH.hayImagen('escena', 'mimanglar-' + e) ? CH.ilus('escena', 'mimanglar-' + e, { cls: 'manglar-img', alt: 'Tu manglar: ' + ETAPAS[e].n })
+    : CH.hayImagen('fondo', 'cienaga') && CH.hayImagen('objeto', 'mangleRojo') ? manglar3D(e) : manglarSVG(e);
   S.manglar = () => {
     const e = CH.etapaManglar();
     if (e < 0) {
@@ -716,7 +719,7 @@
     const especies = ETAPAS.slice(1, e + 1).map(x => x.especie);
     CH.pintar(`<div class="pantalla"><div class="barra"><a class="btn-redondo" href="#casillero" aria-label="Volver">${I.atras}</a></div>
       <h1 class="t-titulo">Mi manglar</h1><p class="t-nota">Etapa ${e + 1} de ${ETAPAS.length}: ${esc(ETAPAS[e].n)}</p>
-      <div class="manglar-escena">${CH.hayImagen('fondo', 'cienaga') && CH.hayImagen('objeto', 'mangleRojo') ? manglar3D(e) : manglarSVG(e)}</div>
+      <div class="manglar-escena">${manglarArte(e)}</div>
       <p>Crece una etapa por cada día que abres chispa. Si no vienes, no se marchita: te espera.</p>
       <h2 class="t-sub">Quiénes llegaron</h2>
       <ul class="especies">${especies.length ? especies.map(s => `<li>${CH.ilus('objeto', s)}</li>`).join('') : '<li class="t-nota">Aún nadie. ¡Vuelve mañana!</li>'}</ul>
@@ -927,7 +930,7 @@
   // Siembra del manglar (Ciénaga 4).
   CH.ACT.siembra = (p, ctx) => {
     if (!CH.E.manglar) { CH.E.manglar = CH.hoy(); CH.guardar(); }
-    ctx.lienzo.innerHTML = `<div class="revela manglar-escena">${manglarSVG(Math.max(0, CH.etapaManglar()))}</div>`;
+    ctx.lienzo.innerHTML = `<div class="revela manglar-escena">${manglarArte(Math.max(0, CH.etapaManglar()))}</div>`;
     ctx.hoja.innerHTML = '<div data-acciones class="acciones"></div>';
     ctx.respuesta(true, '¡Sembraste tu manglar!', 'Crecerá un poquito cada día que vuelvas. Lo ves en el mapa, junto a la Ciénaga.');
     CH.sonido('enciende');

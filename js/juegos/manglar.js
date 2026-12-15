@@ -24,21 +24,25 @@
     pajaro: { o: 'pajaro', n: 'Pájaro', va: ['rama1', 'rama2'], e: 'Muchas aves hacen su nido en las ramas del manglar.', casi: 'Busca un lugar alto para su nido.' },
     medusa: { o: 'medusa', n: 'Medusa', va: ['agua'], e: 'Volvieron a la ciénaga de Mallorquín cuando se recuperó (El Heraldo, 2023).', casi: 'Flota en el agua abierta.' }
   };
-  // Lugares en el corte (porcentajes del dibujo de 400 × 440). dep: árbol que debe estar sembrado.
-  // 2.23.0: posiciones sobre el corte nuevo (Nano Banana 3): agua a la izquierda, barro en el medio, pasto a la derecha.
+  // Lugares en el corte (porcentajes del tablero de 400 × 440). dep: árbol que debe estar sembrado.
+  // 2.23.11: los tres mangles son parte de la ilustración (Gemini, al píxel con el corte vacío). Cada lugar quedó
+  // donde la ilustración pone ese árbol o ese hábitat, y todo guarda distancia para que nada quede encima de nada.
   const LUGARES = {
-    orilla: { x: 37, y: 45, w: 24, h: 32, n: 'La orilla, en el agua', c: 'Orilla', arbol: true },
-    adentro: { x: 62, y: 43, w: 20, h: 30, n: 'Más adentro, en el barro', c: 'Más adentro', arbol: true },
-    alto: { x: 87, y: 37, w: 20, h: 30, n: 'Lo más alto y seco', c: 'Lo más alto', arbol: true },
-    raiz1: { x: 28, y: 76, n: 'Entre raíces, bajo el agua', c: 'Raíces', dep: 'orilla' },
-    raiz2: { x: 44, y: 73, n: 'Entre raíces, bajo el agua', c: 'Raíces', dep: 'orilla' },
-    barro: { x: 64, y: 66, n: 'El barro', c: 'Barro', dep: 'adentro' },
-    bajito: { x: 16, y: 57, n: 'Agua bajita de la orilla', c: 'Agua bajita' },
-    rama1: { x: 37, y: 20, n: 'Las ramas', c: 'Ramas', dep: 'orilla' },
-    rama2: { x: 87, y: 13, n: 'Las ramas', c: 'Ramas', dep: 'alto' },
-    agua: { x: 10, y: 86, n: 'Agua abierta', c: 'Agua abierta' }
+    orilla: { x: 35.5, y: 50, w: 27, h: 28, n: 'La orilla, en el agua', c: 'Orilla', arbol: true },
+    adentro: { x: 63, y: 50, w: 25, h: 28, n: 'Más adentro, en el barro', c: 'Más adentro', arbol: true },
+    alto: { x: 89.5, y: 48, w: 19, h: 28, n: 'Lo más alto y seco', c: 'Lo más alto', arbol: true },
+    raiz1: { x: 30, y: 73, n: 'Entre raíces, bajo el agua', c: 'Raíces', dep: 'orilla' },
+    raiz2: { x: 48, y: 77, n: 'Entre raíces, bajo el agua', c: 'Raíces', dep: 'orilla' },
+    barro: { x: 66, y: 71, n: 'El barro', c: 'Barro', dep: 'adentro' },
+    bajito: { x: 11, y: 50, n: 'Agua bajita de la orilla', c: 'Agua bajita' },
+    rama1: { x: 36, y: 27, n: 'Las ramas', c: 'Ramas', dep: 'orilla', arriba: true },
+    rama2: { x: 89, y: 24, n: 'Las ramas', c: 'Ramas', dep: 'alto', arriba: true },
+    agua: { x: 10, y: 77, n: 'Agua abierta', c: 'Agua abierta' }
   };
-  const BASURA = [{ o: 'bolsa', n: 'Bolsa', x: 7, y: 68 }, { o: 'botella', n: 'Botella', x: 22, y: 88 }, { o: 'lata', n: 'Lata', x: 76, y: 60 }, { o: 'icopor', n: 'Icopor', x: 6, y: 47 }];
+  const BASURA = [{ o: 'bolsa', n: 'Bolsa', x: 10, y: 33 }, { o: 'botella', n: 'Botella', x: 86, y: 91 }, { o: 'lata', n: 'Lata', x: 86, y: 72 }, { o: 'icopor', n: 'Icopor', x: 64, y: 92 }];
+  // Cada mangle sembrado es una capa recortada de la misma ilustración: [izquierda, arriba, ancho, alto] en % del cuadro.
+  const CAPAS = { rojo: [21.78, 32.37, 30.42, 54.35], negro: [47.17, 35.6, 32.32, 38.82], blanco: [72.8, 31.64, 26.81, 31.45] };
+  const ARBOL_DE = { orilla: 'rojo', adentro: 'negro', alto: 'blanco' };
   const NV = [
     { p: ['rojo', 'negro', 'blanco'], b: 0 },
     { p: ['rojo', 'negro', 'blanco', 'ostra', 'garza'], b: 0 },
@@ -69,7 +73,9 @@
     <path d="M0 232 H262" stroke="#FFF" stroke-width="4" stroke-dasharray="18 12" opacity=".7"/>
     <path d="M18 300c14-6 28 6 42 0M60 370c14-6 28 6 42 0M10 420c14-6 28 6 42 0" fill="none" stroke="#FFF" stroke-width="3" opacity=".35" stroke-linecap="round"/>
   </svg>`;
-  const escena = () => CH.hayImagen('juego', 'manglar') ? CH.ilus('juego', 'manglar', { cls: 'mg-escena' }) : escenaSVG;
+  const conCapas = () => CH.hayImagen('juego', 'manglar') && Object.keys(CAPAS).every(k => CH.hayImagen('juego', 'manglar-' + k));
+  const escena = () => !CH.hayImagen('juego', 'manglar') ? escenaSVG
+    : `<div class="mg-pintura" aria-hidden="true">${CH.ilus('juego', 'manglar', { cls: 'mg-escena' })}${conCapas() ? Object.entries(CAPAS).map(([k, [x, y, w, h]]) => CH.ilus('juego', 'manglar-' + k, { cls: 'mg-capa mg-capa-' + k }).replace('<img', `<img style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"`)).join('') : ''}</div>`;
 
   CH.registrarJuego({
     id: 'manglar', quien: 'tomas',
@@ -94,17 +100,19 @@
       let sel = null;
 
       api.tablero.innerHTML = `<div class="mg" role="group" aria-label="Corte del manglar: agua a la izquierda, tierra alta a la derecha">${escena()}
-        ${activos.map(k => { const L = LUGARES[k]; return `<button class="mg-lugar ${L.arbol ? 'arbol' : 'animal'}${L.x > 80 ? ' borde-der' : ''}" data-destino="${k}" style="left:${L.x}%;top:${L.y}%${L.w ? `;width:${L.w}%;height:${L.h}%` : ''}"><span class="mg-in"></span>${sinPistas ? '' : `<span class="mg-et" aria-hidden="true">${esc(L.c)}</span>`}</button>`; }).join('')}
+        ${activos.map(k => { const L = LUGARES[k]; return `<button class="mg-lugar ${L.arbol ? 'arbol' : 'animal'}${L.x > 80 ? ' borde-der' : ''}${L.arriba ? ' arriba' : ''}" data-destino="${k}" style="left:${L.x}%;top:${L.y}%${L.w ? `;width:${L.w}%;height:${L.h}%` : ''}"><span class="mg-in"></span>${sinPistas ? '' : `<span class="mg-et" aria-hidden="true">${esc(L.c)}</span>`}</button>`; }).join('')}
         ${basura.map((b, i) => `<button class="mg-basura" data-basura="${i}" style="left:${b.x}%;top:${b.y}%" aria-label="Basura: ${esc(b.n)}. Toca para sacarla">${CH.objeto(b.o)}</button>`).join('')}</div>`;
       const muchas = fichas.length > 6, conSub = !sinPistas && api.n <= 4;
       api.ctrl.innerHTML = `<div class="mg-fichas ${muchas ? 'muchas' : ''}" role="group" aria-label="Fichas">${fichas.map(f => `<button class="ficha mg-ficha" data-f="${f.k}" aria-pressed="false" style="touch-action:none">${CH.ilus('objeto', f.o)}<span>${esc(f.n)}${f.sub && conSub ? `<small>${esc(f.sub)}</small>` : ''}</span></button>`).join('')}</div>`;
 
+      const capas = conCapas();
       const disponible = k => { const d = LUGARES[k].dep; return !d || ocupado[d]; };
       function pintarLugares() {
         api.tablero.querySelectorAll('.mg-lugar').forEach(b => {
           const k = b.dataset.destino, f = ocupado[k], abre = disponible(k);
           b.classList.toggle('lleno', !!f); b.classList.toggle('espera', !abre && !f);
-          b.querySelector('.mg-in').innerHTML = f ? CH.ilus('objeto', f.o) : '';
+          b.querySelector('.mg-in').innerHTML = f && !(capas && LUGARES[k].arbol) ? CH.ilus('objeto', f.o) : '';
+          if (capas && LUGARES[k].arbol) api.tablero.querySelector('.mg').classList.toggle('con-' + ARBOL_DE[k], !!f);
           b.setAttribute('aria-label', `${LUGARES[k].n}: ${f ? f.n : abre ? 'vacío' : 'se abre cuando siembres su árbol'}`);
         });
         const faltan = fichas.filter(f => !f.puesta).length + basura.filter(b => !b.fuera).length;

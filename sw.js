@@ -1,6 +1,6 @@
 /* chispa · service worker: guarda la app y sus ilustraciones para que abra sin internet. No envía nada a ningún lado. */
 'use strict';
-const VERSION = 'chispa-v2.23.10';
+const VERSION = 'chispa-v2.23.11';
 const VOZ = 'chispa-voz-1';
 importScripts('js/imagenes.js', 'js/audios.js');
 const NUCLEO = ['./', './index.html', './manifest.webmanifest', './css/chispa.min.css',
@@ -14,7 +14,7 @@ const IMGS = (self.IMAGENES || []).map(u => './' + u);
 // 2.11.0 (COD-01): el núcleo va en el caché de la versión; las ilustraciones van en un caché aparte que no se borra
 // al publicar una versión nueva. Se guardan una por una, de a 6, y si alguna falla la instalación sigue: esa imagen
 // se guarda la primera vez que se vea. Si se cambia el dibujo de una imagen sin cambiarle el nombre, subir IMG.
-const IMG = 'chispa-img-9';
+const IMG = 'chispa-img-10';
 const guardarImagenes = () => caches.open(IMG).then(c => {
   const cola = IMGS.slice();
   const uno = () => { const u = cola.shift(); if (!u) return Promise.resolve();

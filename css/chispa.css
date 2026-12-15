@@ -1815,10 +1815,10 @@ html[data-movimiento="menos"] .circ .ranura { animation: none !important; }
   repeating-linear-gradient(90deg, #FFF6DC 0 10px, transparent 10px 20px) center / 100% 4px no-repeat,
   radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.5px) 0 0 / 7px 7px,
   radial-gradient(rgba(0,0,0,.2) 1px, transparent 1.5px) 3px 4px / 9px 9px, #66626D; }
-.sb-c.t-calle.v-e, .sb-c.t-cancha.v-e, .sb-c.t-cables.v-e { margin-right: -1.5px; border-top-right-radius: 0; border-bottom-right-radius: 0; }
-.sb-c.t-calle.v-o, .sb-c.t-cancha.v-o, .sb-c.t-cables.v-o { margin-left: -1.5px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
-.sb-c.t-cancha.v-s, .sb-c.t-cables.v-s { margin-bottom: -1.5px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-.sb-c.t-cancha.v-n, .sb-c.t-cables.v-n { margin-top: -1.5px; border-top-left-radius: 0; border-top-right-radius: 0; }
+.sb-c.t-calle.v-e, .sb-c.t-cancha.v-e { margin-right: -1.5px; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.sb-c.t-calle.v-o, .sb-c.t-cancha.v-o { margin-left: -1.5px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.sb-c.t-cancha.v-s { margin-bottom: -1.5px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.sb-c.t-cancha.v-n { margin-top: -1.5px; border-top-left-radius: 0; border-top-right-radius: 0; }
 /* Cancha de microfútbol: arcilla, líneas blancas por fuera, línea del medio y círculo central donde se juntan. */
 .sb-c.t-cancha { --lt: 3px; --lr: 3px; --lb: 3px; --ll: 3px; --cx: -100%; --cy: -100%; border-radius: 5px; background:
   radial-gradient(circle at var(--cx) var(--cy), transparent 0 30%, #FFF4E2 30% 35%, transparent 35%),
@@ -1827,10 +1827,22 @@ html[data-movimiento="menos"] .circ .ranura { animation: none !important; }
 .sb-c.t-cancha.v-n { --lt: 0px; } .sb-c.t-cancha.v-e { --lr: 1.5px; } .sb-c.t-cancha.v-s { --lb: 0px; } .sb-c.t-cancha.v-o { --ll: 1.5px; }
 .sb-c.t-cancha.v-e.v-s { --cx: 100%; --cy: 100%; } .sb-c.t-cancha.v-o.v-s { --cx: 0%; --cy: 100%; }
 .sb-c.t-cancha.v-e.v-n { --cx: 100%; --cy: 0%; } .sb-c.t-cancha.v-o.v-n { --cx: 0%; --cy: 0%; }
-/* Cables: tendidos de poste a poste, por encima del pasto. */
-.sb-cables { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; overflow: visible; pointer-events: none; }
-.sb-cables path { fill: none; stroke: #2B211D; stroke-width: 2.2; vector-effect: non-scaling-stroke; }
-.sb-c.t-cables .sb-ico { z-index: 1; width: 82%; height: 82%; }
 /* Lugares calientes y frescos. */
 .sb-c.t-lugar { background: linear-gradient(#FCEDD6, #F2D5AE); }
 .sb-c.t-lugar.fresco { background: linear-gradient(#E2F2E6, #C6E4CF); }
+
+/* ---------- 2.23.11 · Manglar vivo: los mangles sembrados son parte de la ilustración ---------- */
+.mg-pintura { position: absolute; top: 0; bottom: 0; left: -5%; width: 110%; pointer-events: none; }
+.mg-pintura img.mg-escena { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mg-pintura .mg-capa { position: absolute; max-width: none; opacity: 0; transform: translateY(3%) scale(.94); transform-origin: 50% 90%; transition: opacity .7s ease, transform .9s cubic-bezier(.2,.9,.3,1.15); }
+.mg.con-rojo .mg-capa-rojo, .mg.con-negro .mg-capa-negro, .mg.con-blanco .mg-capa-blanco { opacity: 1; transform: none; }
+.mg-pintura ~ .mg-lugar.arbol.lleno { background: transparent; border: 0; }
+html[data-movimiento="menos"] .mg-pintura .mg-capa { transition: opacity .3s; transform: none; }
+@media (prefers-reduced-motion: reduce) { .mg-pintura .mg-capa { transition: opacity .3s; transform: none; } }
+.mg-pintura ~ .mg-lugar .mg-et { line-height: 1.12; text-align: center; text-wrap: balance; width: max-content; }
+.mg-pintura ~ .mg-lugar.animal .mg-et { white-space: normal; max-width: 66px; font-size: 11.5px; padding: 1px 6px; }
+.mg-pintura ~ .mg-lugar.arbol .mg-et { white-space: normal; max-width: calc(100% - 6px); padding: 1px 6px; }
+.mg-pintura ~ .mg-lugar.arriba .mg-et { top: auto; bottom: calc(100% + 2px); }
+/* 2.23.11 · Mi manglar: una ilustración por etapa. */
+.manglar-escena img.manglar-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.revela.manglar-escena:has(.manglar-img) { padding-bottom: 0; align-self: center; }
