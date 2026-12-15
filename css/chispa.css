@@ -1880,14 +1880,14 @@ html[data-movimiento="menos"] .sello-halo { animation: none; }
 @media (prefers-reduced-motion: reduce) { .sello-halo { animation: none; } }
 
 /* ---------- 2.23.14 · Marcos del avatar ilustrados (Gemini): cada uno con su tema ---------- */
-.marco-cocuyo { --marco-img: url(../img/marcos/cocuyo.webp); --esc: 1.7; }
-.marco-manglar { --marco-img: url(../img/marcos/manglar.webp); --esc: 1.7; }
-.marco-arroyo { --marco-img: url(../img/marcos/arroyo.webp); --esc: 1.7; }
-.marco-sol { --marco-img: url(../img/marcos/sol.webp); --esc: 1.7; }
-.marco-feria { --marco-img: url(../img/marcos/feria.webp); --esc: 1.7; }
+.marco-cocuyo { --marco-img: url(../img/marcos/cocuyo.webp); }
+.marco-manglar { --marco-img: url(../img/marcos/manglar.webp); }
+.marco-arroyo { --marco-img: url(../img/marcos/arroyo.webp); }
+.marco-sol { --marco-img: url(../img/marcos/sol.webp); }
+.marco-feria { --marco-img: url(../img/marcos/feria.webp); }
 .mi-inventor[class*="marco-"], .marco-av, .marco-muestra { position: relative; overflow: visible !important; border: 0 !important; background: var(--crema) !important; box-shadow: none !important; border-radius: 50%; isolation: isolate; }
 .mi-inventor[class*="marco-"] img, .marco-av img, .marco-muestra img { border-radius: 50%; }
-.mi-inventor[class*="marco-"]::after, .marco-av::after, .marco-muestra::after { content: ""; position: absolute; inset: calc(50% - var(--esc, 1.8) * 50%); z-index: 2; pointer-events: none;
+.mi-inventor[class*="marco-"]::after, .marco-av::after, .marco-muestra::after { content: ""; position: absolute; inset: calc(50% - 2 * 50%); z-index: 2; pointer-events: none;
   background: var(--marco-img) center / contain no-repeat; filter: drop-shadow(0 2px 3px rgba(43,33,29,.25)); }
 .marco-muestra { margin: 18px auto 22px !important; width: 56px !important; height: 56px !important; }
 .casillero-yo .marco-av { margin: 22px 26px 22px 18px; flex-basis: 92px; width: 92px; height: 92px; }
