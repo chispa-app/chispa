@@ -1896,7 +1896,7 @@ html[data-movimiento="menos"] .sello-halo { animation: none; }
 .tapa-frente.con-arte { justify-content: space-between; gap: 6px; padding: 18px 18px 18px 38px;
   background:
     linear-gradient(180deg, rgba(28,20,44,.55) 0%, rgba(28,20,44,0) 26%, rgba(28,20,44,0) 64%, rgba(28,20,44,.82) 100%),
-    url(../img/fondos/fondo-portada-album.webp) 56% 100% / auto 109% no-repeat, var(--noche); }
+    url(../img/fondos/fondo-portada-album.webp) 56% 38% / cover no-repeat, var(--noche); }
 .tapa-frente.con-arte .libro-medalla, .tapa-frente.con-arte .libro-pegado { display: none; }
 .tapa-frente.con-arte .tapa-costura { border-color: rgba(255,214,77,.4); }
 .tapa-frente.con-arte .libro-sello { min-height: 22px; font-size: 10.5px; padding: 0 10px; }
