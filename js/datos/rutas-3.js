@@ -60,7 +60,7 @@ CH.RUTAS.techos = [
     cromo: { t: 'Día y noche', o: 'bateria', dato: 'Casi 1 de cada 5 partes de la capacidad eléctrica ya viene del sol y del viento.', f: 'minenergia' },
     pasos: [
       { tipo: 'arrastra', etiqueta: 'Elige', pide: { t: '¿Qué energía usamos en cada momento?' }, pregunta: '¿Qué la aprovecha mejor?',
-        destinos: [{ id: 'panel', n: 'Panel solar', o: 'panel' }, { id: 'molino', n: 'Molino de viento', o: 'molino' }, { id: 'bateria', n: 'Batería', o: 'bateria' }],
+        destinos: [{ id: 'panel', n: 'Panel solar', sub: 'Capta la luz del sol', dib: 'energia' }, { id: 'molino', n: 'Molino de viento', sub: 'Gira con el viento', dib: 'energia' }, { id: 'bateria', n: 'Batería', sub: 'Guarda energía', dib: 'energia' }],
         cosas: [
           { o: 'sol', n: 'Mediodía con mucho sol', a: 'panel', si: 'Con sol, el panel produce electricidad.', casi: '¿Qué aprovecha la luz del sol?' },
           { o: 'luna', n: 'De noche, sin sol', a: 'bateria', si: 'La batería guardó la energía del día.', casi: 'De noche no hay sol. ¿Qué guardó energía?' },

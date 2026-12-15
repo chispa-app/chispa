@@ -84,13 +84,23 @@
         return on;
       }
 
+      // 2.23.9: cables por capas (borde, funda de goma con brillo, núcleo que se enciende con un pulso que corre),
+      // conector metálico en cada punta y caja de empalme con tornillos y bombillito testigo en los cruces.
       const brazo = d => `<path d="M50 50 L${[50, 100, 50, 0][d]} ${[0, 50, 100, 50][d]}"/>`;
+      const enchufe = d => `<rect x="41" y="0" width="18" height="9" rx="2.5" transform="rotate(${d * 90} 50 50)"/><path d="M41.5 4.5 H58.5" transform="rotate(${d * 90} 50 50)"/>`;
+      const CASA_IMG = CH.hayImagen('objeto', 'casaApagada') && CH.hayImagen('objeto', 'casaEncendida');
       function svgCelda(i, on) {
-        const m = con[i];
-        const brazos = bits(m).map(brazo).join('');
-        const centro = casas.has(i) || fuentes.has(i) ? '' : `<circle cx="50" cy="50" r="${bits(m).length > 2 ? 11 : 8}" class="nudo"/>`;
-        return `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="brazos" style="transform:rotate(${visual[i] * 90}deg)"><g class="cable-borde">${brazos}</g><g class="cable">${brazos}</g>${centro}</g></svg>
-          ${casas.has(i) ? `<span class="red-casa">${casaSVG(on.has(i))}</span>` : ''}${fuentes.has(i) ? `<span class="red-fuente">${CH.objeto(fuentes.get(i))}</span>` : ''}`;
+        const m = con[i], b = bits(m);
+        const brazos = b.map(brazo).join('');
+        const especial = casas.has(i) || fuentes.has(i);
+        const centro = especial ? '' : b.length > 2
+          ? `<g class="empalme"><rect x="33" y="33" width="34" height="34" rx="8"/><circle class="tornillo" cx="40" cy="40" r="2.6"/><circle class="tornillo" cx="60" cy="60" r="2.6"/><circle class="testigo" cx="60" cy="40" r="4"/></g>`
+          : `<g class="abrazadera"><circle cx="50" cy="50" r="10.5"/><circle class="tornillo" cx="50" cy="50" r="3"/></g>`;
+        const casa = !casas.has(i) ? '' : CASA_IMG
+          ? `<span class="red-casa con-img"><img class="casa-off" src="${CH.rutaImg('objeto', 'casaApagada')}" alt="" draggable="false"><img class="casa-on" src="${CH.rutaImg('objeto', 'casaEncendida')}" alt="" draggable="false"></span>`
+          : `<span class="red-casa">${casaSVG(on.has(i))}</span>`;
+        return `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="brazos" style="transform:rotate(${visual[i] * 90}deg)"><g class="cable-borde">${brazos}</g><g class="cable">${brazos}</g><g class="cable-brillo">${brazos}</g><g class="cable-nucleo">${brazos}</g><g class="enchufes">${b.map(enchufe).join('')}</g>${centro}</g></svg>
+          ${casa}${fuentes.has(i) ? `<span class="red-fuente">${CH.objeto(fuentes.get(i))}</span>` : ''}`;
       }
       const casaSVG = luz => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22 24 7l18 15v19H6z" fill="${luz ? '#FFF0D6' : '#CBBBA6'}" stroke="#2B211D" stroke-width="2.5" stroke-linejoin="round"/><rect x="12" y="25" width="8" height="8" rx="1.5" fill="${luz ? '#FFD34D' : '#5E5560'}" stroke="#2B211D" stroke-width="2"/><rect x="28" y="25" width="8" height="8" rx="1.5" fill="${luz ? '#FFD34D' : '#5E5560'}" stroke="#2B211D" stroke-width="2"/><path d="M21 41v-6h6v6" fill="#E85D2A" stroke="#2B211D" stroke-width="2"/></svg>`;
       function etiqueta(i, on) {
@@ -102,7 +112,7 @@
         return `Fila ${r}, columna ${c}: ${tipo}${sale}${!casas.has(i) && !fuentes.has(i) ? (on.has(i) ? ', con energía' : ', sin energía') : ''}${girable(i) ? '. Toca para girar' : ''}`;
       }
 
-      api.tablero.innerHTML = `<div class="red" style="--cols:${C};--filas:${F}" role="group" aria-label="Red de cables del barrio">${con.map((_, i) => `<button class="red-c ${fuentes.has(i) ? 'fuente' : ''} ${casas.has(i) ? 'casa' : ''}" data-i="${i}" ${girable(i) ? '' : 'aria-disabled="true"'}></button>`).join('')}</div>`;
+      api.tablero.innerHTML = `<div class="red${api.quieto ? ' quieto' : ''}" style="--cols:${C};--filas:${F}" role="group" aria-label="Red de cables del barrio">${con.map((_, i) => `<button class="red-c ${fuentes.has(i) ? 'fuente' : ''} ${casas.has(i) ? 'casa' : ''}" data-i="${i}" ${girable(i) ? '' : 'aria-disabled="true"'}></button>`).join('')}</div>`;
       api.ctrl.innerHTML = `<div class="red-datos"><span><b data-giros>0</b> giros</span><span><b data-luz>0</b> de ${casas.size} casas con luz</span></div>`;
       const celdas = [...api.tablero.querySelectorAll('.red-c')];
       let antes = 0;
@@ -113,7 +123,7 @@
           if (primera) el.innerHTML = svgCelda(i, on);
           else {
             const g = el.querySelector('.brazos'); if (g) g.style.transform = `rotate(${visual[i] * 90}deg)`;
-            const ca = el.querySelector('.red-casa'); if (ca) ca.innerHTML = casaSVG(on.has(i));
+            const ca = el.querySelector('.red-casa:not(.con-img)'); if (ca) ca.innerHTML = casaSVG(on.has(i));
           }
           el.classList.toggle('on', on.has(i));
           el.setAttribute('aria-label', etiqueta(i, on));
