@@ -1912,3 +1912,6 @@ html[data-movimiento="menos"] .sello-halo { animation: none; }
 .acc.pronto { cursor: default; }
 .tarjeta.pronto-aviso { flex-direction: row; text-align: left; }
 .pronto-aviso > :first-child { width: 64px !important; height: auto; flex: 0 0 64px; margin: 0; }
+/* 2.23.20: sin zoom por doble toque (molestaba al tocar rápido). Se sigue pudiendo pellizcar para agrandar, por accesibilidad. */
+html, body { touch-action: manipulation; }
+button, a, input, label, select, textarea, [role="button"] { touch-action: manipulation; }
