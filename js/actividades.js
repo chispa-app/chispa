@@ -76,41 +76,65 @@
   const saco = d => `<button class="destino caneca-t saco-t saco-${d.id}" data-destino="${d.id}" style="--cc:${(SACO_C[d.id] || SACO_C.plastico).franja}">${sacoSVG(d.id)}<b>${esc(d.n)}</b>${d.sub ? `<span>${esc(d.sub)}</span>` : ''}</button>`;
   // 2.23.9: panel, molino y batería ilustrados (zona Techos), con el mismo trazo de canecas y sacos.
   const ENERGIA_C = { panel: '#E8A21A', molino: '#3C9AD6', bateria: '#3E9A52' };
+  // 2.23.21: los tres dibujos de energía, redibujados con más detalle y cariño (mismo estilo, mismo tamaño).
   const ENERGIA = {
-    panel: `<ellipse cx="24" cy="53.2" rx="17" ry="2.4" fill="#000" opacity=".14"/>
-      <g transform="translate(1.4 -1.8)"><g stroke="${K}" stroke-width="1.6" stroke-linecap="round"><path d="M39.2 3.2 V5.4 M39.2 16.6 V18.8 M31.4 11 H33.6 M44.8 11 H47 M33.7 5.5 L35.2 7 M43.2 15 L44.7 16.5 M43.2 7 L44.7 5.5 M33.7 16.5 L35.2 15"/></g>
-      <circle cx="39.2" cy="11" r="4.4" fill="#FFC94D" stroke="${K}" stroke-width="1.6"/><circle cx="37.9" cy="9.7" r="1.3" fill="#FFF3C4"/></g>
-      <path d="M15.5 43.4 V50.5 M39.5 35.8 V50.5 M15.5 47.2 L39.5 45.2" fill="none" stroke="#8E9AA6" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M15.5 43.4 V50.5 M39.5 35.8 V50.5" fill="none" stroke="${K}" stroke-width="1" stroke-linecap="round" opacity=".55"/>
-      <path d="M11 51 H44" stroke="${K}" stroke-width="2" stroke-linecap="round"/>
-      <path d="M13.5 44 L42.5 35 L42.5 37.4 L13.5 46.4 Z" fill="#B9C3CC" stroke="${K}" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M5.5 24.5 L33.5 16.5 L42.5 35 L13.5 44 Z" fill="#DCE3EA" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M6.59 24.83 L32.91 17.31 L41.38 34.7 L14.12 43.16 Z" fill="#2E5EA8"/>
-      <path d="M12.5 22.5 L20.75 41.75 M19.5 20.5 L28 39.5 M26.5 18.5 L35.25 37.25 M8.17 31 L36.5 22.67 M10.83 37.5 L39.5 28.83" stroke="#9EC2EE" stroke-width="1.1" fill="none"/>
-      <path d="M10.54 23.06 L15.02 21.78 L19.3 42.2 L14.08 43.82 Z" fill="#FFFFFF" opacity=".28"/>
-      <path d="M6.59 24.83 L32.91 17.31" stroke="#FFFFFF" stroke-width="1" opacity=".6"/>`,
-    molino: `<ellipse cx="24" cy="53.2" rx="16" ry="2.4" fill="#000" opacity=".14"/>
-      <g fill="none" stroke="#7CC3EA" stroke-width="2" stroke-linecap="round"><path d="M2.5 22 Q8 19.5 12.5 22"/><path d="M4.5 29 Q11 26.5 15.5 29.5"/><path d="M36.5 34 Q41 31.5 45.5 34"/></g>
-      <path d="M9 51 Q24 44.5 39 51 Z" fill="#8BC46A" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M22.6 19 L25.4 19 L26.8 49 L21.2 49 Z" fill="#F4F6F8" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M24.6 20 L25.6 48.4" stroke="#C9D2DA" stroke-width="1.6" stroke-linecap="round"/>
-      <rect x="21" y="14.8" width="8" height="4.8" rx="2.2" fill="#E3E8ED" stroke="${K}" stroke-width="1.8"/>
-      <g fill="#FFFFFF" stroke="${K}" stroke-width="1.8" stroke-linejoin="round">
-        <path d="M24 17.2 C22.4 12 22.5 6 24 1.8 C25.9 6 25.9 12 24 17.2 Z"/>
-        <path d="M24 17.2 C22.4 12 22.5 6 24 1.8 C25.9 6 25.9 12 24 17.2 Z" transform="rotate(120 24 17.2)"/>
-        <path d="M24 17.2 C22.4 12 22.5 6 24 1.8 C25.9 6 25.9 12 24 17.2 Z" transform="rotate(240 24 17.2)"/>
+    panel: `<ellipse cx="24" cy="53.4" rx="19" ry="2.4" fill="#000" opacity=".14"/>
+      <g transform="translate(37.6 9.6)">
+        <circle r="9.2" fill="#FFE27A" opacity=".45"/>
+        <g stroke="${K}" stroke-width="1.5" stroke-linecap="round"><path d="M0 -8.6 V-6.6 M0 6.6 V8.6 M-8.6 0 H-6.6 M6.6 0 H8.6 M-6.1 -6.1 L-4.7 -4.7 M4.7 4.7 L6.1 6.1 M4.7 -4.7 L6.1 -6.1 M-6.1 6.1 L-4.7 4.7"/></g>
+        <circle r="4.8" fill="#FFC94D" stroke="${K}" stroke-width="1.6"/>
+        <circle cx="-1.6" cy="-1.6" r="1.4" fill="#FFF3C4"/>
+        <circle cx="-1.5" cy=".2" r=".55" fill="${K}"/><circle cx="1.5" cy=".2" r=".55" fill="${K}"/>
+        <path d="M-1.4 1.8 Q0 3 1.4 1.8" fill="none" stroke="${K}" stroke-width=".8" stroke-linecap="round"/>
       </g>
-      <g stroke="#C9D2DA" stroke-width="1" stroke-linecap="round" fill="none"><path d="M24.7 15.4 C25.2 11.5 25.1 7.5 24.4 4.4"/><path d="M24.7 15.4 C25.2 11.5 25.1 7.5 24.4 4.4" transform="rotate(120 24 17.2)"/><path d="M24.7 15.4 C25.2 11.5 25.1 7.5 24.4 4.4" transform="rotate(240 24 17.2)"/></g>
-      <circle cx="24" cy="17.2" r="2.6" fill="#FFC94D" stroke="${K}" stroke-width="1.8"/>`,
-    bateria: `<ellipse cx="24" cy="53.2" rx="15" ry="2.4" fill="#000" opacity=".14"/>
-      <rect x="14.5" y="8.6" width="6.4" height="5" rx="1.2" fill="#B9C3CC" stroke="${K}" stroke-width="1.8"/><rect x="27.1" y="8.6" width="6.4" height="5" rx="1.2" fill="#B9C3CC" stroke="${K}" stroke-width="1.8"/>
-      <path d="M17.7 4.2 V7 M16.3 5.6 H19.1" stroke="${K}" stroke-width="1.5" stroke-linecap="round"/><path d="M28.9 5.6 H31.7" stroke="${K}" stroke-width="1.5" stroke-linecap="round"/>
-      <rect x="9.5" y="12.4" width="29" height="38.6" rx="5" fill="#5DBB63" stroke="${K}" stroke-width="2.2"/>
-      <path d="M34.6 15.4 V47.6" stroke="#3C8F44" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-      <path d="M13 16 V47" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".4"/>
-      <rect x="15" y="17" width="18" height="29.4" rx="3" fill="#24412E" stroke="${K}" stroke-width="1.6"/>
-      <path d="M25.6 19.4 L20.4 27 H24 L22.4 32.6 L28 25 H24.2 Z" fill="#FFC94D" stroke="${K}" stroke-width="1.2" stroke-linejoin="round"/>
-      <g fill="#8EE07D" stroke="#1C3324" stroke-width=".8"><rect x="17.6" y="35" width="12.8" height="2.6" rx="1"/><rect x="17.6" y="39" width="12.8" height="2.6" rx="1"/><rect x="17.6" y="43" width="12.8" height="2.2" rx="1" opacity=".45"/></g>`
+      <path d="M4 51.4 L9 46.6 H39 L44 51.4 Z" fill="#D9744A" stroke="${K}" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M11.5 46.8 Q13.5 49.6 15.5 46.8 M18.5 46.8 Q20.5 49.6 22.5 46.8 M25.5 46.8 Q27.5 49.6 29.5 46.8 M32.5 46.8 Q34.5 49.6 36.5 46.8" fill="none" stroke="#A9512F" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="M16 46.6 V42.4 M38.6 46.6 V34.4 M16 44.8 L38.6 41.6" fill="none" stroke="#8E9AA6" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M16 46.6 V42.4 M38.6 46.6 V34.4" fill="none" stroke="${K}" stroke-width=".9" stroke-linecap="round" opacity=".55"/>
+      <path d="M13.5 43.2 L42.5 34.2 L42.5 36.6 L13.5 45.6 Z" fill="#B9C3CC" stroke="${K}" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M5 23.6 L33.5 15.4 L42.5 34.2 L13.5 43.2 Z" fill="#DCE3EA" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M6.2 23.95 L32.85 16.25 L41.3 33.85 L14.15 42.3 Z" fill="#2B57A0"/>
+      <path d="M6.2 23.95 L32.85 16.25 L35.7 22.1 L9.2 30 Z" fill="#3A6FC2" opacity=".55"/>
+      <path d="M12.4 22.1 L20.7 40.9 M19.1 20.2 L27.6 38.8 M25.9 18.2 L34.5 36.7 M8.1 30.4 L36.3 22 M10.9 36.4 L39 27.9" stroke="#9EC2EE" stroke-width="1.1" fill="none"/>
+      <path d="M10.2 22.8 L14.6 21.5 L18.9 41 L14 42.5 Z" fill="#FFFFFF" opacity=".3"/>
+      <path d="M28.6 26.5 L30.4 26 L32.6 30.6 L30.8 31.1 Z" fill="#FFFFFF" opacity=".55"/>
+      <path d="M6.2 23.95 L32.85 16.25" stroke="#FFFFFF" stroke-width="1" opacity=".65"/>
+      <path d="M22.5 12.2 L23.3 10.2 L24.1 12.2 L26.1 13 L24.1 13.8 L23.3 15.8 L22.5 13.8 L20.5 13 Z" fill="#FFF3C4" stroke="${K}" stroke-width=".7" stroke-linejoin="round"/>`,
+    molino: `<ellipse cx="24" cy="53.6" rx="19" ry="2.2" fill="#000" opacity=".14"/>
+      <g fill="none" stroke="#7CC3EA" stroke-width="1.9" stroke-linecap="round"><path d="M1.5 24 Q6 21.4 10.5 24 T19 24"/><path d="M3 31.5 Q7.5 29 12 31.5"/><path d="M33 37 Q37.5 34.5 42 37 T47 37"/></g>
+      <path d="M3 51.6 Q13 42.6 24 44.6 Q35 42.6 45 51.6 Z" fill="#8BC46A" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M9 50 Q15 46 22 46.4" fill="none" stroke="#B5DC8F" stroke-width="1.6" stroke-linecap="round"/>
+      <g><circle cx="12" cy="49" r="1.3" fill="#F28AA0" stroke="${K}" stroke-width=".6"/><circle cx="37" cy="48.4" r="1.3" fill="#FFD35C" stroke="${K}" stroke-width=".6"/><circle cx="33.4" cy="50" r="1.1" fill="#FFFFFF" stroke="${K}" stroke-width=".6"/></g>
+      <path d="M22.4 19.6 L25.6 19.6 L27.4 46.2 L20.6 46.2 Z" fill="#F4F6F8" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M24.9 20.4 L26.3 45.6" stroke="#C9D2DA" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M21.9 30 H26.1 M21.6 36 H26.5" stroke="#C9D2DA" stroke-width=".9"/>
+      <path d="M22.4 43.2 h3.2 v3 h-3.2 Z" fill="#3C9AD6" stroke="${K}" stroke-width="1.1"/>
+      <path d="M23 16 H28.4 Q29.8 16 29.8 17.4 V18.8 Q29.8 20.2 28.4 20.2 H23 Z" fill="#E3E8ED" stroke="${K}" stroke-width="1.6"/>
+      <g stroke="${K}" stroke-width="1.8" stroke-linejoin="round">
+        <g><path d="M24 18 C22.3 12.6 22.4 6.4 24 2 C26 6.4 26 12.6 24 18 Z" fill="#FFFFFF"/><path d="M24 2 C24.9 3.9 25.4 5.6 25.6 7.2 L22.5 7.2 C22.7 5.6 23.2 3.9 24 2 Z" fill="#E85A4F" stroke-width="1.2"/></g>
+        <g transform="rotate(120 24 18)"><path d="M24 18 C22.3 12.6 22.4 6.4 24 2 C26 6.4 26 12.6 24 18 Z" fill="#FFFFFF"/><path d="M24 2 C24.9 3.9 25.4 5.6 25.6 7.2 L22.5 7.2 C22.7 5.6 23.2 3.9 24 2 Z" fill="#E85A4F" stroke-width="1.2"/></g>
+        <g transform="rotate(240 24 18)"><path d="M24 18 C22.3 12.6 22.4 6.4 24 2 C26 6.4 26 12.6 24 18 Z" fill="#FFFFFF"/><path d="M24 2 C24.9 3.9 25.4 5.6 25.6 7.2 L22.5 7.2 C22.7 5.6 23.2 3.9 24 2 Z" fill="#E85A4F" stroke-width="1.2"/></g>
+      </g>
+      <g stroke="#C9D2DA" stroke-width="1" stroke-linecap="round" fill="none"><path d="M24.7 16.2 C25.2 12.3 25.1 9.3 24.8 8"/><path d="M24.7 16.2 C25.2 12.3 25.1 9.3 24.8 8" transform="rotate(120 24 18)"/><path d="M24.7 16.2 C25.2 12.3 25.1 9.3 24.8 8" transform="rotate(240 24 18)"/></g>
+      <circle cx="24" cy="18" r="2.8" fill="#FFC94D" stroke="${K}" stroke-width="1.8"/><circle cx="23.3" cy="17.3" r=".8" fill="#FFF3C4"/>`,
+    bateria: `<ellipse cx="24" cy="53.4" rx="16" ry="2.4" fill="#000" opacity=".14"/>
+      <path d="M17.7 10 Q12 6 6.5 9.5 Q2.5 12 4 17" fill="none" stroke="#E85A4F" stroke-width="2" stroke-linecap="round"/>
+      <path d="M30.3 10 Q36 6 41.5 9.5 Q45.5 12 44 17" fill="none" stroke="${K}" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="4" cy="17.6" r="1.6" fill="#E85A4F" stroke="${K}" stroke-width="1"/><circle cx="44" cy="17.6" r="1.6" fill="#556270" stroke="${K}" stroke-width="1"/>
+      <rect x="14.5" y="8.4" width="6.4" height="5" rx="1.2" fill="#C9D2DA" stroke="${K}" stroke-width="1.8"/><rect x="27.1" y="8.4" width="6.4" height="5" rx="1.2" fill="#C9D2DA" stroke="${K}" stroke-width="1.8"/>
+      <path d="M15.6 9.6 H19.8 M28.2 9.6 H32.4" stroke="#FFFFFF" stroke-width=".9" stroke-linecap="round"/>
+      <path d="M17.7 3.4 V6.4 M16.2 4.9 H19.2" stroke="#E85A4F" stroke-width="1.7" stroke-linecap="round"/><path d="M28.8 4.9 H31.8" stroke="${K}" stroke-width="1.7" stroke-linecap="round"/>
+      <rect x="9.5" y="12.4" width="29" height="38.8" rx="5" fill="#5DBB63" stroke="${K}" stroke-width="2.2"/>
+      <rect x="9.5" y="12.4" width="29" height="5.4" rx="2.6" fill="#4AA351" opacity=".9"/>
+      <path d="M9.5 17.8 H38.5" stroke="${K}" stroke-width="1.3" opacity=".5"/>
+      <path d="M34.8 19.4 V47.6" stroke="#3C8F44" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <path d="M13 20 V47" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+      <rect x="15.4" y="20.6" width="17.2" height="21.6" rx="3" fill="#24412E" stroke="${K}" stroke-width="1.6"/>
+      <path d="M16.8 22 H31.2" stroke="#FFFFFF" stroke-width=".8" opacity=".25" stroke-linecap="round"/>
+      <path d="M25.4 22.6 L20.6 29.6 H23.8 L22.4 34.4 L27.6 27.4 H24.2 Z" fill="#FFC94D" stroke="${K}" stroke-width="1.1" stroke-linejoin="round"/>
+      <g fill="#8EE07D" stroke="#1C3324" stroke-width=".7"><rect x="17.4" y="36.4" width="3.6" height="3.6" rx=".8"/><rect x="22.2" y="36.4" width="3.6" height="3.6" rx=".8"/><rect x="27" y="36.4" width="3.6" height="3.6" rx=".8" opacity=".4"/></g>
+      <rect x="15.4" y="44.2" width="17.2" height="3.8" rx="1.6" fill="#FFF7EA" stroke="${K}" stroke-width="1"/>
+      <path d="M18 46.1 H26 M27.6 46.1 H30" stroke="#5DBB63" stroke-width="1.1" stroke-linecap="round"/>`
   };
   const energiaSVG = id => `<svg viewBox="0 0 48 56" aria-hidden="true">${ENERGIA[id] || ''}</svg>`;
   CH.energiaSVG = energiaSVG;
