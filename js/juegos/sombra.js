@@ -48,7 +48,13 @@
       const conSombra = i => [...arboles].some(t => cerca(t, i));
       const tipo = i => m[Math.floor(i / C)][i % C];
 
-      api.tablero.innerHTML = `<div class="sb" style="--cols:${C};--filas:${F}" role="group" aria-label="Mapa del parque">${[...Array(F * C).keys()].map(i => `<button class="sb-c t-${{ '.': 'pasto', c: 'calle', k: 'cancha', w: 'cables' }[tipo(i)] || 'lugar'}" data-i="${i}"></button>`).join('')}</div>`;
+      // 2.23.10: solo visual. La calle, la cancha y los cables saben qué tienen al lado para verse como una sola pieza
+      // (calle continua con bordillos, cancha con líneas y círculo central, cables tendidos de poste a poste).
+      const igual = (i, dr, dc) => { const r = Math.floor(i / C) + dr, c = (i % C) + dc; return r >= 0 && c >= 0 && r < F && c < C && m[r][c] === tipo(i); };
+      const lados = i => ['c', 'k', 'w'].includes(tipo(i)) ? [[-1, 0, 'n'], [0, 1, 'e'], [1, 0, 's'], [0, -1, 'o']].filter(([dr, dc]) => igual(i, dr, dc)).map(x => ' v-' + x[2]).join('') : '';
+      api.tablero.innerHTML = `<div class="sb" style="--cols:${C};--filas:${F}" role="group" aria-label="Mapa del parque">${[...Array(F * C).keys()].map(i => `<button class="sb-c t-${{ '.': 'pasto', c: 'calle', k: 'cancha', w: 'cables' }[tipo(i)] || 'lugar'}${lados(i)}" data-i="${i}"></button>`).join('')}</div>`;
+      const vertical = i => igual(i, -1, 0) || igual(i, 1, 0);
+      const CABLES = v => `<svg class="sb-cables" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${v ? '<path d="M36 -4 Q30 50 36 104"/><path d="M64 -4 Q58 50 64 104"/>' : '<path d="M-4 30 Q50 44 104 30"/><path d="M-4 40 Q50 54 104 40"/>'}</svg>`;
       api.ctrl.innerHTML = `<div class="red-datos sb-datos"><span class="sb-arboles">${CH.objeto('arbol')}<b data-usados>0</b> de ${tope} árboles</span><span><b data-frescos>0</b> de ${calientes.length} con sombra</span></div>`;
       const celdas = [...api.tablero.querySelectorAll('.sb-c')];
 
@@ -63,7 +69,7 @@
           else et = arbol ? 'Árbol sembrado. Toca para quitarlo' : 'Pasto: puedes sembrar';
           el.classList.toggle('con-arbol', arbol); el.classList.toggle('sombra', sombra && !arbol);
           el.classList.toggle('fresco', !!LUGAR[t] && sombra); el.classList.toggle('caliente', !!LUGAR[t] && !sombra);
-          el.innerHTML = `${arbol ? `<span class="sb-arbol">${CH.objeto('arbol')}</span>` : ico ? `<span class="sb-ico">${ico}</span>` : ''}${LUGAR[t] ? `<span class="sb-marca" aria-hidden="true">${sombra ? CH.I.check : SOL}</span>` : ''}`;
+          el.innerHTML = `${t === 'w' ? CABLES(vertical(i)) : ''}${arbol ? `<span class="sb-arbol">${CH.objeto('arbol')}</span>` : ico ? `<span class="sb-ico">${ico}</span>` : ''}${LUGAR[t] ? `<span class="sb-marca" aria-hidden="true">${sombra ? CH.I.check : SOL}</span>` : ''}`;
           el.setAttribute('aria-label', `Fila ${r}, columna ${c}: ${et}`);
         });
         const frescos = calientes.filter(conSombra).length;

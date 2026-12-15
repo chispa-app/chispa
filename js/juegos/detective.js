@@ -8,11 +8,16 @@
   const R = () => Math.random();
   const ent = (a, b) => a + Math.floor(R() * (b - a + 1));
   const TEMAS = [
-    { t: 'Botellas recogidas por salón', o: 'botella', cosa: 'botellas', et: ['3A', '3B', '4A', '4B', '5A'], quien: 'el salón' },
-    { t: 'Bolsas separadas por día', o: 'bolsaBlanca', cosa: 'bolsas', et: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie'], quien: 'el día' },
-    { t: 'Árboles sembrados por cuadra', o: 'arbol', cosa: 'árboles', et: ['Cuadra 1', 'Cuadra 2', 'Cuadra 3', 'Cuadra 4'], quien: 'la' },
-    { t: 'Latas recogidas por grupo', o: 'lata', cosa: 'latas', et: ['Grupo A', 'Grupo B', 'Grupo C', 'Grupo D'], quien: 'el' }
+    // 2.23.10: cada tema sabe nombrar sus filas en una frase («el salón 3A», «el lunes», «la cuadra 2», «el grupo A»),
+    // si su cosa es femenina (cuántas/cuántos) y cómo se llama lo que se compara (¿qué salón…?, ¿qué día…?).
+    { t: 'Botellas recogidas por salón', o: 'botella', cosa: 'botellas', fem: true, et: ['3A', '3B', '4A', '4B', '5A'], que: 'salón', de: e => `el salón ${e}`, verbo: 'recogió' },
+    { t: 'Bolsas separadas por día', o: 'bolsaBlanca', cosa: 'bolsas', fem: true, et: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie'], que: 'día', de: e => ({ Lun: 'el lunes', Mar: 'el martes', 'Mié': 'el miércoles', Jue: 'el jueves', Vie: 'el viernes' })[e], verbo: 'separaron', pasiva: true },
+    { t: 'Árboles sembrados por cuadra', o: 'arbol', cosa: 'árboles', fem: false, et: ['Cuadra 1', 'Cuadra 2', 'Cuadra 3', 'Cuadra 4'], que: 'cuadra', de: e => 'la ' + e.toLowerCase(), verbo: 'sembró' },
+    { t: 'Latas recogidas por grupo', o: 'lata', cosa: 'latas', fem: true, et: ['Grupo A', 'Grupo B', 'Grupo C', 'Grupo D'], que: 'grupo', de: e => 'el grupo ' + e.split(' ')[1], verbo: 'recogió' }
   ];
+  const cuantos = T => T.fem ? 'Cuántas' : 'Cuántos';
+  // «¿Cuántas botellas recogió el salón 3A?» · «¿Cuántas bolsas se separaron el lunes?»
+  const pideCuantos = (T, et) => T.pasiva ? `¿${cuantos(T)} ${T.cosa} se ${T.verbo} ${T.de(et)}?` : `¿${cuantos(T)} ${T.cosa} ${T.verbo} ${T.de(et)}?`;
   const tema = () => TEMAS[ent(0, TEMAS.length - 1)];
   const datos = (T, n, unidad, maxIcos, medio = false) => {
     const et = CH.mezclarCon(T.et, R).slice(0, n);
@@ -51,30 +56,30 @@
   const Q = {
     contar(n = 3, unidad = 1, maxI = 6) {
       const T = tema(), D = datos(T, n, unidad, maxI), d = D[ent(0, n - 1)];
-      return { graf: picto(T, D, unidad), pide: `¿Cuántos ${T.cosa} hay en ${d.et}?`.replace('¿Cuántos bolsas', '¿Cuántas bolsas').replace('¿Cuántos botellas', '¿Cuántas botellas').replace('¿Cuántos latas', '¿Cuántas latas'),
+      return { graf: picto(T, D, unidad), pide: pideCuantos(T, d.et),
         ops: opcionesNum(d.v, unidad), r: String(d.v), bien: `Son ${d.v}${unidad > 1 ? `: ${d.v / unidad} dibujitos de ${unidad}` : ''}.`, casi: unidad > 1 ? `Mira la leyenda: cada dibujito vale ${unidad}.` : 'Cuenta los dibujitos de esa fila, uno por uno.' };
     },
-    leyenda(unidad, medio = false) { const q = Q.contar(3, unidad, 5); if (!medio) return q; const T = tema(), D = datos(T, 3, unidad, 4, true); if (!D.some(x => x.v % unidad)) D[0].v += unidad / 2; const d = D.find(x => x.v % unidad); return { graf: picto(T, D, unidad), pide: `¿Cuántos ${T.cosa} hay en ${d.et}? Ojo con el medio dibujito.`.replace(/¿Cuántos (bolsas|botellas|latas)/, '¿Cuántas $1'), ops: opcionesNum(d.v, unidad / 2), r: String(d.v), bien: `Son ${d.v}: medio dibujito vale ${unidad / 2}.`, casi: `Cada dibujito entero vale ${unidad}; la mitad vale ${unidad / 2}.` }; },
+    leyenda(unidad, medio = false) { const q = Q.contar(3, unidad, 5); if (!medio) return q; const T = tema(), D = datos(T, 3, unidad, 4, true); if (!D.some(x => x.v % unidad)) D[0].v += unidad / 2; const d = D.find(x => x.v % unidad); return { graf: picto(T, D, unidad), pide: `${pideCuantos(T, d.et)} Ojo: hay medio dibujito.`, ops: opcionesNum(d.v, unidad / 2), r: String(d.v), bien: `Son ${d.v}: medio dibujito vale ${unidad / 2}.`, casi: `Cada dibujito entero vale ${unidad}; la mitad vale ${unidad / 2}.` }; },
     mas(n = 3, unidad = 1) {
       const T = tema(), D = datos(T, n, unidad, 7), mayor = D.reduce((a, b) => b.v > a.v ? b : a), menor = R() < 0.5;
       const obj = menor ? D.reduce((a, b) => b.v < a.v ? b : a) : mayor;
-      return { graf: picto(T, D, unidad), pide: `¿Cuál tiene ${menor ? 'menos' : 'más'} ${T.cosa}?`, ops: CH.mezclarCon(D.map(d => d.et), R), r: obj.et, bien: `${obj.et}: su fila es la ${menor ? 'más corta' : 'más larga'}.`, casi: `Compara el largo de las filas.` };
+      return { graf: picto(T, D, unidad), pide: T.pasiva ? `¿Qué ${T.que} se ${T.verbo} ${menor ? 'menos' : 'más'} ${T.cosa}?` : `¿Qué ${T.que} ${T.verbo} ${menor ? 'menos' : 'más'} ${T.cosa}?`, ops: CH.mezclarCon(D.map(d => d.et), R), r: obj.et, bien: `${obj.et}: su fila es la ${menor ? 'más corta' : 'más larga'}.`, casi: `Compara el largo de las filas.` };
     },
     diferencia(unidad = 1) {
       const T = tema(), D = datos(T, 3, unidad, 6), [a, b] = CH.mezclarCon(D, R).slice(0, 2).sort((x, y) => y.v - x.v);
       const r = a.v - b.v;
-      return { graf: picto(T, D, unidad), pide: `¿Cuántos ${T.cosa} más tiene ${a.et} que ${b.et}?`.replace(/¿Cuántos (bolsas|botellas|latas) más/, '¿Cuántas $1 más'), ops: opcionesNum(r, unidad), r: String(r), bien: `${a.v} − ${b.v} = ${r}.`, casi: `Primero cuenta cada fila; luego resta la más pequeña a la más grande.` };
+      return { graf: picto(T, D, unidad), pide: T.pasiva ? `¿${cuantos(T)} ${T.cosa} más se ${T.verbo} ${T.de(a.et)} que ${T.de(b.et)}?` : `¿${cuantos(T)} ${T.cosa} más ${T.verbo} ${T.de(a.et)} que ${T.de(b.et)}?`, ops: opcionesNum(r, unidad), r: String(r), bien: `${a.v} − ${b.v} = ${r}.`, casi: `Primero cuenta cada fila; luego resta la más pequeña a la más grande.` };
     },
     total(unidad = 1) {
       const T = tema(), D = datos(T, 3, unidad, 4), r = D.reduce((x, d) => x + d.v, 0);
-      return { graf: picto(T, D, unidad), pide: `¿Cuántos ${T.cosa} hay entre todos?`.replace(/¿Cuántos (bolsas|botellas|latas)/, '¿Cuántas $1'), ops: opcionesNum(r, unidad), r: String(r), bien: `${D.map(d => d.v).join(' + ')} = ${r}.`, casi: 'Cuenta cada fila y súmalas todas.' };
+      return { graf: picto(T, D, unidad), pide: `¿${cuantos(T)} ${T.cosa} hay en total, sumando todas las filas?`, ops: opcionesNum(r, unidad), r: String(r), bien: `${D.map(d => d.v).join(' + ')} = ${r}.`, casi: 'Cuenta cada fila y súmalas todas.' };
     },
     trampa() {
       const T = tema(), base = ent(40, 60), D = [{ et: T.et[0], v: base }, { et: T.et[1], v: base + ent(2, 5) }];
       const corte = Math.floor(base * 0.9), honestaA = R() < 0.5;
       const g = (cero, l) => `<div class="dt-op-graf"><b>${l}</b>${barras(D, cero ? 0 : corte)}</div>`;
       return { graf: `<figure class="dt-graf dt-dos"><figcaption class="dt-tit">${esc(T.t)} (ejemplo)</figcaption><div class="dt-par">${g(honestaA, 'A')}${g(!honestaA, 'B')}</div></figure>`,
-        pide: '¿Cuál gráfica dice la verdad?', ops: ['Gráfica A', 'Gráfica B'], r: honestaA ? 'Gráfica A' : 'Gráfica B',
+        pide: '¿Cuál de las dos gráficas dice la verdad?', ops: ['Gráfica A', 'Gráfica B'], r: honestaA ? 'Gráfica A' : 'Gráfica B',
         bien: `La honesta empieza en cero: ${D[0].v} y ${D[1].v} son casi iguales.`, casi: 'Mira el número de abajo del eje: la tramposa no empieza en cero.' };
     },
     falta(cual) {
@@ -103,7 +108,7 @@
   ];
   const INTRO = [
     ['¡Hola, detective! Soy la seño Inés.', 'Cada dibujito es una cosa. Cuenta con calma.'],
-    ['Ahora a comparar.', '¿Quién tiene más? ¿Cuántos más?'],
+    ['Ahora a comparar.', 'La fila más larga es la que tiene más.'],
     ['¡Ojo con la leyenda!', 'Aquí cada dibujito vale 2.'],
     ['Leyendas más grandes.', 'Cada dibujito puede valer 5. Multiplica o cuenta de 5 en 5.'],
     ['Gráficas tramposas.', 'Busca la que engaña y lo que le falta a una gráfica para creerle.'],

@@ -566,38 +566,13 @@
   };
 
   /* 9. Construye: poner piezas en sus ranuras (circuito, invento). */
-  // 2.23.9: el circuito del sol al bombillo se arma en un pedacito de techo: cada pieza tiene su base esperándola
-  // (anclaje del panel, bornes de la batería, portalámparas colgando de la viga) y los cables ya están tendidos.
-  // La energía avanza a medida que se arma; al final cae la noche y el bombillo se prende con lo que guardó la batería.
-  const CABLE = (cls, d) => `<g class="circ-cable ${cls}"><path class="borde" d="${d}"/><path class="funda" d="${d}"/><path class="nucleo" d="${d}"/></g>`;
-  const RAYOS = [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path d="M46 ${46 - 26} V${46 - 32}" transform="rotate(${a} 46 46)"/>`).join('');
-  const TEJAS = Array.from({ length: 16 }, (_, k) => `<path d="M${k * 24} 248 q12 -10 24 0"/>`).join('');
-  const circuitoHTML = (p, ranuras) => `<div class="tablero taller circ" data-taller>
-      <div class="taller-cab"><span class="taller-tit">Circuito del techo</span><ol class="taller-pasos">${ranuras.map((r, j) => `<li data-paso="${j}"><i><span>${j + 1}</span></i>${esc(r.n)}</li>`).join('')}</ol></div>
+  // 2.23.10: el circuito del sol al bombillo es una escena 100 % IA (Gemini) en cinco estados que se funden:
+  // techo vacío → con el panel → con la batería → con el bombillo → de noche, con el bombillo encendido. Las piezas se ponen en orden,
+  // siguiendo el camino de la energía; las zonas que se tocan son invisibles y solo llevan su etiqueta.
+  const circuitoHTML = (p, ranuras) => `<div class="tablero taller circ circ-ia" data-taller role="group" aria-label="Circuito del techo">
       <div class="circ-escena">
-        <svg class="circ-svg" viewBox="0 0 360 260" aria-hidden="true">
-          <defs><linearGradient id="circ-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD98F"/><stop offset=".7" stop-color="#FFEFD2"/></linearGradient>
-            <radialGradient id="circ-luz"><stop offset="0" stop-color="#FFE9A3" stop-opacity=".95"/><stop offset=".45" stop-color="#FFD25C" stop-opacity=".45"/><stop offset="1" stop-color="#FFD25C" stop-opacity="0"/></radialGradient></defs>
-          <rect width="360" height="260" fill="url(#circ-cielo)"/>
-          <g class="circ-sol"><g class="circ-rayos-sol" stroke="#E89A1A" stroke-width="4" stroke-linecap="round">${RAYOS}</g><circle cx="46" cy="46" r="18" fill="#FFC94D" stroke="#2B211D" stroke-width="3"/><circle cx="40" cy="40" r="5" fill="#FFF1C2"/></g>
-          <g class="circ-haz" stroke="#FFC23D" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 8"><path d="M58 64 L70 128"/><path d="M66 58 L96 122"/><path d="M72 50 L118 112"/></g>
-          <rect class="circ-noche" width="360" height="260" fill="#1C2347"/>
-          <circle class="circ-brillo" cx="300" cy="150" r="78" fill="url(#circ-luz)"/>
-          <path d="M0 238 H360 V260 H0 Z" fill="#D9774E"/><g fill="none" stroke="#A9512F" stroke-width="2.5">${TEJAS}</g><path d="M0 238 H360" stroke="#2B211D" stroke-width="3"/>
-          <rect x="232" y="-3" width="131" height="19" rx="3" fill="#A06E47" stroke="#2B211D" stroke-width="3"/><path d="M240 6 H356" stroke="#C99467" stroke-width="2" stroke-linecap="round"/>
-          ${CABLE('cable-a', 'M132 226 C150 228 156 206 168 206')}
-          ${CABLE('cable-b', 'M216 206 C218 162 238 150 250 112 C262 70 262 34 292 24')}
-          ${CABLE('cable-c', 'M300 24 V72')}
-          <g class="circ-base"><rect x="20" y="226" width="100" height="12" rx="3" fill="#8E9AA6" stroke="#2B211D" stroke-width="3"/><g fill="#C9D2DA" stroke="#2B211D" stroke-width="1.6"><circle cx="32" cy="232" r="3"/><circle cx="56" cy="232" r="3"/><circle cx="84" cy="232" r="3"/><circle cx="108" cy="232" r="3"/></g>
-            <rect x="116" y="212" width="22" height="22" rx="4" fill="#5E5868" stroke="#2B211D" stroke-width="3"/><circle cx="127" cy="223" r="3.4" fill="#C9D2DA" stroke="#2B211D" stroke-width="1.4"/></g>
-          <g class="circ-base"><rect x="144" y="226" width="96" height="12" rx="3" fill="#5E5868" stroke="#2B211D" stroke-width="3"/>
-            <rect x="162" y="206" width="12" height="20" rx="2" fill="#E2553F" stroke="#2B211D" stroke-width="2.4"/><rect x="210" y="206" width="12" height="20" rx="2" fill="#3A3540" stroke="#2B211D" stroke-width="2.4"/>
-            <path d="M168 192 V202 M163 197 H173 M211 197 H221" stroke="#2B211D" stroke-width="2.6" stroke-linecap="round"/></g>
-          <g class="circ-base"><rect x="288" y="12" width="24" height="12" rx="3" fill="#8E9AA6" stroke="#2B211D" stroke-width="2.6"/>
-            <rect x="287" y="70" width="26" height="28" rx="6" fill="#F4EBDD" stroke="#2B211D" stroke-width="3"/><path d="M292 78 H308" stroke="#D8C9B2" stroke-width="2.4" stroke-linecap="round"/>
-            <rect x="290" y="97" width="20" height="9" rx="2" fill="#C9D2DA" stroke="#2B211D" stroke-width="2.4"/><path d="M291 101.5 H309" stroke="#8E9AA6" stroke-width="1.4"/></g>
-        </svg>
-        ${ranuras.map((r, j) => `<button class="ranura pz-${r.acepta}" data-destino="${j}" aria-label="${j + 1} ${esc(r.n)}: vacío"><span class="ranura-n"><i><span>${j + 1}</span></i> ${esc(r.n)}</span><span class="ranura-in"></span></button>`).join('')}
+        ${[0, 1, 2, 3, 4].map(k => CH.ilus('escena', `circuito-${k}`, { cls: `circ-img circ-img-${k}`, alt: k === 0 ? 'Un techo al sol con un anclaje vacío, una base vacía y un portalámparas sin bombillo' : '' })).join('')}
+        ${ranuras.map((r, j) => `<button class="ranura pz-${r.acepta}${j === 0 ? ' sigue' : ''}" data-destino="${j}" aria-label="${j + 1} ${esc(r.n)}: vacío"><span class="ranura-n"><i><span>${j + 1}</span></i> ${esc(r.n)}</span><span class="ranura-in"></span></button>`).join('')}
       </div></div>`;
   ACT.construye = (p, ctx) => {
     const ranuras = p.ranuras, piezas = CH.mezclar(p.piezas);
@@ -620,14 +595,21 @@
     const poner = (pid, slot) => {
       const j = +slot.dataset.destino, r = ranuras[j], pz = p.piezas.find(x => x.id === pid);
       if (slot.classList.contains('lleno')) return;
+      if (circ && r.acepta === pid && j > 0 && !ctx.lienzo.querySelector(`[data-destino="${j - 1}"]`).classList.contains('lleno')) {
+        const antes = ranuras.findIndex((x, i) => !ctx.lienzo.querySelector(`[data-destino="${i}"]`).classList.contains('lleno'));
+        ctx.respuesta(false, 'Sigue el camino de la energía.', `Primero va el paso ${antes + 1}: «${ranuras[antes].n}».`);
+        slot.classList.add('casi'); setTimeout(() => slot.classList.remove('casi'), 600);
+        return;
+      }
       if (r.acepta === pid) {
-        slot.classList.add('lleno'); slot.querySelector('.ranura-in').innerHTML = circ && pid === 'bombillo' && CH.hayImagen('objeto', 'bombilloApagado') ? CH.ilus('objeto', 'bombilloApagado', { cls: 'bombillo-off' }) + CH.ilus('objeto', pz.o, { cls: 'bombillo-on' }) : CH.ilus('objeto', pz.o); slot.setAttribute('aria-label', (taller ? (j + 1) + ' ' : '') + r.n + ': ' + pz.n);
+        slot.classList.add('lleno'); slot.querySelector('.ranura-in').innerHTML = circ ? '' : CH.ilus('objeto', pz.o); slot.setAttribute('aria-label', (taller ? (j + 1) + ' ' : '') + r.n + ': ' + pz.n);
         const b = ctx.hoja.querySelector(`[data-pieza="${pid}"]`); if (b) b.remove();
         ctx.acierto(slot); llenas++; sel = null; ctx.limpiarRespuesta();
         if (taller) {
           const t = ctx.lienzo.querySelector('[data-taller]'), paso = t.querySelector(`[data-paso="${j}"]`);
           if (paso) paso.classList.add('hecho');
           t.classList.add('con-' + pid);
+          if (circ) { t.querySelectorAll('.ranura').forEach(x => x.classList.remove('sigue')); const sig = t.querySelector(`[data-destino="${j + 1}"]`); if (sig) sig.classList.add('sigue'); }
           // Con la botella y la regla ya está el medidor: aparece armado (falta ponerlo en su lugar).
           if (t.classList.contains('con-botella') && t.classList.contains('con-regla')) t.classList.add('armado');
         }
