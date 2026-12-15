@@ -30,7 +30,7 @@ CH.RUTAS.arroyo = [
           { id: 'patio', o: 'patio', n: 'Patio o ventana, a cielo abierto' },
           { id: 'arroyo', o: 'sumidero', n: 'Junto al arroyo', casi: '¡No! El medidor va en casa, nunca cerca del arroyo.' }
         ],
-        final: 'medidor-armado', listo: { t: '¡Medidor listo!' }, e: { t: 'Después de llover, mira hasta dónde llegó el agua. Siempre desde la casa.' } }
+        medio: 'medidor-solo', final: 'medidor-armado', listo: { t: '¡Medidor listo!' }, e: { t: 'Después de llover, mira hasta dónde llegó el agua. Siempre desde la casa.' } }
     ]
   },
   {

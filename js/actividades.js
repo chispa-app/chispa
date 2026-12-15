@@ -525,11 +525,6 @@
   };
 
   /* 9. Construye: poner piezas en sus ranuras (circuito, invento). */
-  // Siluetas punteadas del plano del medidor (se estiran con la ranura; el trazo no se deforma).
-  const SILUETA = {
-    botella: '<svg class="taller-sil" viewBox="0 0 60 120" preserveAspectRatio="none" aria-hidden="true"><path d="M22 3 H38 V15 Q55 22 56 42 V110 Q56 117 49 117 H11 Q4 117 4 110 V42 Q5 22 22 15 Z"/><path class="tenue" d="M5 52 H55 M5 66 H55"/></svg>',
-    regla: '<svg class="taller-sil" viewBox="0 0 20 120" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="16" height="116" rx="3"/><path class="tenue" d="M2 14 H9 M2 26 H7 M2 38 H9 M2 50 H7 M2 62 H9 M2 74 H7 M2 86 H9 M2 98 H7 M2 110 H9"/></svg>'
-  };
   ACT.construye = (p, ctx) => {
     const ranuras = p.ranuras, piezas = CH.mezclar(p.piezas);
     let sel = null, llenas = 0;
@@ -537,9 +532,10 @@
     // (la botella al centro, la regla pegada a su lado y el patio como base) y al final aparece el medidor armado.
     const taller = p.modo === 'medidor';
     if (taller) ctx.lienzo.innerHTML = `<div class="tablero taller" data-taller>
-      <div class="taller-cab"><span class="taller-tit">Plano del medidor</span><ol class="taller-pasos">${ranuras.map((r, j) => `<li data-paso="${j}"><i>${j + 1}</i>${esc(r.n)}</li>`).join('')}</ol></div>
+      <div class="taller-cab"><span class="taller-tit">Plano del medidor</span><ol class="taller-pasos">${ranuras.map((r, j) => `<li data-paso="${j}"><i><span>${j + 1}</span></i>${esc(r.n)}</li>`).join('')}</ol></div>
       <div class="taller-mesa">
-        ${ranuras.map((r, j) => `<button class="ranura pz-${r.acepta}" data-destino="${j}" aria-label="${j + 1} ${esc(r.n)}: vacío">${SILUETA[r.acepta] || ''}<span class="ranura-n"><i>${j + 1}</i> ${esc(r.n)}</span><span class="ranura-in"></span></button>`).join('')}
+        ${ranuras.map((r, j) => { const pz = p.piezas.find(x => x.id === r.acepta); const sombra = pz && CH.hayImagen('objeto', pz.o) ? `<span class="taller-sombra" aria-hidden="true" style="-webkit-mask-image:url(${CH.rutaImg('objeto', pz.o)});mask-image:url(${CH.rutaImg('objeto', pz.o)})"></span>` : ''; return `<button class="ranura pz-${r.acepta}" data-destino="${j}" aria-label="${j + 1} ${esc(r.n)}: vacío">${sombra}<span class="ranura-n"><i><span>${j + 1}</span></i> ${esc(r.n)}</span><span class="ranura-in"></span></button>`; }).join('')}
+        ${p.medio ? CH.ilus('escena', p.medio, { cls: 'taller-medio' }) : ''}
         ${p.final ? CH.ilus('escena', p.final, { cls: 'taller-final', alt: T(p.listo) || '' }) : ''}
         <div class="taller-lluvia" aria-hidden="true">${'<i></i>'.repeat(12)}</div>
       </div></div>`;
@@ -557,6 +553,8 @@
           const t = ctx.lienzo.querySelector('[data-taller]'), paso = t.querySelector(`[data-paso="${j}"]`);
           if (paso) paso.classList.add('hecho');
           t.classList.add('con-' + pid);
+          // Con la botella y la regla ya está el medidor: aparece armado (falta ponerlo en su lugar).
+          if (t.classList.contains('con-botella') && t.classList.contains('con-regla')) t.classList.add('armado');
         }
         if (llenas === ranuras.length) {
           ctx.lienzo.querySelector('.tablero').classList.add('vivo'); CH.sonido('enciende');

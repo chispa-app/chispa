@@ -1698,49 +1698,50 @@ html[data-movimiento="menos"] .publico > span { animation: none; }
 .banda-maquina .banda-patas i::after { content: none; }
 .banda-maquina .banda-patas::before { content: ''; position: absolute; left: 12%; right: 12%; top: 26px; height: 9px; background: linear-gradient(180deg, #5EB6B0, #3B8C88); border: 2.5px solid var(--carbon); border-radius: 3px; }
 
-/* ---------- 2.23.7 · Medidor de lluvia: plano de taller ---------- */
+/* ---------- 2.23.7/2.23.8 · Medidor de lluvia: plano de taller ----------
+   Cada pieza deja su sombra (la silueta exacta de su imagen) donde va. Con la botella y la regla aparece el medidor
+   armado; con el lugar, el medidor en el patio. */
 .tablero.taller { padding: 10px; background: #FFFDF8; }
 .taller-cab { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 8px; }
 .taller-tit { font-family: var(--titulo); font-weight: 700; font-size: 15px; }
 .taller-pasos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
-.taller-pasos li { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 3px; border-radius: var(--r-full); background: var(--crema); color: var(--carbon-suave); font-size: 12px; font-weight: 600; transition: background .3s, color .3s; }
-.taller-pasos i, .taller .ranura-n i { position: relative; flex: 0 0 18px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 700; background: var(--blanco); border: 2px solid #5E86A8; color: #2F5675; }
+.taller-pasos li { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 3px; border-radius: var(--r-full); background: var(--crema); color: var(--carbon-suave); font-size: 12px; font-weight: 600; line-height: 1; transition: background .3s, color .3s; }
+/* Número en su círculo: caja de línea 1 y centrado por grid; el ajuste de 1 px compensa la caída de las cifras de la fuente. */
+.taller-pasos i, .taller .ranura-n i { position: relative; flex: 0 0 20px; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: var(--cuerpo, inherit); font-size: 11px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; background: var(--blanco); border: 2px solid #5E86A8; color: #2F5675; }
+.taller-pasos i > span, .taller .ranura-n i > span { display: block; transform: translateY(var(--num-y, 0)); }
 .taller-pasos li.hecho { background: color-mix(in srgb, var(--hoja) 20%, var(--blanco)); color: var(--carbon); }
 .taller-pasos li.hecho i { background: var(--hoja); border-color: var(--hoja); color: transparent; }
-.taller-pasos li.hecho i::after { content: ''; position: absolute; left: 4.5px; top: 1.5px; width: 4px; height: 8px; border: solid var(--blanco); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.taller-mesa { position: relative; height: clamp(200px, calc(100cqh - 100px), 300px); border-radius: var(--r-m); border: 2px solid #9CC3E3; overflow: hidden; background-color: #EEF5FB; background-image: linear-gradient(rgba(47,127,193,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(47,127,193,.13) 1px, transparent 1px); background-size: 18px 18px; background-position: -1px -1px; }
-.taller .ranura { position: absolute; width: auto; min-height: 0; padding: 0; gap: 0; justify-content: center; z-index: 2; border: 2.5px dashed #5E86A8; background: rgba(255,255,255,.6); transition: transform .45s cubic-bezier(.2,1.3,.4,1), opacity .4s; }
-.taller .ranura:hover:not(.lleno) { background: rgba(255,255,255,.85); }
-.taller .ranura-n { position: absolute; display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 3px; white-space: nowrap; border-radius: var(--r-full); background: var(--blanco); border: 2px solid #5E86A8; color: var(--carbon); font-size: 12px; font-weight: 600; line-height: 1.2; }
+.taller-pasos li.hecho i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 4px; height: 8px; border: solid var(--blanco); border-width: 0 2px 2px 0; transform: translate(-50%, -62%) rotate(45deg); }
+.taller-mesa { position: relative; height: clamp(200px, calc(100cqh - 100px), 300px); border-radius: var(--r-m); border: 2px solid #9CC3E3; overflow: hidden; background-color: #EEF5FB; background-image: linear-gradient(rgba(47,127,193,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(47,127,193,.12) 1px, transparent 1px); background-size: 18px 18px; background-position: -1px -1px; }
+.taller .ranura { position: absolute; width: auto; min-height: 0; padding: 0; gap: 0; justify-content: center; z-index: 2; border: 0; border-radius: 12px; background: transparent; box-shadow: none; transition: opacity .4s, transform .45s cubic-bezier(.2,1.3,.4,1); }
+.taller .ranura:focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; }
+.taller .ranura-n { position: absolute; z-index: 1; display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 3px; white-space: nowrap; border-radius: var(--r-full); background: var(--blanco); border: 2px solid #5E86A8; color: var(--carbon); font-size: 12px; font-weight: 600; line-height: 1; box-shadow: 0 2px 0 rgba(47,86,117,.18); }
 .taller .ranura-in { position: absolute; inset: 0; width: auto; height: auto; display: grid; place-items: center; }
-.taller .ranura-in .ilus, .taller .ranura-in svg { width: 100%; height: 100%; object-fit: contain; }
-.taller .pz-botella { left: 29%; width: 25%; top: 6%; bottom: 24%; }
-.taller .pz-botella .ranura-n { top: 46%; left: 50%; transform: translate(-50%, -50%); }
-.taller .pz-botella .ranura-in .ilus { transform: scale(1.3); }
-.taller .pz-regla { left: 59%; width: 11%; top: 14%; bottom: 28%; border-radius: 8px; }
-.taller .pz-regla .ranura-n { left: calc(100% + 6px); top: 42%; }
-.taller .pz-regla .ranura-in .ilus { position: absolute; left: 50%; top: 50%; width: auto; height: 84%; aspect-ratio: 1; max-width: none; transform: translate(-50%, -50%) rotate(-45deg); }
-.taller .pz-patio { left: 5%; right: 5%; bottom: 3%; height: 19%; border-radius: 50%; }
+/* La sombra usa la misma caja y la misma transformación que la imagen que la llena: calza exacta. */
+.taller-sombra, .taller .ranura-in .ilus { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
+.taller-sombra { background: #4C78A0; opacity: .3; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; transition: opacity .3s; }
+.taller .ranura:hover:not(.lleno) .taller-sombra { opacity: .42; }
+.taller .ranura.casi .taller-sombra { background: var(--brasa-texto); opacity: .45; }
+.taller .pz-botella { left: 3%; width: 32%; top: 14%; bottom: 16%; }
+.taller .pz-botella .taller-sombra, .taller .pz-botella .ranura-in .ilus { transform: scale(1.18); }
+.taller .pz-botella .ranura-n { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.taller .pz-regla { left: 35%; width: 13%; top: 14%; bottom: 16%; }
+.taller .pz-regla .taller-sombra, .taller .pz-regla .ranura-in .ilus { left: 50%; top: 50%; width: auto; height: 74%; aspect-ratio: 1; max-width: none; transform: translate(-50%, -50%) rotate(-45deg); }
+.taller .pz-regla .ranura-n { left: 50%; top: 88%; transform: translateX(-50%); }
+.taller .pz-patio { left: 52%; right: 3%; top: 14%; bottom: 16%; }
 .taller .pz-patio .ranura-n { left: 50%; top: 50%; transform: translate(-50%, -50%); }
-.taller .ranura.lleno { border-color: transparent; background: transparent; box-shadow: none; }
-.taller .ranura.lleno .ranura-n, .taller .ranura.lleno .taller-sil { opacity: 0; }
-.taller .pz-botella, .taller .pz-regla { border: 0; background: transparent; }
-.taller-sil { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: opacity .3s; }
-.taller-sil path, .taller-sil rect { fill: rgba(255,255,255,.62); stroke: #5E86A8; stroke-width: 2.5; stroke-dasharray: 7 5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
-.taller-sil .tenue { fill: none; stroke-width: 1.5; stroke-dasharray: none; opacity: .55; }
-.taller .ranura:hover:not(.lleno) .taller-sil path:first-child, .taller .ranura:hover:not(.lleno) .taller-sil rect { fill: rgba(255,255,255,.9); }
-.taller .ranura.casi .taller-sil path, .taller .ranura.casi .taller-sil rect { stroke: var(--brasa-texto); }
+.taller .ranura.lleno .ranura-n, .taller .ranura.lleno .taller-sombra { opacity: 0; }
 .taller .ranura.lleno .ranura-in .ilus { animation: taller-pone .45s cubic-bezier(.2,1.4,.4,1); }
 .taller .pz-regla.lleno .ranura-in .ilus { animation: none; }
-/* El patio llena la mesa como base; la botella y la regla quedan al frente. */
-.taller .pz-patio.lleno { left: 4%; right: 4%; top: 3%; bottom: 2%; height: auto; border-radius: 0; z-index: 1; }
-.taller .pz-patio.lleno .ranura-in .ilus { opacity: .92; }
-.taller.con-patio .ranura:not(.lleno) .taller-sil path:first-child, .taller.con-patio .ranura:not(.lleno) .taller-sil rect { fill: rgba(255,255,255,.88); }
 /* La regla se pega al costado de la botella. */
-.taller.con-botella.con-regla .pz-regla { transform: translateX(-70%); }
+.taller.con-botella.con-regla .pz-regla { transform: translateX(-30%); }
+/* Botella + regla = medidor armado (imagen de IA) en el mismo sitio. */
+.taller-medio { position: absolute; left: 2%; width: 46%; top: 8%; height: 80%; object-fit: contain; z-index: 3; opacity: 0; transform: scale(.85); pointer-events: none; transition: opacity .5s .35s, transform .55s .35s cubic-bezier(.2,1.35,.4,1); filter: drop-shadow(0 6px 6px rgba(47,86,117,.2)); }
+.taller.armado .taller-medio { opacity: 1; transform: none; }
+.taller.armado .pz-botella, .taller.armado .pz-regla { opacity: 0; transition-delay: .35s; }
 .taller-final { position: absolute; left: 3%; top: 3%; width: 94%; height: 94%; object-fit: contain; z-index: 5; opacity: 0; transform: scale(.82); pointer-events: none; transition: opacity .55s .45s, transform .6s .45s cubic-bezier(.2,1.35,.4,1); }
 .taller.vivo .taller-final { opacity: 1; transform: none; }
-.taller.vivo:has(.taller-final) .ranura { opacity: 0; transition-delay: .3s; }
+.taller.vivo:has(.taller-final) .ranura, .taller.vivo:has(.taller-final) .taller-medio { opacity: 0; transition-delay: .3s; }
 .taller-lluvia { position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: 0; }
 .taller.vivo .taller-lluvia { opacity: 1; transition: opacity .4s 1s; }
 .taller-lluvia i { position: absolute; top: -14%; width: 3px; height: 14px; border-radius: 2px; background: linear-gradient(rgba(95,180,232,0), #4A9FD8); animation: taller-gota 1.15s linear infinite; }
@@ -1751,6 +1752,8 @@ html[data-movimiento="menos"] .publico > span { animation: none; }
 .taller-lluvia i:nth-child(9) { left: 73%; animation-delay: .25s; } .taller-lluvia i:nth-child(10) { left: 81%; animation-delay: .75s; }
 .taller-lluvia i:nth-child(11) { left: 88%; animation-delay: .45s; } .taller-lluvia i:nth-child(12) { left: 94%; animation-delay: 1s; }
 @keyframes taller-gota { from { top: -14%; } to { top: 104%; } }
-@keyframes taller-pone { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes taller-pone { from { transform: scale(.6); opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .taller-lluvia { display: none; } }
 html[data-movimiento="menos"] .taller-lluvia { display: none; }
+.taller .ranura-n i > span { --num-y: .5px; }
+.taller-sombra, .taller .ranura-in, .taller .ranura-in .ilus { pointer-events: none; }
