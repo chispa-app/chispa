@@ -525,19 +525,39 @@
   };
 
   /* 9. Construye: poner piezas en sus ranuras (circuito, invento). */
+  // Siluetas punteadas del plano del medidor (se estiran con la ranura; el trazo no se deforma).
+  const SILUETA = {
+    botella: '<svg class="taller-sil" viewBox="0 0 60 120" preserveAspectRatio="none" aria-hidden="true"><path d="M22 3 H38 V15 Q55 22 56 42 V110 Q56 117 49 117 H11 Q4 117 4 110 V42 Q5 22 22 15 Z"/><path class="tenue" d="M5 52 H55 M5 66 H55"/></svg>',
+    regla: '<svg class="taller-sil" viewBox="0 0 20 120" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="16" height="116" rx="3"/><path class="tenue" d="M2 14 H9 M2 26 H7 M2 38 H9 M2 50 H7 M2 62 H9 M2 74 H7 M2 86 H9 M2 98 H7 M2 110 H9"/></svg>'
+  };
   ACT.construye = (p, ctx) => {
     const ranuras = p.ranuras, piezas = CH.mezclar(p.piezas);
     let sel = null, llenas = 0;
-    ctx.lienzo.innerHTML = `<div class="tablero ${p.modo || ''}"><div class="ranuras">${ranuras.map((r, j) => `<button class="ranura" data-destino="${j}" aria-label="${esc(r.n)}: vacío"><span class="ranura-n">${esc(r.n)}</span><span class="ranura-in"></span></button>`).join('<span class="cable" aria-hidden="true"></span>')}</div>${p.modo === 'circuito' ? '<div class="bombillo-fx" aria-hidden="true"></div>' : ''}</div>`;
+    // 2.23.7: el medidor de lluvia se arma sobre un plano de taller: cada pieza tiene su silueta donde va de verdad
+    // (la botella al centro, la regla pegada a su lado y el patio como base) y al final aparece el medidor armado.
+    const taller = p.modo === 'medidor';
+    if (taller) ctx.lienzo.innerHTML = `<div class="tablero taller" data-taller>
+      <div class="taller-cab"><span class="taller-tit">Plano del medidor</span><ol class="taller-pasos">${ranuras.map((r, j) => `<li data-paso="${j}"><i>${j + 1}</i>${esc(r.n)}</li>`).join('')}</ol></div>
+      <div class="taller-mesa">
+        ${ranuras.map((r, j) => `<button class="ranura pz-${r.acepta}" data-destino="${j}" aria-label="${j + 1} ${esc(r.n)}: vacío">${SILUETA[r.acepta] || ''}<span class="ranura-n"><i>${j + 1}</i> ${esc(r.n)}</span><span class="ranura-in"></span></button>`).join('')}
+        ${p.final ? CH.ilus('escena', p.final, { cls: 'taller-final', alt: T(p.listo) || '' }) : ''}
+        <div class="taller-lluvia" aria-hidden="true">${'<i></i>'.repeat(12)}</div>
+      </div></div>`;
+    else ctx.lienzo.innerHTML = `<div class="tablero ${p.modo || ''}"><div class="ranuras">${ranuras.map((r, j) => `<button class="ranura" data-destino="${j}" aria-label="${esc(r.n)}: vacío"><span class="ranura-n">${esc(r.n)}</span><span class="ranura-in"></span></button>`).join('<span class="cable" aria-hidden="true"></span>')}</div>${p.modo === 'circuito' ? '<div class="bombillo-fx" aria-hidden="true"></div>' : ''}</div>`;
     ctx.hoja.innerHTML = `<h2 class="hoja-titulo">${esc(T(p.pide))}</h2><p class="t-nota">Toca una pieza y luego su lugar.</p><div class="fichas piezas">${piezas.map(x => `<button class="ficha pieza" data-pieza="${x.id}" style="touch-action:none">${CH.ilus('objeto', x.o)}<span>${esc(x.n)}</span></button>`).join('')}</div><div data-acciones class="acciones"></div>`;
     CH.hablar(p.pide);
     const poner = (pid, slot) => {
       const j = +slot.dataset.destino, r = ranuras[j], pz = p.piezas.find(x => x.id === pid);
       if (slot.classList.contains('lleno')) return;
       if (r.acepta === pid) {
-        slot.classList.add('lleno'); slot.querySelector('.ranura-in').innerHTML = CH.ilus('objeto', pz.o); slot.setAttribute('aria-label', r.n + ': ' + pz.n);
+        slot.classList.add('lleno'); slot.querySelector('.ranura-in').innerHTML = CH.ilus('objeto', pz.o); slot.setAttribute('aria-label', (taller ? (j + 1) + ' ' : '') + r.n + ': ' + pz.n);
         const b = ctx.hoja.querySelector(`[data-pieza="${pid}"]`); if (b) b.remove();
         ctx.acierto(slot); llenas++; sel = null; ctx.limpiarRespuesta();
+        if (taller) {
+          const t = ctx.lienzo.querySelector('[data-taller]'), paso = t.querySelector(`[data-paso="${j}"]`);
+          if (paso) paso.classList.add('hecho');
+          t.classList.add('con-' + pid);
+        }
         if (llenas === ranuras.length) {
           ctx.lienzo.querySelector('.tablero').classList.add('vivo'); CH.sonido('enciende');
           ctx.respuesta(true, T(p.listo) || '¡Funciona!', T(p.e)); ctx.seguir(ctx.terminar, { voz: { t: (T(p.listo) || '¡Funciona!') + ' ' + T(p.e) } });
