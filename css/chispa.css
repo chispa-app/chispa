@@ -1904,3 +1904,11 @@ html[data-movimiento="menos"] .sello-halo { animation: none; }
 .tapa-frente.con-arte .libro-cuenta { margin-top: auto; text-shadow: 0 1px 3px rgba(0,0,0,.7); color: #FFF3DC; }
 /* 2.23.14: en el álbum chico una palabra larga («Sembradores») se partía letra por letra. Se aprieta un pelo y, si igual no cabe, se divide con guion. */
 .cromo-t.mini .cr-pie .cromo-nombre { letter-spacing: -.02em; -webkit-hyphens: auto; hyphens: auto; }
+/* 2.23.17 · Accesorios en «Próximamente»: se ven, pero todavía no se ponen. */
+.pronto-pildora { margin-left: 8px; font-size: 12px; vertical-align: middle; background: var(--ambar); color: var(--carbon); border: 2px solid var(--carbon); padding: 2px 10px; }
+.pronto-aviso { display: flex; align-items: center; gap: 12px; margin: 10px 0 14px; padding: 12px 14px; background: #FFF3D6; }
+.pronto-aviso p { margin: 0; font-size: 15px; line-height: 1.35; }
+.pronto-aviso img.pronto-coc { width: 64px; height: auto; flex: 0 0 auto; }
+.acc.pronto { cursor: default; }
+.tarjeta.pronto-aviso { flex-direction: row; text-align: left; }
+.pronto-aviso > :first-child { width: 64px !important; height: auto; flex: 0 0 64px; margin: 0; }

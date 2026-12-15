@@ -62,15 +62,22 @@ CH.ACCESORIOS = [
   { id: 'botas', n: 'Botas de manglar', estrellas: 40, o: 'botas' },
   { id: 'guantes', n: 'Guantes de recicladora', estrellas: 55, o: 'guantes' },
   { id: 'regadera', n: 'Regadera de jardinero', estrellas: 70, o: 'regadera' },
-  { id: 'farol', n: 'Farol de luciérnaga', estrellas: 90, o: 'bombillo' }
+  { id: 'farol', n: 'Farol de luciérnaga', estrellas: 90, o: 'bombillo' },
+  // 2.23.17: seis más para cuando se puedan vestir (Cocuyo y los 6 avatares). Por ahora salen como «Próximamente».
+  { id: 'vueltiao', n: 'Sombrero vueltiao', estrellas: 0, o: 'sombrero' },
+  { id: 'mochila', n: 'Mochila wayuu', estrellas: 0, o: 'mochila' },
+  { id: 'capa', n: 'Capa de hojas', estrellas: 0, o: 'hojas' },
+  { id: 'lupa', n: 'Lupa de detective', estrellas: 0, o: 'lupa' },
+  { id: 'cinturon', n: 'Cinturón de herramientas', estrellas: 0, o: 'herramientas' },
+  { id: 'chaleco', n: 'Chaleco de brigada', estrellas: 0, o: 'chaleco' }
 ];
-/* 2.14.0 (PED-05): marcos para el avatar, para cuando ya se abrieron todos los accesorios. Se ganan hasta 267 chispas. */
+/* 2.14.0 (PED-05): marcos para el avatar. 2.23.17: más baratos, porque por ahora son lo único que se puede poner. */
 CH.MARCOS = [
-  { id: 'cocuyo', n: 'Marco Cocuyo', estrellas: 120 },
-  { id: 'manglar', n: 'Marco Manglar', estrellas: 150 },
-  { id: 'arroyo', n: 'Marco Arroyo', estrellas: 180 },
-  { id: 'sol', n: 'Marco Sol', estrellas: 210 },
-  { id: 'feria', n: 'Marco Feria', estrellas: 240 }
+  { id: 'cocuyo', n: 'Marco Cocuyo', estrellas: 20 },
+  { id: 'manglar', n: 'Marco Manglar', estrellas: 40 },
+  { id: 'arroyo', n: 'Marco Arroyo', estrellas: 60 },
+  { id: 'sol', n: 'Marco Sol', estrellas: 80 },
+  { id: 'feria', n: 'Marco Feria', estrellas: 100 }
 ];
 
 /* ---------- Modo aula: 8 sesiones de 45 minutos ---------- */
