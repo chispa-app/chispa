@@ -20,34 +20,38 @@ CH.RETO = [
   'Presenta tu invento a tu familia.'
 ];
 
+// 2.23.14: cada sello del reto muestra a Cocuyo en una pose y el objeto de la acción del día.
+CH.RETO_ARTE = [['botella', 'saludando'], ['yogurLimpio', 'contento'], ['bombilloApagado', 'senalando'], ['garza', 'feliz'], ['bolsaNegra', 'pensando'], ['arbol', 'dormido'],
+  ['pila', 'curioso'], ['frascoLapices', 'celebrando'], ['pluviometro', 'sorprendido'], ['cargador', 'pulgar'], ['libreta', 'explicando'], ['ventana', 'curioso'], ['grafica', 'pensando'], ['trofeo', 'celebrando']];
+
 /* ---------- Cromos: 33 de episodios + 14 sellos + 7 de minijuegos + 6 sorpresas = 60 ---------- */
 CH.JUEGOS_INFO = [
-  { id: 'banda', nombre: 'Banda clasificadora', zona: 'casa', o: 'canecas' },
+  { id: 'banda', nombre: 'Banda clasificadora', zona: 'casa', o: 'canecas', oc: 'bandaClasif' },
   { id: 'reciclador', nombre: 'Ruta del reciclador', zona: 'cuadra', o: 'reciclador' },
-  { id: 'arroyo', nombre: 'La trampa del arroyo', zona: 'arroyo', o: 'trampa' },
-  { id: 'manglar', nombre: 'Manglar vivo', zona: 'cienaga', o: 'mangle' },
+  { id: 'arroyo', nombre: 'La trampa del arroyo', zona: 'arroyo', o: 'trampa', oc: 'canalLimpio' },
+  { id: 'manglar', nombre: 'Manglar vivo', zona: 'cienaga', o: 'mangle', oc: 'garza' },
   { id: 'red', nombre: 'Red del barrio', zona: 'techos', o: 'panel' },
-  { id: 'sombra', nombre: 'Sombra para todos', zona: 'parque', o: 'arbol' },
-  { id: 'detective', nombre: 'Detective de datos', zona: 'colegio', o: 'lupa' }
+  { id: 'sombra', nombre: 'Sombra para todos', zona: 'parque', o: 'arbol', oc: 'banca' },
+  { id: 'detective', nombre: 'Detective de datos', zona: 'colegio', o: 'lupa', oc: 'kitDetective' }
 ];
 CH.SORPRESAS = [
-  { id: 'sorpresa-cuadra', zona: 'cuadra', p: 'rosa', t: 'Rosa en tu cuadra', dato: 'Rosa ahora pasa por tu cuadra y te saluda.' },
-  { id: 'sorpresa-arroyo', zona: 'arroyo', p: 'lina', t: 'Lina mide la lluvia', dato: 'Lina anota la lluvia de tu barrio cada día.' },
-  { id: 'sorpresa-cienaga', zona: 'cienaga', p: 'tomas', t: 'Tomás en su canoa', dato: 'Tomás cuida la ciénaga que ayudaste a limpiar.' },
-  { id: 'sorpresa-techos', zona: 'techos', p: 'vale', t: 'Vale en los techos', dato: 'Vale encendió los paneles de tu barrio.' },
-  { id: 'sorpresa-parque', zona: 'parque', p: 'don-abel', t: 'Don Abel siembra', dato: 'Don Abel sembró un árbol con tu nombre de inventor.' },
-  { id: 'sorpresa-colegio', zona: 'colegio', p: 'seno-ines', t: 'La seño Inés', dato: 'La seño Inés pegó tu infografía en el salón.' },
-  { id: 'sorpresa-plaza', zona: 'plaza', p: 'julian', t: 'Julián en su taller', dato: 'Julián guardó tu boceto en la vitrina del taller.' }
+  { id: 'sorpresa-cuadra', zona: 'cuadra', p: 'rosa', arte: 'sorpresaRosa', t: 'Rosa en tu cuadra', dato: 'Rosa ahora pasa por tu cuadra y te saluda.' },
+  { id: 'sorpresa-arroyo', zona: 'arroyo', p: 'lina', arte: 'sorpresaLina', t: 'Lina mide la lluvia', dato: 'Lina anota la lluvia de tu barrio cada día.' },
+  { id: 'sorpresa-cienaga', zona: 'cienaga', p: 'tomas', arte: 'sorpresaTomas', t: 'Tomás en su canoa', dato: 'Tomás cuida la ciénaga que ayudaste a limpiar.' },
+  { id: 'sorpresa-techos', zona: 'techos', p: 'vale', arte: 'sorpresaVale', t: 'Vale en los techos', dato: 'Vale encendió los paneles de tu barrio.' },
+  { id: 'sorpresa-parque', zona: 'parque', p: 'don-abel', arte: 'sorpresaAbel', t: 'Don Abel siembra', dato: 'Don Abel sembró un árbol con tu nombre de inventor.' },
+  { id: 'sorpresa-colegio', zona: 'colegio', p: 'seno-ines', arte: 'sorpresaInes', t: 'La seño y tu infografía', dato: 'La seño Inés pegó tu infografía en el salón.' },
+  { id: 'sorpresa-plaza', zona: 'plaza', p: 'julian', arte: 'sorpresaJulian', t: 'Julián en su taller', dato: 'Julián guardó tu boceto en la vitrina del taller.' }
 ];
 CH.cromos = () => {
   const L = [];
   // Orden del álbum: por zona (episodios, minijuego, sorpresa) y el reto al final. Así cada página va numerada en orden.
   CH.ZONAS.forEach(z => {
     (CH.RUTAS[z.id] || []).forEach(ep => L.push({ id: ep.id, zona: z.id, tipo: ep.dorado ? 'dorado' : 'episodio', ...ep.cromo }));
-    CH.JUEGOS_INFO.filter(j => j.zona === z.id).forEach(j => L.push({ id: 'juego-' + j.id, zona: j.zona, tipo: 'juego', t: j.nombre, o: j.o, dato: 'Llegaste al nivel 8.', f: null }));
+    CH.JUEGOS_INFO.filter(j => j.zona === z.id).forEach(j => L.push({ id: 'juego-' + j.id, zona: j.zona, tipo: 'juego', t: j.nombre, o: j.oc || j.o, dato: 'Llegaste al nivel 8.', f: null }));
     CH.SORPRESAS.filter(s => s.zona === z.id).forEach(s => L.push({ ...s, tipo: 'sorpresa', f: null }));
   });
-  CH.RETO.forEach((t, i) => L.push({ id: 'reto-' + (i + 1), zona: 'reto', tipo: 'sello', t: 'Día ' + (i + 1), o: 'estrella', dato: t, f: null }));
+  CH.RETO.forEach((t, i) => L.push({ id: 'reto-' + (i + 1), zona: 'reto', tipo: 'sello', t: 'Día ' + (i + 1), dia: i + 1, o: CH.RETO_ARTE[i][0], pose: CH.RETO_ARTE[i][1], dato: t, f: null }));
   return CH.genero ? L.map(c => ({ ...c, t: CH.genero(c.t), dato: CH.genero(c.dato) })) : L;
 };
 

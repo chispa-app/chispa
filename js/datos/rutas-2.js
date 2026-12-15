@@ -137,7 +137,7 @@ CH.RUTAS.cienaga = [
   },
   {
     id: 'cienaga-3', titulo: 'Guardián del carbono',
-    cromo: { t: 'Carbono azul', o: 'mangle', dato: 'Manglares, pastos marinos y marismas guardan la mitad del carbono enterrado en el fondo del mar.', f: 'manglar' },
+    cromo: { t: 'Carbono azul', o: 'mangleNegro', dato: 'Manglares, pastos marinos y marismas guardan la mitad del carbono enterrado en el fondo del mar.', f: 'manglar' },
     pasos: [
       { tipo: 'escena', quien: 'tomas', lineas: [
         { t: 'Las plantas toman del aire un gas llamado dióxido de carbono y lo guardan en su madera y en el suelo.' },

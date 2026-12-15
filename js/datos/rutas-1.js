@@ -266,7 +266,7 @@ CH.RUTAS.cuadra = [
           { o: 'botella', n: 'Botella de agua que se bota después de usarla', a: 'reducir', si: 'Un termo se llena muchas veces y no se bota.', casi: '¿Y si no la compramos? ¿Qué usarías en vez de ella?' },
           { o: 'frasco', n: 'Frasco de salsa vacío y limpio', a: 'reutilizar', si: 'Sirve de portalápices o para guardar semillas.', casi: 'Está sano y limpio. ¿Para qué más podría servir?' },
           { o: 'camiseta', n: 'Camiseta con un huequito', a: 'reparar', si: 'Un parche y queda lista para muchos años más.', casi: 'Solo tiene un hueco. ¿Se puede arreglar?' },
-          { o: 'icopor', n: 'Almuerzo en un plato de icopor todos los días', a: 'reducir', si: 'Una lonchera se lava y se usa todo el año.', casi: 'Se repite todos los días. ¿Cómo evitar ese icopor?' },
+          { o: 'icoporComida', n: 'Almuerzo en un plato de icopor todos los días', a: 'reducir', si: 'Una lonchera se lava y se usa todo el año.', casi: 'Se repite todos los días. ¿Cómo evitar ese icopor?' },
           { o: 'silla', n: 'Silla con una pata floja', a: 'reparar', si: 'Con un tornillo vuelve a quedar firme.', casi: 'Está casi buena. ¿Qué necesita?' }
         ] },
       { tipo: 'mision', t: 'Con un adulto, entreguen lo que separaron a un reciclador de oficio o averigüen qué día pasa por su cuadra.', x: 'Con un adulto, averigüen qué día pasa el reciclaje por su cuadra y entreguen la bolsa blanca ese día, limpia y seca.' }

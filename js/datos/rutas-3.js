@@ -139,7 +139,7 @@ CH.RUTAS.parque = [
   },
   {
     id: 'parque-3', titulo: 'Sombra para todos',
-    cromo: { t: 'Sembradores', o: 'arbol', dato: 'Según la Alcaldía, Barranquilla ha sembrado más de 200.000 árboles.', f: 'arboles' },
+    cromo: { t: 'Sembradores', o: 'sembrar', dato: 'Según la Alcaldía, Barranquilla ha sembrado más de 200.000 árboles.', f: 'arboles' },
     pasos: [
       { tipo: 'escena', quien: 'don-abel', lineas: [
         { t: 'Sembrar un árbol es pensar en el futuro. Crece despacio, pero da sombra por muchos años.' },

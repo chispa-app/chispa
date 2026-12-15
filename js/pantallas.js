@@ -318,13 +318,23 @@
   /* ================= ÁLBUM ================= */
   // Cromo (2.10.0): marco por rareza, paisaje de la zona detrás, número de colección y gemas.
   const RAREZA = { episodio: [1, 'Cromo de episodio'], juego: [1, 'Cromo de juego'], dorado: [2, 'Dorado'], sorpresa: [3, 'Sorpresa'] };
+  // 2.23.14: el sello del reto es una medalla de noche: estrellas, un aro con las 14 lucecitas del reto (encendidas
+  // hasta ese día), Cocuyo con su barriga encendida y el objeto de la acción del día en una burbuja.
+  function selloArte(c) {
+    const luces = Array.from({ length: 14 }, (_, k) => { const a = (k / 14) * Math.PI * 2 - Math.PI / 2, x = 50 + 44.5 * Math.cos(a), y = 50 + 44.5 * Math.sin(a);
+      return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${k < c.dia ? 2.1 : 1.5}" class="${k < c.dia ? 'on' : ''}"/>`; }).join('');
+    const coc = CH.hayImagen('cocuyo', c.pose) ? CH.cocuyo(c.pose, 'sello-coc') : '<span class="punto-luz sello-coc"></span>';
+    const obj = c.o && CH.hayImagen('objeto', c.o) ? `<span class="sello-obj">${CH.ilus('objeto', c.o)}</span>` : '';
+    return `<span class="sello-cielo" aria-hidden="true"></span><svg class="sello-aro" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44.5" class="riel"/>${luces}</svg><span class="sello-halo" aria-hidden="true"></span>${coc}${obj}`;
+  }
   function cromoHTML(c) {
     const z = CH.zona(c.zona), color = z ? z.color : '#FFB627', tinta = z ? z.tinta : '#2B211D';
     const todos = CH.cromos(), n = todos.findIndex(x => x.id === c.id) + 1;
-    if (c.tipo === 'sello') return `<span class="cromo-cara sello-cara"><span class="punto-luz" aria-hidden="true"></span><b>${esc(c.t)}</b></span>
+    if (c.tipo === 'sello') return `<span class="cromo-cara sello-cara" style="--giro:${(c.dia * 47) % 360}deg">${selloArte(c)}<b class="sello-cinta">${esc(c.t)}</b></span>
       <span class="cromo-dorso sello-dorso" style="--c:#FFB627"><span>${esc(c.dato)}</span></span>`;
     const [gemas, rareza] = RAREZA[c.tipo] || RAREZA.episodio;
-    const arte = c.p ? CH.cara(c.p, 'cr-pers') : c.o === 'cocuyo' ? CH.cocuyo('celebrando', 'cr-pers') : CH.ilus('objeto', c.o || 'estrella', { cls: 'cr-obj' });
+    // 2.23.14: las sorpresas tienen su propia ilustración (el vecino haciendo algo), no la misma cara del episodio.
+    const arte = c.arte && CH.hayImagen('objeto', c.arte) ? CH.ilus('objeto', c.arte, { cls: 'cr-pers cr-sorpresa' }) : c.p ? CH.cara(c.p, 'cr-pers') : c.o === 'cocuyo' ? CH.cocuyo('celebrando', 'cr-pers') : CH.ilus('objeto', c.o || 'estrella', { cls: 'cr-obj' });
     const fondo = z && CH.hayImagen('fondo', z.id) ? `<span class="cr-fondo" style="background-image:url(img/fondos/fondo-${z.id}.webp)"></span>` : '';
     const brillo = c.tipo === 'dorado' || c.tipo === 'sorpresa' ? '<span class="cr-brillo" aria-hidden="true"></span>' : '';
     const chispitas = c.tipo === 'dorado' ? '<span class="cr-chispita" style="top:16%;left:8%"></span><span class="cr-chispita" style="top:40%;right:6%;animation-delay:.6s"></span><span class="cr-chispita" style="bottom:22%;left:14%;animation-delay:1.1s"></span>' : '';
@@ -454,7 +464,7 @@
         </span>
         <span class="libro-hoja h1" aria-hidden="true"></span><span class="libro-hoja h2" aria-hidden="true"></span>
         <span class="libro-tapa" aria-hidden="true">
-          <span class="tapa-frente">
+          <span class="tapa-frente${CH.hayImagen('fondo', 'portada-album') ? ' con-arte' : ''}">
             <span class="libro-lomo"></span>
             <span class="tapa-costura"></span>
             <span class="tapa-esquina arriba"></span><span class="tapa-esquina abajo"></span>

@@ -1585,8 +1585,6 @@ html[data-letra="mas"] .visor-pista { font-size: 16px; }
 /* Sellos del reto: redondos también en grande. */
 .visor-carta.sello { height: var(--w); }
 .visor-carta.sello .cromo-cara, .visor-carta.sello .cromo-dorso { border-radius: 50%; }
-.visor-carta.sello .sello-cara b { font-size: 30px; }
-.visor-carta.sello .sello-cara .punto-luz { width: 40px; height: 40px; }
 .visor-carta.sello .cromo-dorso { justify-content: center; align-items: center; text-align: center; padding: 18% 16% !important; font-size: 17px !important; }
 .visor-carta.sello .cromo-dorso > span { margin: 0; padding-top: 0; }
 .visor-carta.sello .cromo-dorso .dorso-t { border: 0; padding: 0; }
@@ -1851,3 +1849,58 @@ html[data-movimiento="menos"] .mg-pintura .mg-capa { transition: opacity .3s; tr
 .plaza-candado { display: inline-grid; place-items: center; width: 64px; height: 64px; margin: 0 auto var(--e2); border-radius: 50%; background: var(--crema); border: var(--borde); }
 .plaza-candado svg { width: 30px; height: 30px; }
 .plaza-cerrada .btn { margin-top: var(--e3); width: 100%; }
+
+/* ---------- 2.23.14 · Sellos del reto: medalla de noche con Cocuyo ---------- */
+.sello-cara { container-type: size; position: relative; overflow: hidden; display: block !important; padding: 0 !important;
+  background: radial-gradient(circle at 50% 38%, #5B4778 0%, #3A2E57 42%, #1F1A33 100%) !important;
+  box-shadow: inset 0 0 0 3px #E9B949, inset 0 0 0 5px #3A2E3F, inset 0 6px 14px rgba(255,255,255,.08) !important; }
+.sello-cielo { position: absolute; inset: 0; border-radius: 50%; transform: rotate(var(--giro, 0deg));
+  background:
+    radial-gradient(circle at 18% 26%, #FFF6D6 0 .9cqw, transparent 1.4cqw), radial-gradient(circle at 78% 20%, #FFF6D6 0 1.2cqw, transparent 1.8cqw),
+    radial-gradient(circle at 30% 70%, #FFF6D6 0 .7cqw, transparent 1.2cqw), radial-gradient(circle at 84% 62%, #FFF6D6 0 .8cqw, transparent 1.3cqw),
+    radial-gradient(circle at 60% 12%, #FFF6D6 0 .6cqw, transparent 1cqw), radial-gradient(circle at 12% 52%, #FFE58A 0 .8cqw, transparent 2.6cqw),
+    radial-gradient(circle at 88% 40%, #FFE58A 0 .7cqw, transparent 2.4cqw); opacity: .9; }
+.sello-aro { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sello-aro .riel { fill: none; stroke: rgba(233,185,73,.35); stroke-width: .8; stroke-dasharray: 1.4 2.2; }
+.sello-aro circle:not(.riel) { fill: #6A5A80; }
+.sello-aro circle.on { fill: #FFE58A; filter: drop-shadow(0 0 1.4px #FFD15C); }
+.sello-halo { position: absolute; left: 50%; top: 47%; width: 64%; height: 64%; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,229,138,.55) 0%, rgba(255,209,92,.22) 38%, transparent 70%); animation: sello-respira 3.2s ease-in-out infinite; }
+@keyframes sello-respira { 50% { transform: translate(-50%, -50%) scale(1.08); opacity: .8; } }
+.sello-cara img.sello-coc, .sello-cara .sello-coc { position: absolute; left: 50%; top: 13%; height: 60%; width: auto; transform: translateX(-56%); filter: drop-shadow(0 1.5cqw 1.6cqw rgba(0,0,0,.35)); }
+.sello-cara .punto-luz.sello-coc { width: 24%; height: 24%; top: 30%; transform: translateX(-50%); }
+.sello-obj { position: absolute; right: 9%; bottom: 23%; width: 31%; height: 31%; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 40% 35%, #FFFDF5, #F3E6C8); box-shadow: 0 0 0 1.2cqw #E9B949, 0 1.2cqw 2cqw rgba(0,0,0,.35); }
+.sello-obj img { width: 78%; height: 78%; object-fit: contain; }
+.sello-cara b.sello-cinta { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); white-space: nowrap; font-family: var(--titulo); font-weight: 800;
+  font-size: 11.5cqw !important; line-height: 1; padding: 2cqw 6cqw 2.4cqw; border-radius: 99px; color: #2B211D; background: linear-gradient(180deg, #FFE08A, #E9B949);
+  box-shadow: 0 0 0 1cqw #3A2E3F, 0 1.4cqw 0 1cqw #2B211D; }
+.album-hoja.sellos .cromo-t.mini .sello-cara { border-width: 0 !important; }
+html[data-movimiento="menos"] .sello-halo { animation: none; }
+@media (prefers-reduced-motion: reduce) { .sello-halo { animation: none; } }
+
+/* ---------- 2.23.14 · Marcos del avatar ilustrados (Gemini): cada uno con su tema ---------- */
+.marco-cocuyo { --marco-img: url(../img/marcos/cocuyo.webp); --esc: 1.72; }
+.marco-manglar { --marco-img: url(../img/marcos/manglar.webp); --esc: 2.06; --dy: 7%; }
+.marco-arroyo { --marco-img: url(../img/marcos/arroyo.webp); --esc: 1.64; }
+.marco-sol { --marco-img: url(../img/marcos/sol.webp); --esc: 1.80; }
+.marco-feria { --marco-img: url(../img/marcos/feria.webp); --esc: 1.51; }
+.mi-inventor[class*="marco-"], .marco-av, .marco-muestra { position: relative; overflow: visible !important; border: 0 !important; background: var(--crema) !important; box-shadow: none !important; border-radius: 50%; isolation: isolate; }
+.mi-inventor[class*="marco-"] img, .marco-av img, .marco-muestra img { border-radius: 50%; }
+.mi-inventor[class*="marco-"]::after, .marco-av::after, .marco-muestra::after { content: ""; position: absolute; inset: calc(50% - var(--esc, 1.8) * 50%); z-index: 2; pointer-events: none; transform: translateY(var(--dy, 0));
+  background: var(--marco-img) center / contain no-repeat; filter: drop-shadow(0 2px 3px rgba(43,33,29,.25)); }
+.marco-muestra { margin: 18px auto 22px !important; width: 56px !important; height: 56px !important; }
+.casillero-yo .marco-av { margin: 22px 26px 22px 18px; flex-basis: 92px; width: 92px; height: 92px; }
+
+/* 2.23.14 · Portada del álbum ilustrada: Cocuyo entre cromos sobre el barrio. El título va en el cielo y el conteo sobre una sombra abajo. */
+.tapa-frente.con-arte { justify-content: space-between; gap: 6px; padding: 18px 18px 18px 38px;
+  background:
+    linear-gradient(180deg, rgba(28,20,44,.55) 0%, rgba(28,20,44,0) 26%, rgba(28,20,44,0) 64%, rgba(28,20,44,.82) 100%),
+    url(../img/fondos/fondo-portada-album.webp) 56% 100% / auto 109% no-repeat, var(--noche); }
+.tapa-frente.con-arte .libro-medalla, .tapa-frente.con-arte .libro-pegado { display: none; }
+.tapa-frente.con-arte .tapa-costura { border-color: rgba(255,214,77,.4); }
+.tapa-frente.con-arte .libro-sello { min-height: 22px; font-size: 10.5px; padding: 0 10px; }
+.tapa-frente.con-arte .libro-titulo { font-size: clamp(24px, 8.4vw, 31px); line-height: .95; margin-bottom: auto; filter: drop-shadow(0 2px 0 rgba(0,0,0,.55)) drop-shadow(0 0 10px rgba(28,20,44,.6)); }
+.tapa-frente.con-arte .libro-cuenta { margin-top: auto; text-shadow: 0 1px 3px rgba(0,0,0,.7); color: #FFF3DC; }
+/* 2.23.14: en el álbum chico una palabra larga («Sembradores») se partía letra por letra. Se aprieta un pelo y, si igual no cabe, se divide con guion. */
+.cromo-t.mini .cr-pie .cromo-nombre { letter-spacing: -.02em; -webkit-hyphens: auto; hyphens: auto; }
