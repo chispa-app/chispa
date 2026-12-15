@@ -220,7 +220,7 @@ CH.RUTAS.cuadra = [
         { o: 'frascoAbierto', n: 'Frasco de mermelada sin la tapa', a: 'vidrio', si: 'Al saco del vidrio.', casi: 'Es duro, transparente y no se dobla.' },
         { o: 'lataAtun', n: 'Lata de atún enjuagada', a: 'metal', si: 'Al saco del metal.', casi: 'Suena a metal cuando la golpeas.' },
         { o: 'bolsaLeche', n: 'Bolsa de leche enjuagada', a: 'plastico', si: 'Al saco del plástico, limpia y seca.', casi: 'Es blanda, pero es plástico.' }], etiqueta: 'Clasifica', pide: { t: 'Ayuda a Rosa: cada cosa a su saco.' }, pregunta: '¿A qué saco va?',
-        destinos: [{ id: 'plastico', n: 'Plástico', o: 'botella' }, { id: 'papel', n: 'Papel y cartón', o: 'periodico' }, { id: 'vidrio', n: 'Vidrio', o: 'vidrio' }, { id: 'metal', n: 'Metal', o: 'lata' }],
+        destinos: [{ id: 'plastico', n: 'Plástico', sub: 'Botellas, vasos, bolsas', saco: 1 }, { id: 'papel', n: 'Papel y cartón', sub: 'Hojas, cajas, cuadernos', saco: 1 }, { id: 'vidrio', n: 'Vidrio', sub: 'Frascos y botellas', saco: 1 }, { id: 'metal', n: 'Metal', sub: 'Latas', saco: 1 }],
         cosas: [
           { o: 'botella', n: 'Botella de gaseosa', a: 'plastico', si: 'Al saco del plástico.', casi: 'Es transparente, pero no es vidrio: se dobla.' },
           { o: 'cuaderno', n: 'Cuaderno viejo', a: 'papel', si: 'Al saco del papel.', casi: 'Es de hojas. ¿Qué material es?' },

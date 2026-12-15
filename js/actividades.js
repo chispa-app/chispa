@@ -38,6 +38,42 @@
       <path d="M9.4 13 H29" stroke="#FFFFFF" stroke-opacity="${id === 'negra' ? '.28' : '.6'}" stroke-width="1.6" stroke-linecap="round"/></svg>`;
   };
   CH.canecaSVG = canecaSVG;
+  // 2.23.6: sacos de la estación de clasificación (zona Cuadra), con el mismo trazo de las canecas.
+  // Lo que asoma por la boca (botellas, periódico, frascos, latas) dice qué va en cada saco.
+  const SACO_C = {
+    plastico: { tela: '#D6E9F8', sombra: '#A9CBE8', franja: '#2F7FC1', borde: '#BCD9F1' },
+    papel: { tela: '#F0DDBA', sombra: '#D7B98A', franja: '#A8692E', borde: '#E4C99C' },
+    vidrio: { tela: '#D5EEDB', sombra: '#A6D6B2', franja: '#2E9A52', borde: '#BDE3C6' },
+    metal: { tela: '#E3E4E8', sombra: '#BCC0C8', franja: '#6D7580', borde: '#CED1D8' }
+  };
+  // Lo que asoma por la boca del saco: es la pista principal para saber qué va adentro.
+  const CONTENIDO = {
+    plastico: `<g transform="rotate(-14 17 14)"><path d="M13.4 24 V11.6 Q13.4 9.2 15.4 8 V5.6 H18.6 V8 Q20.6 9.2 20.6 11.6 V24 Z" fill="#E3F3FC" stroke="${K}" stroke-width="1.5" stroke-linejoin="round"/><rect x="14.8" y="3.2" width="4.4" height="2.8" rx=".8" fill="#2F7FC1" stroke="${K}" stroke-width="1.3"/><rect x="13.4" y="14" width="7.2" height="4" fill="#5FB4E8" stroke="${K}" stroke-width="1.1"/><path d="M15.2 10.4 V22" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity=".9"/></g>
+      <g transform="rotate(10 30 16)"><path d="M24.6 11 H35.4 L33.6 24 H26.4 Z" fill="#FFFFFF" stroke="${K}" stroke-width="1.5" stroke-linejoin="round"/><path d="M25.2 15 H34.8 L34.2 19 H25.8 Z" fill="#F28AA0"/><rect x="23.8" y="9.4" width="12.4" height="2.4" rx="1" fill="#F7F1EA" stroke="${K}" stroke-width="1.3"/></g>`,
+    papel: `<g transform="rotate(-10 18 15)"><rect x="10.6" y="6" width="14" height="18" rx="1" fill="#FFFDF8" stroke="${K}" stroke-width="1.5"/><rect x="12.6" y="8.4" width="10" height="2.4" fill="#4A4544"/><path d="M12.6 13 H22.6 M12.6 15.4 H17.2 M12.6 17.8 H17.2 M12.6 20.2 H22.6" stroke="#8C8580" stroke-width="1.1" stroke-linecap="round"/><rect x="18.6" y="13" width="4" height="5" fill="#C9C2BB"/></g>
+      <g transform="rotate(8 31 15)"><path d="M24.4 9.6 H37.6 V24 H24.4 Z" fill="#D59A5C" stroke="${K}" stroke-width="1.5" stroke-linejoin="round"/><path d="M24.4 9.6 L21.6 5.6 H33.6 L37.6 9.6" fill="#E8B57C" stroke="${K}" stroke-width="1.4" stroke-linejoin="round"/><rect x="29.4" y="9.6" width="3.2" height="14.4" fill="#F2D6A8" opacity=".9"/></g>`,
+    vidrio: `<g transform="rotate(-12 17 14)"><path d="M13.2 24 V14.4 Q13.2 11.4 15.6 10 V4.6 H18.4 V10 Q20.8 11.4 20.8 14.4 V24 Z" fill="#3FA463" stroke="${K}" stroke-width="1.5" stroke-linejoin="round"/><rect x="15.1" y="2.6" width="3.8" height="2.6" rx=".6" fill="#2A7A45" stroke="${K}" stroke-width="1.2"/><path d="M15 13.6 V22" stroke="#C9F0D4" stroke-width="1.4" stroke-linecap="round"/><rect x="13.2" y="16.4" width="7.6" height="3.6" fill="#F3E6C8" stroke="${K}" stroke-width="1"/></g>
+      <g transform="rotate(9 31 16)"><rect x="25" y="11.4" width="12" height="12.6" rx="2.6" fill="#E6F6F8" fill-opacity=".95" stroke="${K}" stroke-width="1.5"/><rect x="26" y="8.4" width="10" height="3.4" rx="1" fill="#CFE9EC" stroke="${K}" stroke-width="1.3"/><path d="M27.4 14 V21.4" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/><path d="M30.4 15 Q31.8 14.2 33.4 15" stroke="#9FD3DA" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>`,
+    metal: `<g transform="rotate(-12 17.5 15)"><rect x="12" y="7" width="11" height="17" rx="2" fill="#E0463A" stroke="${K}" stroke-width="1.5"/><path d="M12.4 9.6 H22.6" stroke="${K}" stroke-width="1.1"/><ellipse cx="17.5" cy="7.2" rx="5.2" ry="1.5" fill="#D7DADF" stroke="${K}" stroke-width="1.2"/><path d="M14 13 Q17.5 16.4 21 13" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M13.8 11.4 V22" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.2" stroke-linecap="round"/></g>
+      <g transform="rotate(10 31 17)"><rect x="24.6" y="12" width="13" height="11" rx="1.8" fill="#C7CCD3" stroke="${K}" stroke-width="1.5"/><path d="M24.6 15.4 H37.6 M24.6 19.6 H37.6" stroke="#8E959F" stroke-width="1"/><ellipse cx="31.1" cy="12.2" rx="6.4" ry="1.7" fill="#EEF0F2" stroke="${K}" stroke-width="1.2"/><path d="M28.4 11.8 Q31 10.4 33.4 11.6" stroke="#8E959F" stroke-width="1.1" fill="none"/><path d="M26.2 14 V21" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/></g>`
+  };
+  const sacoSVG = id => {
+    const c = SACO_C[id] || SACO_C.plastico;
+    const tejido = [31.6, 46.6].map(y => `<path d="M8.4 ${y} Q24 ${y + 2.2} 39.6 ${y}" stroke="${c.sombra}" stroke-width=".9" fill="none" opacity=".8"/>`).join('');
+    return `<svg viewBox="0 0 48 56" aria-hidden="true"><ellipse cx="24" cy="53.4" rx="17" ry="2.4" fill="#000" opacity=".14"/>
+      <ellipse cx="24" cy="23.6" rx="15.2" ry="3.4" fill="#3B302B"/>
+      <g transform="translate(0 3) translate(24 24) scale(1.12) translate(-24 -24)">${CONTENIDO[id] || ''}</g>
+      <path d="M8.6 24 C6.2 31 5 39 6 45.8 Q6.8 51.4 12.4 51.8 Q24 53 35.6 51.8 Q41.2 51.4 42 45.8 C43 39 41.8 31 39.4 24 Q24 27.2 8.6 24 Z" fill="${c.tela}" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/>
+      ${tejido}
+      <path d="M6.2 36.6 Q24 40 41.8 36.6 L42 41.6 Q24 45 6 41.6 Z" fill="${c.franja}"/>
+      <path d="M37.6 26.6 C40 32 40.8 39 39.8 46 Q39.2 49.6 35.4 50" fill="none" stroke="${c.sombra}" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>
+      <path d="M10.6 28.6 C9 33 8.6 38 9.2 44" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>
+      <path d="M8.6 24 C6.2 31 5 39 6 45.8 Q6.8 51.4 12.4 51.8 Q24 53 35.6 51.8 Q41.2 51.4 42 45.8 C43 39 41.8 31 39.4 24" fill="none" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M7 21.6 Q24 24.8 41 21.6 L40.4 26.6 Q24 29.8 7.6 26.6 Z" fill="${c.borde}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M10 24.4 Q24 27 38 24.4" stroke="#FFFFFF" stroke-width="1.2" fill="none" opacity=".7" stroke-linecap="round"/></svg>`;
+  };
+  CH.sacoSVG = sacoSVG;
+  const saco = d => `<button class="destino caneca-t saco-t saco-${d.id}" data-destino="${d.id}" style="--cc:${(SACO_C[d.id] || SACO_C.plastico).franja}">${sacoSVG(d.id)}<b>${esc(d.n)}</b>${d.sub ? `<span>${esc(d.sub)}</span>` : ''}</button>`;
   const caneca = (id, extra = '') => {
     const c = CH.CANECAS[id];
     return `<button class="destino caneca-t caneca-${id}" data-destino="${id}" style="--cc:${id === 'especial' ? '#E2553F' : c.color}" ${extra}>${canecaSVG(id)}<b>${c.nombre}</b><span>${c.sub}</span></button>`;
@@ -297,7 +333,7 @@
         <div class="bandeja"><div class="obj-t grande" id="obj-arr" tabindex="-1" style="touch-action:none" role="img" aria-label="${esc(c.n)}">${CH.ilus('objeto', c.o)}</div>
           <div class="bandeja-txt"><span class="bandeja-et">${esc(p.etiqueta === 'Elige' ? 'Piensa en esto' : 'Clasifica esto')}</span><b>${esc(c.n)}</b><span class="t-nota">Arrástralo o toca donde va</span></div></div>
         <h2 class="hoja-titulo destinos-titulo">${esc(T(p.pregunta || '¿A dónde va?'))}</h2>
-        <div class="destinos n${destinos.length}" role="group" aria-label="Opciones">${destinos.map(d => typeof d === 'string' ? caneca(d) : `<button class="destino" data-destino="${d.id}">${d.o ? CH.ilus('objeto', d.o) : ''}<b>${esc(d.n)}</b>${d.sub ? `<span>${esc(d.sub)}</span>` : ''}</button>`).join('')}</div>
+        <div class="destinos n${destinos.length}" role="group" aria-label="Opciones">${destinos.map(d => typeof d === 'string' ? caneca(d) : d.saco ? saco(d) : `<button class="destino" data-destino="${d.id}">${d.o ? CH.ilus('objeto', d.o) : ''}<b>${esc(d.n)}</b>${d.sub ? `<span>${esc(d.sub)}</span>` : ''}</button>`).join('')}</div>
         <div data-acciones class="acciones"></div>`;
       if (k === 0) CH.hablar(p.pide); else CH.hablar(c.n);
       CH.anunciar(`${k + 1} de ${cosas.length}. ${p.etiqueta === 'Elige' ? 'Piensa en esto' : 'Clasifica esto'}: ${c.n}`);
