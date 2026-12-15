@@ -502,6 +502,9 @@
       <a class="btn btn-borde ir-stickers" href="#stickers">${I.imprimir}Hoja de stickers para imprimir</a>
     </div>${nav('album')}`);
   }
+  // 2.23.4: la página de cada sección muestra el plano general de la zona (1080 × 1920), no el recorte del mapa,
+  // que a este tamaño se veía pixelado. En el índice sigue el recorte, que ahí cabe chiquito.
+  const planoAlbum = id => CH.hayImagen('fondo', id) ? CH.ilus('fondo', id, { cls: 'seccion-fondo plano' }) : CH.vista(id, 'seccion-fondo');
   function albumPagina(todos, grupos, g) {
     const lista = todos.filter(c => c.zona === g.id), ok = lista.filter(c => tiene(c.id)).length;
     const nuevos = CH.E.nuevos.filter(id => lista.some(c => c.id === id));
@@ -511,7 +514,7 @@
       <header class="barra"><a class="btn-redondo" href="#album/indice" aria-label="Volver al índice del álbum">${I.atras}</a>
         <div class="crece"><span class="zona-et-c">${esc(g.n)}</span><h1 class="t-titulo">${esc(g.tema)}</h1></div>
         <span class="pildora" role="img" aria-label="${ok} de ${lista.length} cromos">${ok}/${lista.length}</span></header>
-      ${sellos ? '' : `<div class="album-banda" aria-hidden="true">${CH.vista(g.id, 'seccion-fondo')}</div>`}
+      ${sellos ? '' : `<div class="album-banda" aria-hidden="true">${planoAlbum(g.id)}</div>`}
       <div class="album-hoja ${sellos ? 'sellos' : ''}${ok === lista.length && lista.length ? ' dorada' : ''}">
         <ul class="cromos">${lista.map(c => {
           const num = sellos ? 'Día ' + (lista.indexOf(c) + 1) : todos.indexOf(c) + 1;

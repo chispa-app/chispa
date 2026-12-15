@@ -80,8 +80,10 @@
 
       api.tablero.innerHTML = `<div class="banda">
         <div class="banda-cola" aria-hidden="true"><span>Vienen</span><div data-cola></div></div>
-        <div class="banda-zona"><div class="banda-cinta" data-cinta aria-hidden="true"></div>
-          <div class="banda-rodillos" aria-hidden="true">${'<i></i>'.repeat(7)}</div>
+        <div class="banda-zona"><div class="banda-maquina" aria-hidden="true">
+            <div class="banda-cinta" data-cinta></div>
+            <div class="banda-marco"><div class="banda-rodillos">${'<i></i>'.repeat(7)}</div></div>
+            <div class="banda-patas"><i></i><i></i><i></i></div></div>
           <div class="banda-sitio" data-sitio></div></div></div>`;
       api.ctrl.innerHTML = `${cfg.sucios ? `<button class="btn btn-borde btn-chico jg-enjuagar" data-enjuagar>${CH.objeto('gota')}<span>Enjuagar</span></button>` : ''}
         <div class="destinos n${destinos.length}" role="group" aria-label="Canecas">${destinos.map(d => CH.canecaHTML(d)).join('')}</div>`;

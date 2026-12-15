@@ -6,12 +6,41 @@
   const ACT = CH.ACT = {};
 
   /* ---------- Piezas de interfaz ---------- */
+  // 2.23.4: canecas ilustradas (cuerpo cónico con tapa y asa, luz y sombra, símbolo de cada una) y el punto especial
+  // como un buzón rojo de recolección con una pila y un remedio. Un solo dibujo para todas las pantallas que las usan.
+  const K = '#2B211D';
+  const CANECA_C = {
+    blanca: { cuerpo: '#FFFFFF', tapa: '#F1EBE4', sombra: '#D9D0C6' },
+    negra: { cuerpo: '#34302F', tapa: '#4A4544', sombra: '#1E1B1A' },
+    verde: { cuerpo: '#2E9A52', tapa: '#40B067', sombra: '#1F7A3E' }
+  };
+  const SIMBOLO = {
+    blanca: `<g fill="none" stroke="#3E8E5A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 28.6 L24 24.2 L27.6 30.4"/><path d="M26.2 29.6 L27.8 30.6 L28.4 28.8"/><path d="M29.4 33 L31 35.8 H23.6"/><path d="M25 34.4 L23.4 35.8 L25 37.2"/><path d="M20.4 35.8 H17 L19.6 31.3"/><path d="M18.2 32.2 L19.8 31 L21 32.6"/></g>`,
+    negra: `<path d="M20.2 33 Q20.2 29.6 22.6 29.2 L21.6 26.8 H26.4 L25.4 29.2 Q27.8 29.6 27.8 33 V36.4 Q27.8 38.6 25.6 38.6 H22.4 Q20.2 38.6 20.2 36.4 Z" fill="#8C8580" stroke="#1E1B1A" stroke-width="1.2"/><path d="M22.4 29.2 H25.6" stroke="#1E1B1A" stroke-width="1.4" stroke-linecap="round"/>`,
+    verde: `<path d="M18.6 38.4 C17.8 30.4 22.6 25.4 30.2 25.2 C31 33 26.2 38.4 18.6 38.4 Z" fill="#B7E39A" stroke="#1F5F33" stroke-width="1.4"/><path d="M19.8 37.2 C22.8 33.8 25.6 31 28.6 27.4" fill="none" stroke="#1F5F33" stroke-width="1.2" stroke-linecap="round"/>`
+  };
+  const canecaSVG = id => {
+    if (id === 'especial') return `<svg viewBox="0 0 48 56" aria-hidden="true"><ellipse cx="24" cy="53.2" rx="17" ry="2.6" fill="#000" opacity=".14"/>
+      <rect x="8" y="16" width="32" height="36" rx="4.5" fill="#E2553F" stroke="${K}" stroke-width="2.2"/><path d="M36 18 V49 Q36 50 35 50" stroke="#000" stroke-opacity=".14" stroke-width="3" fill="none"/><path d="M11.5 20 V47" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="5.5" y="9.5" width="37" height="8.5" rx="3.5" fill="#F07260" stroke="${K}" stroke-width="2.2"/><rect x="15.5" y="12.4" width="17" height="2.8" rx="1.4" fill="${K}"/>
+      <rect x="12.5" y="22" width="23" height="24" rx="3.5" fill="#FFF8EE" stroke="${K}" stroke-width="1.8"/>
+      <rect x="15.6" y="28" width="9.6" height="14.6" rx="2" fill="#FFC94D" stroke="${K}" stroke-width="1.5"/><rect x="18.4" y="26" width="4" height="2.4" rx=".7" fill="${K}"/><path d="M20.4 31.6 V35.6 M18.4 33.6 H22.4" stroke="${K}" stroke-width="1.3" stroke-linecap="round"/><path d="M17.6 38.6 H23.2" stroke="${K}" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+      <g transform="rotate(-38 30.4 31.4)"><rect x="26.6" y="29" width="7.8" height="4.8" rx="2.4" fill="#FFFFFF" stroke="${K}" stroke-width="1.3"/><path d="M30.5 29.1 h1.5 a2.3 2.3 0 0 1 0 4.6 h-1.5 z" fill="#5FB4E8"/><path d="M30.5 29 v4.8" stroke="${K}" stroke-width="1.1"/></g>
+      <circle cx="30.4" cy="40.6" r="2.4" fill="#F2B544" stroke="${K}" stroke-width="1.2"/></svg>`;
+    const c = CANECA_C[id] || CANECA_C.blanca;
+    return `<svg viewBox="0 0 48 56" aria-hidden="true"><ellipse cx="24" cy="53.2" rx="16" ry="2.6" fill="#000" opacity=".14"/>
+      <path d="M9 17 L12 48.6 Q12.4 52 15.8 52 H32.2 Q35.6 52 36 48.6 L39 17 Z" fill="${c.cuerpo}" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M33.6 18 L36.6 18 L33.8 48.4 Q33.5 50.6 31.4 50.8 Z" fill="${c.sombra}" opacity=".85"/>
+      <path d="M13.8 20.5 L15.7 46.5" stroke="#FFFFFF" stroke-opacity="${id === 'blanca' ? '.9' : '.32'}" stroke-width="2.4" stroke-linecap="round"/>
+      ${SIMBOLO[id] || ''}
+      <path d="M19.2 10 V7.6 Q19.2 5.8 21 5.8 H27 Q28.8 5.8 28.8 7.6 V10" fill="none" stroke="${K}" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M6 13 Q6 10 9 10 H39 Q42 10 42 13 V15.4 Q42 18 39.4 18 H8.6 Q6 18 6 15.4 Z" fill="${c.tapa}" stroke="${K}" stroke-width="2.2"/>
+      <path d="M9.4 13 H29" stroke="#FFFFFF" stroke-opacity="${id === 'negra' ? '.28' : '.6'}" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+  };
+  CH.canecaSVG = canecaSVG;
   const caneca = (id, extra = '') => {
     const c = CH.CANECAS[id];
-    const ic = id === 'especial'
-      ? `<svg viewBox="0 0 36 44" aria-hidden="true"><rect x="7" y="9" width="22" height="31" rx="5" fill="#FFF0D6" stroke="#2B211D" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M14 4h8v6h-8z" fill="#FFB627" stroke="#2B211D" stroke-width="2"/></svg>`
-      : `<svg viewBox="0 0 36 44" aria-hidden="true"><rect x="5" y="10" width="26" height="31" rx="4" fill="${c.color}" stroke="#2B211D" stroke-width="2.5"/><rect x="2" y="5" width="32" height="7" rx="3" fill="${c.color}" stroke="#2B211D" stroke-width="2.5"/><rect x="13" y="1.5" width="10" height="5" rx="2" fill="${c.color}" stroke="#2B211D" stroke-width="2"/></svg>`;
-    return `<button class="destino caneca-t caneca-${id}" data-destino="${id}" style="--cc:${id === 'especial' ? '#FFB627' : c.color}" ${extra}>${ic}<b>${c.nombre}</b><span>${c.sub}</span></button>`;
+    return `<button class="destino caneca-t caneca-${id}" data-destino="${id}" style="--cc:${id === 'especial' ? '#E2553F' : c.color}" ${extra}>${canecaSVG(id)}<b>${c.nombre}</b><span>${c.sub}</span></button>`;
   };
   const tarjetaObj = (o, n, cls = '') => `<div class="obj-t ${cls}">${CH.ilus('objeto', o, { alt: '' })}<span>${esc(n)}</span></div>`;
   const picto = P => {
