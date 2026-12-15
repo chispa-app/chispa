@@ -237,7 +237,22 @@
       // 2.11.0 (UX-01): si la hoja tiene más opciones abajo de las que caben, se marca con «desborda» y aparece una flecha.
       if (hoja && !hoja._mas) {
         hoja._mas = true;
-        const revisar = () => hoja.classList.toggle('desborda', hoja.scrollHeight - hoja.scrollTop - hoja.clientHeight > 12);
+        // 2.23.21: la flecha es un botón de verdad, fuera de la zona que se desplaza (antes era un adorno pegado adentro y en
+        // iPhone dejaba una franja encima del botón «Seguir»). Al tocarla baja hasta el final.
+        const ep = hoja.closest('.ep');
+        let mas = ep && ep.querySelector(':scope > .hay-mas');
+        if (ep && !mas) {
+          mas = document.createElement('button'); mas.type = 'button'; mas.className = 'hay-mas'; mas.setAttribute('aria-label', 'Bajar hasta el final'); mas.hidden = true;
+          mas.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+          ep.appendChild(mas);
+        }
+        if (mas) mas.onclick = () => { const h = ep.querySelector('[data-hoja]'); if (h) h.scrollTo({ top: h.scrollHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+        const revisar = () => {
+          if (!hoja.isConnected) return;
+          const hay = hoja.scrollHeight - hoja.scrollTop - hoja.clientHeight > 12;
+          hoja.classList.toggle('desborda', hay);
+          if (mas) { mas.hidden = !hay; if (hay) { const e = ep.getBoundingClientRect(), r = hoja.getBoundingClientRect(); mas.style.left = (r.left - e.left + r.width / 2) + 'px'; mas.style.top = (r.bottom - e.top - 58) + 'px'; } }
+        };
         hoja.addEventListener('scroll', revisar, { passive: true });
         if (window.ResizeObserver) new ResizeObserver(revisar).observe(hoja);
         new MutationObserver(() => requestAnimationFrame(revisar)).observe(hoja, { childList: true, subtree: true });
